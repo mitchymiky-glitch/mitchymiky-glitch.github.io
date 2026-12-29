@@ -91,7 +91,7 @@ dialog p{margin:0 0 14px}dialog div{display:flex;gap:8px}dialog button{flex:1}
  <label for="corr">Correction manuelle : <b id="corrV"></b></label><input type="range" id="corr" min="-45" max="45" step="1">
  <button id="corr0">Remettre la boussole à zéro</button>
  <h2>Mode sans GPS</h2><p>Utile dans un parking souterrain : l’application compte vos pas depuis le véhicule.</p><label for="pas">Longueur de votre pas : <b id="pasV"></b></label><input type="range" id="pas" min="40" max="100" step="1">
- <h2>Rues hors ligne</h2><p id="rT"></p><button id="rB">Télécharger les rues autour du véhicule</button>
+ <h2>Rues enregistrées</h2><p id="rT"></p><button id="rB">Télécharger les rues autour du véhicule</button>
  <h2>Ce qu'il faut savoir</h2><p>La flèche verte montre le véhicule en ligne droite. La flèche bleue suit les rues et chemins piétons. Le GPS d'un téléphone est précis à quelques mètres en plein air, moins entre de hauts immeubles, et ne marche pas dans un parking souterrain : enregistrez alors à la sortie et notez l'étage.</p>
  <p>La caméra affiche les flèches sur l'image réelle à partir du GPS, de la boussole et du plan des rues. Elle ne reconnaît pas les façades. Regardez toujours la circulation avant de traverser.</p>
  <p>Votre position exacte reste dans ce téléphone. Pour recevoir les rues, l'application demande seulement une zone arrondie d'environ 2 km, d'abord au Géoportail de la Wallonie, ou à OpenStreetMap (serveurs en Allemagne et en Autriche) si la Wallonie ne répond pas ou ne couvre pas l'endroit. Le lien Google Maps envoie la place du véhicule à Google, seulement si vous le touchez. Données : © SPW, Géoportail de la Wallonie (PICC) ; © les contributeurs d'OpenStreetMap.</p></main>
@@ -306,7 +306,7 @@ function ui(){
  const g=$('hGps'),c=$('hCap'),m=$('hMap');
  g.className=me&&(demo||now-me.t<15000)?me.acc<=10?'ok':me.acc<=30?'mid':'bad':'bad';g.lastElementChild.textContent=demo?'démonstration':pas?pas.n+' pas':me&&now-me.t<15000?'± '+Math.round(me.acc)+' m':geoErr||(started?'recherche…':'arrêté');
  const hOK=heading!==null&&(demo||now-lastOri<2500);c.className=hOK?'ok':'bad';c.lastElementChild.textContent=heading===null?(started&&!demo?'pas de signal':'arrêté'):String(Math.round(heading)%360).padStart(3,'0')+'° '+short[Math.round(heading/22.5)%16];
- m.className=graph?graph.src==='trace'?'mid':'ok':'bad';m.lastElementChild.textContent=netState==='…'?'réception…':graph?({rues:'hors ligne',trace:'votre trace','itinéraire':'itinéraire','démo':'démo'})[graph.src]:netState||'—';
+ m.className=graph?graph.src==='trace'?'mid':'ok':'bad';m.lastElementChild.textContent=netState==='…'?'réception…':graph?({rues:'enregistrées',trace:'votre trace','itinéraire':'itinéraire','démo':'démo'})[graph.src]:netState||'—';
  const i=instr();if($('insT').textContent!==i.t)$('insT').textContent=i.t;if($('insS').textContent!==i.s)$('insS').textContent=i.s;$('insP').setAttribute('d',icon(i.a));$('insP').setAttribute('fill',i.g?'#2bff88':'#35a7ff');
  $('blue').classList.toggle('flash',!!i.f);
  if(i.near&&i.near.turn)say('Dans '+Math.max(10,Math.round(i.near.d/10)*10>=30?40:20)+' mètres, '+tword(i.near.turn).toLowerCase()+(i.near.n?', '+i.near.n:''));else if(i.f&&/maintenant|demi/.test(i.t))say(i.t+(i.s&&/maint/.test(i.t)?', '+i.s:''));
