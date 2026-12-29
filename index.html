@@ -94,7 +94,7 @@ dialog p{margin:0 0 14px}dialog div{display:flex;gap:8px}dialog button{flex:1}
  <h2>Rues hors ligne</h2><p id="rT"></p><button id="rB">Télécharger les rues autour du véhicule</button>
  <h2>Ce qu'il faut savoir</h2><p>La flèche verte montre le véhicule en ligne droite. La flèche bleue suit les rues et chemins piétons. Le GPS d'un téléphone est précis à quelques mètres en plein air, moins entre de hauts immeubles, et ne marche pas dans un parking souterrain : enregistrez alors à la sortie et notez l'étage.</p>
  <p>La caméra affiche les flèches sur l'image réelle à partir du GPS, de la boussole et du plan des rues. Elle ne reconnaît pas les façades. Regardez toujours la circulation avant de traverser.</p>
- <p>Votre position reste dans ce téléphone. Seule la zone autour du véhicule est envoyée au service de cartes pour recevoir les rues. Données des rues : © les contributeurs d'OpenStreetMap.</p></main>
+ <p>Votre position exacte reste dans ce téléphone. Pour recevoir les rues, l'application demande seulement une zone arrondie d'environ 2 km, d'abord au Géoportail de la Wallonie, ou à OpenStreetMap (serveurs en Allemagne et en Autriche) si la Wallonie ne répond pas ou ne couvre pas l'endroit. Le lien Google Maps envoie la place du véhicule à Google, seulement si vous le touchez. Données : © SPW, Géoportail de la Wallonie (PICC) ; © les contributeurs d'OpenStreetMap.</p></main>
 
 <nav id="nav"><button data-v="guide" class="on">Guidage</button><button data-v="etapes">Étapes</button><button data-v="vehicule">Véhicule</button><button data-v="reglages">Réglages</button></nav>
 <dialog id="aide"><h2 style="margin:0 0 8px;font-size:20px">Débloquer le GPS et la boussole</h2><ol style="padding-left:20px;margin:0 0 12px"><li>Copiez cette adresse.</li><li>Dans Chrome, ouvrez un nouvel onglet, collez-la dans la barre d’adresse et validez.</li><li>Touchez « Retrouver mon vehicule.html » dans la liste.</li><li>Touchez « Démarrer », puis « Autoriser ».</li></ol><input type="text" id="adrT" aria-label="Adresse à copier" readonly value="file:///storage/emulated/0/Download/" style="width:100%;min-height:44px;font-size:16px;background:#061413;border:1px solid var(--line);border-radius:10px;padding:8px;margin-bottom:10px"><p>Vérifiez aussi que la localisation du téléphone est activée, et que Chrome a le droit de l’utiliser (Paramètres du téléphone, Applications, Chrome, Autorisations).</p><div><button id="adr">Copier l’adresse</button><button id="aideX">Fermer</button></div></dialog>
@@ -130,13 +130,18 @@ function buildGraph(ways,src){
  const node=p=>{const k=p[0].toFixed(6)+','+p[1].toFixed(6);let i=id.get(k);if(i===undefined){i=N.length;id.set(k,i);N.push(xy(p[0],p[1]));adj.push([])}return i};
  for(const w of ways){let a=-1;const f=/^(primary|trunk|secondary)/.test(w.k)?1.15:w.k==='steps'?1.1:1;
   for(const p of w.p){const b=node(p);if(a>=0&&a!==b){const l=dist(N[a],N[b]);adj[a].push(E.length);adj[b].push(E.length);E.push({a,b,l,w:l*f,n:w.n||'',k:w.k})}a=b}}
+ /* un bout de rue qui s'arrête à moins de 3 m d'une autre rue lui est raccordé */
+ if(src==='rues'){const cut=(i,q)=>{const e=E[i],n=N.length,c=e.b,f=e.w/(e.l||1);N.push(q);adj.push([i]);adj[c]=adj[c].filter(x=>x!==i);const l=dist(q,N[c]);adj[c].push(E.length);adj[n].push(E.length);E.push({...e,a:n,b:c,l,w:l*f});e.b=n;e.l=dist(N[e.a],q);e.w=e.l*f;return n};
+  const ends=[];adj.forEach((x,i)=>{if(x.length===1)ends.push(i)});
+  for(const u of ends){const p=N[u];let bi=-1,bd=3,bq=null;for(let i=0;i<E.length;i++){const e=E[i];if(e.a===u||e.b===u)continue;const a=N[e.a],b=N[e.b];if(Math.min(a[0],b[0])>p[0]+3||Math.max(a[0],b[0])<p[0]-3||Math.min(a[1],b[1])>p[1]+3||Math.max(a[1],b[1])<p[1]-3)continue;const q=proj(p,a,b),d=dist(p,q);if(d<bd){bd=d;bi=i;bq=q}}
+   if(bi<0)continue;const e=E[bi],v=dist(bq,N[e.a])<.3?e.a:dist(bq,N[e.b])<.3?e.b:cut(bi,bq),l=dist(p,N[v]);adj[u].push(E.length);adj[v].push(E.length);E.push({a:u,b:v,l,w:l,n:E[adj[u][0]].n,k:E[adj[u][0]].k})}}
  /* on ignore les petits morceaux isolés du réseau */
  const comp=new Int32Array(N.length).fill(-1),size=[];
  for(let i=0;i<N.length;i++)if(comp[i]<0){const c=size.length;let n=0;const st=[i];comp[i]=c;while(st.length){const u=st.pop();n++;for(const e of adj[u]){const v=E[e].a===u?E[e].b:E[e].a;if(comp[v]<0){comp[v]=c;st.push(v)}}}size.push(n)}
  const big=size.indexOf(Math.max(...size.slice(0,50000),0));
  for(const e of E)e.ok=comp[e.a]===big;
  if(!E.length)return null;
- const g={N,E,adj,src};g.car=snap(g,[0,0]);
+ const g={N,E,adj,src,ok:Math.round(100*E.filter(e=>e.ok).length/E.length)};g.car=snap(g,[0,0]);
  /* distances de tous les carrefours jusqu'au véhicule */
  const dd=new Float64Array(N.length).fill(Infinity),nx=new Int32Array(N.length).fill(-1),ne=new Int32Array(N.length).fill(-1),H=[];
  const push=(d,i)=>{let c=H.length;H.push([d,i]);while(c){const p=(c-1)>>1;if(H[p][0]<=H[c][0])break;[H[p],H[c]]=[H[c],H[p]];c=p}};
@@ -174,21 +179,26 @@ function useStreets(){
 function trace(){const w=[{n:'Votre propre trace',k:'path',p:trail}],q=trail.map(p=>xy(p[0],p[1])),R=pas?5:12;for(let i=2;i<q.length;i++){let b=-1,m=R;for(let j=0;j<i-1;j++){const d=dist(q[i],q[j]);if(d<m&&d>.2){m=d;b=j}}if(b>=0)w.push({n:'Votre propre trace',k:'path',p:[trail[i],trail[b]]})}return w}
 async function grab(url,opt,ms){const c=new AbortController(),t=setTimeout(()=>c.abort(),ms);try{const r=await fetch(url,{...opt,signal:c.signal});if(!r.ok)throw Error('HTTP '+r.status);return await r.json()}finally{clearTimeout(t)}}
 async function fetchStreets(force){
- if(demo||pas||!car||netState==='…')return;if(inClaude){netState='trace';ui();return}if(!force&&Date.now()-lastFetch<60000)return;lastFetch=Date.now();
+ if(demo||pas||!car||netState==='…')return;if(inClaude){netState='trace';ui();return}if(!force&&Date.now()-lastFetch<(netState==='échec'?300000:60000))return;lastFetch=Date.now();
  const C=car;setOrigin(C);const m=me?xy(me.lat,me.lon):[0,0],d=dist(m,[0,0]);
  if(d>8000){netState='trop loin';ui();return}
  netState='…';ui();
- const cx=m[0]/2,cy=m[1]/2,la=(O.lat+cy/O.ky).toFixed(6),lo=(O.lon+cx/O.kx).toFixed(6),rad=Math.round(Math.max(900,d/2+450));
- const q=`[out:json][timeout:25];way(around:${rad},${la},${lo})[highway][highway!~"^(motorway|motorway_link|construction|proposed|raceway|bus_guideway|abandoned|platform)$"][foot!~"^(no|private)$"][access!~"^(no|private)$"][area!=yes];out tags geom;`;
- let w=null,s='rues';
- for(const u of['https://overpass-api.de/api/interpreter','https://overpass.private.coffee/api/interpreter','https://maps.mail.ru/osm/tools/overpass/api/interpreter']){
+ /* on demande une zone large et arrondie (cases d'environ 500 m) : la position exacte n'est jamais envoyée */
+ const rad=Math.max(900,d/2+450),R5=v=>+(v/200).toFixed(3),la=O.lat+m[1]/2/O.ky,lo=O.lon+m[0]/2/O.kx,S=R5(Math.floor((la-rad/O.ky)*200)),N=R5(Math.ceil((la+rad/O.ky)*200)),W=R5(Math.floor((lo-rad/O.kx)*200)),E=R5(Math.ceil((lo+rad/O.kx)*200));
+ let w=null,s='rues',o='';
+ /* 1. cartographie officielle belge : Géoportail de la Wallonie (PICC, axes de voirie) */
+ if(la>49.4&&la<50.9&&lo>2.8&&lo<6.5)try{const a=[];for(let pg=0;pg<8;pg++){
+   const j=await grab('https://geoservices.wallonie.be/arcgis/rest/services/TOPOGRAPHIE/PICC_VDIFF/MapServer/21/query?'+new URLSearchParams({where:"NATUR_CODE<>'ATR'",geometry:[W,S,E,N].join(),geometryType:'esriGeometryEnvelope',inSR:4326,outSR:4326,outFields:'RUE_NOM1,NATUR_CODE',geometryPrecision:6,orderByFields:'OBJECTID',resultOffset:pg*2000,resultRecordCount:2000,f:'geojson'}),{},25000);
+   if(!j.features)throw Error('réponse');for(const f of j.features){const g=f.geometry,k={NTL:'primary',CHA:'path',PCA:'cycleway'}[f.properties.NATUR_CODE]||'residential';if(g)for(const c of g.type==='MultiLineString'?g.coordinates:[g.coordinates])a.push({n:(f.properties.RUE_NOM1||(k==='path'?'Chemin ou sentier':rueType(k))).slice(0,60),k,p:c.map(q=>[q[1],q[0]])})}
+   if(!(j.exceededTransferLimit||j.properties&&j.properties.exceededTransferLimit))break}
+  if(a.length>20){w=a;o='Géoportail de la Wallonie'}}catch(e){}
+ /* 2. ailleurs, ou en secours : OpenStreetMap, serveurs en Allemagne puis en Autriche */
+ const q=`[out:json][timeout:25];way(${S},${W},${N},${E})[highway][highway!~"^(motorway|motorway_link|construction|proposed|raceway|bus_guideway|abandoned|platform)$"][foot!~"^(no|private)$"][access!~"^(no|private)$"][area!=yes];out tags geom;`;
+ if(!w)for(const u of['https://overpass-api.de/api/interpreter','https://overpass.private.coffee/api/interpreter']){
   try{const j=await grab(u,{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:'data='+encodeURIComponent(q)},28000);
-   w=(j.elements||[]).filter(e=>e.geometry).map(e=>({n:(e.tags.name||rueType(e.tags.highway)).slice(0,60),k:e.tags.highway,p:e.geometry.map(p=>[p.lat,p.lon])}));if(w.length)break;w=null}catch(e){}}
- if(!w&&me&&d>15){/* secours : itinéraire piéton tout fait */
-  try{const j=await grab(`https://routing.openstreetmap.de/routed-foot/route/v1/foot/${me.lon.toFixed(6)},${me.lat.toFixed(6)};${C.lon.toFixed(6)},${C.lat.toFixed(6)}?overview=false&steps=true&geometries=geojson`,{},15000);
-   w=j.routes[0].legs[0].steps.map(e=>({n:e.name||'Chemin',k:'path',p:e.geometry.coordinates.map(c=>[c[1],c[0]])}));s='itinéraire'}catch(e){}}
+   w=(j.elements||[]).filter(e=>e.geometry).map(e=>({n:(e.tags.name||rueType(e.tags.highway)).slice(0,60),k:e.tags.highway,p:e.geometry.map(p=>[p.lat,p.lon])}));if(w.length){o='OpenStreetMap';break}w=null}catch(e){}}
  if(car!==C||demo){netState='';return}
- if(w&&w.length){streets={id:C.t,w,s,rad};netState='';if(!save('rmv_streets',streets))netState='non gardées';useStreets()}else netState='échec';
+ if(w&&w.length){streets={id:C.t,w,s,rad,o};netState='';if(!save('rmv_streets',streets))netState='non gardées';useStreets()}else netState='échec';
  tick();ui()}
 const rueType=h=>({steps:'Escaliers',footway:'Trottoir ou allée piétonne',path:'Sentier',cycleway:'Piste cyclable',pedestrian:'Zone piétonne',service:'Allée de service',track:'Chemin'})[h]||'Rue sans nom';
 
@@ -313,7 +323,7 @@ function ui(){
   if(o!==lastI){lastI=o;$('steps').innerHTML=o}$('stT').textContent=route?`${fd(route.len)} à pied, environ ${Math.max(1,Math.round(route.len/75))} min. En ligne droite : ${fd(me.d)}.`:car?'Le chemin apparaît dès que le GPS et les rues sont disponibles.':'Enregistrez d’abord la position du véhicule.'}
  if(view==='vehicule'){$('vT').textContent=car?(demo?'Véhicule de démonstration.':pas?'Mode sans GPS : point de départ marqué, '+pas.n+' pas comptés. Il s’efface quand la page se ferme.':'Enregistré le '+new Date(car.t).toLocaleString('fr-BE',{dateStyle:'long',timeStyle:'short'})+(car.acc?', précision ± '+Math.round(car.acc)+' m':'')+'. '+car.lat.toFixed(6)+', '+car.lon.toFixed(6)+(netState==='échec'?'. Les rues n’ont pas pu être téléchargées : réessayez dans Réglages.':'')):'Aucun véhicule enregistré.';
   $('gm').hidden=!car||!!demo||!!pas;if(car)$('gm').href=`https://www.google.com/maps/dir/?api=1&destination=${car.lat},${car.lon}&travelmode=walking`;$('phV').hidden=!(car&&car.ph);if(car&&car.ph&&$('phV').src!==car.ph)$('phV').src=car.ph;$('del').hidden=!car||!!demo||!!pas;$('note').disabled=$('phB').disabled=!car||!!demo||!!pas;$('coB').disabled=$('iciB').disabled=!!demo||!!pas}
- if(view==='reglages'){const T=[['Adresse de la page',inClaude?'lien Claude':local?'fichier (Mes fichiers)':location.protocol==='file:'?'fichier (barre d’adresse)':location.protocol.replace(':',''),!local&&!inClaude],['GPS',pas?'mode sans GPS':me&&!demo?'± '+Math.round(me.acc)+' m':geoErr||(inClaude?'bloqué dans Claude':'à démarrer'),me&&!demo],['Boussole',rawHead!==null?Math.round(heading)+'° · '+(kind==='rel'?'sans nord':'nord réel'):motOK||(started?'pas de signal':'à démarrer'),rawHead!==null],['Compteur de pas',nMot?'actif':started?'pas de signal':'à démarrer',nMot>0],['Caméra',stream?'active':camErr||'à essayer',!!stream],['Mémoire du téléphone',storeOK?'position gardée':'non gardée',storeOK],['Rues enregistrées',streets&&car&&streets.id===car.t?streets.w.length+' rues et chemins':'aucune',!!(streets&&car&&streets.id===car.t)],['Internet',navigator.onLine?'connecté':'coupé',navigator.onLine]];
+ if(view==='reglages'){const T=[['Adresse de la page',inClaude?'lien Claude':local?'fichier (Mes fichiers)':location.protocol==='file:'?'fichier (barre d’adresse)':location.protocol.replace(':',''),!local&&!inClaude],['GPS',pas?'mode sans GPS':me&&!demo?'± '+Math.round(me.acc)+' m':geoErr||(inClaude?'bloqué dans Claude':'à démarrer'),me&&!demo],['Boussole',rawHead!==null?Math.round(heading)+'° · '+(kind==='rel'?'sans nord':'nord réel'):motOK||(started?'pas de signal':'à démarrer'),rawHead!==null],['Compteur de pas',nMot?'actif':started?'pas de signal':'à démarrer',nMot>0],['Caméra',stream?'active':camErr||'à essayer',!!stream],['Mémoire du téléphone',storeOK?'position gardée':'non gardée',storeOK],['Rues enregistrées',streets&&car&&streets.id===car.t?streets.w.length+' · '+(streets.o||''):'aucune',!!(streets&&car&&streets.id===car.t)],['Internet',navigator.onLine?'connecté':'coupé',navigator.onLine]];
   const h=T.map(t=>`<tr><td>${t[0]}</td><td class="${t[2]?'y':'n'}">${esc(t[1])}</td></tr>`).join('');const b=$('tests').tBodies[0];if(b.dataset.h!==h){b.dataset.h=h;b.innerHTML=h}
   $('corrV').textContent=set.corr+'°';$('pasV').textContent=set.pas+' cm';$('rB').hidden=inClaude;$('rT').textContent=netState==='…'?'Réception en cours…':streets&&car&&streets.id===car.t?`Zone d'environ ${fd(streets.rad||900)} gardée dans le téléphone : le guidage marche sans internet.`:inClaude?'Claude bloque aussi le téléchargement des rues dans ses pages : la flèche bleue suit alors votre propre trace.':'Dès que la position est enregistrée, les rues voisines sont téléchargées une fois, puis tout marche sans internet.';$('rB').disabled=!car||!!demo||!!pas}
 }
@@ -470,7 +480,7 @@ async function getApp(){const b=$('infoB');b.dataset.w=1;b.disabled=true;b.textC
 $('adr').onclick=async()=>{const i=$('adrT');i.focus();i.select();let ok=false;try{ok=document.execCommand('copy')}catch(e){}if(!ok)try{await navigator.clipboard.writeText(i.value);ok=true}catch(e){}$('adr').textContent=ok?'Copiée':'Copiez à la main'};
 $('aideX').onclick=()=>$('aide').close();$('aideB').onclick=()=>$('aide').showModal();$('aideB').hidden=inClaude;
 $('pas').value=set.pas;$('pas').oninput=()=>{set.pas=+$('pas').value;save('rmv_set',set);ui()};
-$('rap').onclick=async()=>{const t='Adresse : '+location.protocol+' sécurisé '+isSecureContext+'\nGPS : '+(me&&!demo?'± '+Math.round(me.acc):geoErr||'rien')+' '+geoMsg+'\nBoussole : '+nOri+' signaux '+kind+' '+motOK+'\nMouvement : '+nMot+' signaux\nCaméra : '+(stream?'active':camErr||'non essayée')+'\nRues : '+(graph?graph.src:netState||'aucune')+'\nMémoire : '+storeOK+'\n'+navigator.userAgent;$('rapT').hidden=false;$('rapT').textContent=t;try{await navigator.clipboard.writeText(t);$('rap').textContent='Rapport copié'}catch(e){$('rap').textContent='Rapport affiché ci-dessous'}};
+$('rap').onclick=async()=>{const t='Adresse : '+location.protocol+' sécurisé '+isSecureContext+'\nGPS : '+(me&&!demo?'± '+Math.round(me.acc):geoErr||'rien')+' '+geoMsg+'\nBoussole : '+nOri+' signaux '+kind+' '+motOK+'\nMouvement : '+nMot+' signaux\nCaméra : '+(stream?'active':camErr||'non essayée')+'\nRues : '+(graph?graph.src+' '+(streets&&streets.o||'')+' '+graph.E.length+' tronçons, reliés à '+graph.ok+' %':netState||'aucune')+'\nMémoire : '+storeOK+'\n'+navigator.userAgent;$('rapT').hidden=false;$('rapT').textContent=t;try{await navigator.clipboard.writeText(t);$('rap').textContent='Rapport copié'}catch(e){$('rap').textContent='Rapport affiché ci-dessous'}};
 if(!inClaude&&location.protocol==='https:'&&'serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 if(!inClaude&&navigator.permissions)navigator.permissions.query({name:'geolocation'}).then(p=>{if(p.state==='granted'&&!started)$('main').click()}).catch(()=>{});
 if(car)useStreets();setMode('map');requestAnimationFrame(frame);let go=0;try{go=+sessionStorage.getItem('rmv_go')||0;sessionStorage.removeItem('rmv_go')}catch(e){}if(inClaude&&Date.now()-go<90000)$('main').click();
