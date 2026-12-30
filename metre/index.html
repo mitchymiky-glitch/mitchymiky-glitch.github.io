@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<title>Mètre caméra</title>
+<meta name="claude:search" content="Appli de mesure avec la caméra du téléphone, en français : distance entre le téléphone et un objet, longueurs, hauteurs, angles, surfaces en mètres carrés tracées au doigt et volumes. Trois façons de mesurer : réalité augmentée, caméra en direct avec l'inclinaison, photo avec un repère de taille connue. Aussi une règle à l'écran et un niveau. Style mètre ruban jaune.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@500;600;700;800&display=swap">
+<style>
+:root{--tape:#f9cf1c;--ink:#17150f;--red:#c1121f;--paper:#fff;--soft:#f3efe2}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;color-scheme:light;background:var(--paper);color:var(--ink);font:500 17px/1.45 "Barlow Semi Condensed","Roboto Condensed","Arial Narrow",sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+h1,h2,h3,p{margin:0}button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;border:0;border-radius:10px;min-height:46px;padding:8px 14px;font-weight:700;background:var(--soft)}
+button:disabled{opacity:.4}button.go{background:var(--ink);color:#fff}button.red{background:var(--red);color:#fff}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+input,select{min-height:46px;font-size:17px;padding:8px 10px;border:2px solid var(--ink);border-radius:8px;background:#fff;width:100%}
+label{display:block;font-weight:600}[hidden]{display:none!important}
+.w{max-width:720px;margin:auto;padding:0 18px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+
+<main id="home">
+<style>
+.hero{background:var(--tape);padding:calc(18px + env(safe-area-inset-top)) 0 0}
+.hero h1{font-size:46px;line-height:1.05;font-weight:800}
+.hero p{font-size:18px;max-width:34ch;margin:6px 0 16px}
+#tape{display:block;width:100%;height:120px}
+.modes{display:grid;gap:12px;padding:20px 0}
+.mode{display:grid;grid-template-columns:64px 1fr;gap:14px;align-items:center;text-align:left;padding:14px;background:var(--soft);font-weight:500;line-height:1.35}
+.mode b{display:block;font-size:22px;font-weight:800;line-height:1.15}
+.mode i{display:block;font-style:normal;font-weight:700;margin-top:4px}
+.mode svg{width:64px;height:64px}.mode.best{background:var(--ink);color:#fff}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.two button{background:var(--tape)}.two button.go{background:var(--ink)}
+.sec{padding:22px 0;border-top:2px solid var(--ink)}.sec h2{font-size:28px;font-weight:800;line-height:1.1;margin-bottom:10px}
+.rec{display:grid;grid-template-columns:1fr auto;gap:4px 12px;padding:12px 0;border-bottom:1px solid #cfc8b2}
+.rec b{font-size:20px}.rec small{font-size:15px}.rec img{grid-column:1/-1;width:100%;border-radius:8px}
+.rec button{min-height:44px}
+.fields{display:grid;gap:14px}.fields small{display:block;font-weight:500;font-size:15px;margin-top:3px}
+ul{margin:0;padding-left:20px}li{margin:6px 0}
+</style>
+<header class="hero"><div class="w"><h1>Mètre caméra</h1><p>Distances, longueurs, hauteurs, angles, m² et m³ avec l’appareil photo du téléphone.</p></div>
+<svg id="tape" aria-hidden="true"></svg></header>
+<div class="w">
+<div class="modes">
+<button class="mode best" id="goAR"><svg viewBox="0 0 64 64" fill="none" stroke="#f9cf1c" stroke-width="3"><path d="M32 6 56 19v26L32 58 8 45V19zM8 19l24 13 24-13M32 32v26"/><circle cx="32" cy="32" r="4" fill="#c1121f" stroke="none"/></svg><span><b>Mesure 3D</b>La plus complète : tu te déplaces, le téléphone suit les surfaces, murs compris.<i id="arState">Vérification du téléphone…</i></span></button>
+<button class="mode" id="goPhoto"><svg viewBox="0 0 64 64" fill="none" stroke="#17150f" stroke-width="3"><rect x="6" y="12" width="52" height="40" rx="3"/><path d="M18 24l22-2 4 18-24 3z" fill="#f9cf1c"/><g fill="#c1121f" stroke="none"><circle cx="18" cy="24" r="4"/><circle cx="40" cy="22" r="4"/><circle cx="44" cy="40" r="4"/><circle cx="20" cy="43" r="4"/></g></svg><span><b>Photo avec repère</b>La plus précise sur une surface plate : une feuille A4 ou une carte bancaire posée dessus donne l’échelle exacte.<i>Marche partout</i></span></button>
+<button class="mode" id="goLive"><svg viewBox="0 0 64 64" fill="none" stroke="#17150f" stroke-width="3"><rect x="8" y="8" width="16" height="28" rx="3"/><path d="M24 22 56 54H16V36" stroke-dasharray="5 4"/><path d="M4 56h56"/><circle cx="56" cy="54" r="4" fill="#c1121f" stroke="none"/></svg><span><b>Visée au sol</b>Caméra en direct et inclinaison du téléphone : vise le pied d’un objet, ou trace au doigt sur le sol.<i id="liveState">Demande la caméra et le capteur d’inclinaison</i></span></button>
+</div>
+<div class="two" style="padding-bottom:22px"><button id="goRule">Règle à l’écran</button><button id="goLevel">Niveau à bulle</button></div>
+
+<section class="sec"><h2>Mes relevés</h2><div id="recs"></div><div class="two" style="margin-top:12px"><button id="copyAll">Copier la liste</button><button id="clearAll">Tout effacer</button></div></section>
+
+<section class="sec"><h2>Réglages</h2><div class="fields">
+<label>Unité<select id="unit"><option value="auto">Automatique (cm, puis m)</option><option value="m">Mètres</option><option value="cm">Centimètres</option><option value="mm">Millimètres</option></select></label>
+<label>Hauteur de l’objectif au-dessus du sol (cm)<input id="camH" inputmode="decimal"><small>Pour la visée au sol. Mesure-la une fois avec un vrai mètre, téléphone tenu devant toi : une erreur de 1 % ici donne 1 % d’erreur partout.</small></label>
+<label>Hauteur de la surface visée (cm)<input id="planeH" inputmode="decimal"><small>0 pour le sol. Pour une table de 75 cm, écris 75.</small></label>
+<p id="calInfo"></p><button id="calReset">Remettre les étalonnages à zéro</button></div></section>
+
+<section class="sec"><h2>Pour une mesure juste</h2><ul>
+<li><b>Mesure 3D :</b> balaie lentement la pièce 5 à 10 secondes avant de commencer. Il faut de la lumière et une surface avec du motif ; le blanc uni, les vitres et les miroirs trompent la caméra.</li>
+<li><b>Étalonne :</b> mesure une longueur que tu connais, puis touche « Étalonner » et écris la vraie valeur. L’appli se corrige ensuite.</li>
+<li><b>Photo :</b> le repère doit être dans le même plan que ce que tu mesures. Plus il est grand sur l’image, plus c’est juste. Zoome avec deux doigts pour poser les coins.</li>
+<li><b>Le ± affiché</b> est une estimation de la marge d’erreur. Pour une découpe ou une commande, vérifie toujours avec un vrai mètre ruban.</li></ul>
+<p style="margin:14px 0 30px">Les images et les mesures restent dans le téléphone. L’appli n’utilise que la caméra et l’inclinaison, et seulement pendant la mesure.</p></section>
+</div></main>
+
+<div id="app" hidden>
+<style>
+#app{position:fixed;inset:0;display:grid;grid-template-rows:auto minmax(0,1fr) auto;background:#2a2820;overscroll-behavior:none;user-select:none;-webkit-user-select:none}
+#app.ar{background:transparent}
+#app header{display:flex;gap:8px;align-items:center;background:var(--ink);color:#fff;padding:calc(6px + env(safe-area-inset-top)) 10px 6px;z-index:2}
+#app header b{flex:1;font-size:20px}#app header button{background:#3a372c;color:#fff;min-height:44px}
+#stage{position:relative;overflow:hidden;touch-action:none}#stage video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#cv{position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:1}
+#panel{background:var(--tape);z-index:2;padding-bottom:env(safe-area-inset-bottom)}
+#read{padding:8px 14px 6px;min-height:104px}
+#hint{font-weight:600;font-size:16px;line-height:1.25}
+#val{font-size:38px;font-weight:800;line-height:1.1;font-variant-numeric:tabular-nums}#val small{font-size:19px;font-weight:700}
+#sub{font-size:16px;line-height:1.3;font-variant-numeric:tabular-nums}
+#acts{display:flex;flex-wrap:wrap;gap:8px;padding:0 10px 10px}#acts button{flex:1 1 auto;background:#fff;padding:8px 10px}#acts button.go{background:var(--ink);flex:2 1 auto}#acts button.red{background:var(--red)}
+#refbox{padding:0 14px 10px;display:grid;gap:8px}#refbox .two{gap:8px}#refbox .two:first-child{grid-template-columns:1fr}
+#tabs{display:grid;background:var(--ink)}
+#tabs button{background:none;color:#fff;border-radius:0;padding:8px 0;font-size:15.5px;min-height:44px;border-top:4px solid transparent}
+#tabs button[aria-selected=true]{background:#fff;color:var(--ink);border-top-color:var(--red)}
+dialog{border:0;border-radius:14px;padding:20px;width:min(92vw,420px);color:var(--ink)}dialog::backdrop{background:#000a}dialog h3{font-size:24px;font-weight:800;line-height:1.15;margin-bottom:8px}dialog form{display:grid;gap:12px}
+#dlg{position:absolute;inset:0;background:#000a;display:grid;place-items:center;z-index:5}#dlg form{background:#fff;border-radius:14px;padding:20px;width:min(92vw,420px);display:grid;gap:12px}#dlg h3{font-size:24px;font-weight:800;line-height:1.15}
+</style>
+<header><button id="back">Retour</button><b id="modeName"></b><button id="freeze">Figer</button></header>
+<div id="stage"><video id="vid" playsinline muted hidden></video></div>
+<div id="panel"><div id="read" aria-live="off"><div id="hint"></div><div id="val"></div><div id="sub"></div></div>
+<div id="refbox" hidden><div class="two"><select id="refSel" aria-label="Objet repère"><option value="297,210">Feuille A4 (29,7 × 21 cm)</option><option value="85.6,53.98">Carte bancaire ou d’identité</option><option value="420,297">Feuille A3 (42 × 29,7 cm)</option><option value="x">Autre rectangle…</option></select><button class="go" id="refOk">Valider le repère</button></div>
+<div class="two" id="refCustom" hidden><input id="refL" inputmode="decimal" placeholder="Côté 1–2 (cm)" aria-label="Côté de 1 à 2 en cm"><input id="refW" inputmode="decimal" placeholder="Côté 2–3 (cm)" aria-label="Côté de 2 à 3 en cm"></div></div>
+<div id="acts"></div><div id="tabs" role="tablist"></div></div>
+<canvas id="cv"></canvas>
+<div id="dlg" hidden></div>
+</div>
+
+<div id="tool" hidden>
+<style>#tool{position:fixed;inset:0;background:#fff;display:grid;grid-template-rows:auto minmax(0,1fr)}
+#tool header{display:flex;gap:10px;align-items:center;background:var(--ink);color:#fff;padding:calc(6px + env(safe-area-inset-top)) 10px 6px}#tool header b{font-size:20px}#tool header button{background:#3a372c;color:#fff}
+#tb{position:relative;overflow:hidden}#tb canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none}
+#tc{position:absolute;right:14px;left:110px;bottom:20px;display:grid;gap:10px}</style>
+<header><button id="tback">Retour</button><b id="tname"></b></header><div id="tb"><canvas id="tcv"></canvas><div id="tc"></div></div></div>
+
+<input type="file" id="fCam" accept="image/*" capture="environment" hidden><input type="file" id="fGal" accept="image/*" hidden>
+
+<script>
+{
+const $=i=>document.getElementById(i), PI=Math.PI, rad=PI/180;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const num=s=>parseFloat(String(s).replace(',','.').replace(/\s/g,''));
+/* ---------- vecteurs ---------- */
+const add=(a,b)=>[a[0]+b[0],a[1]+b[1],a[2]+b[2]],sub=(a,b)=>[a[0]-b[0],a[1]-b[1],a[2]-b[2]],mul=(a,k)=>[a[0]*k,a[1]*k,a[2]*k],dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2],
+cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],len=a=>Math.hypot(...a),dist=(a,b)=>len(sub(a,b)),norm=a=>{const l=len(a)||1;return mul(a,1/l)};
+const med=a=>{const s=[...a].sort((x,y)=>x-y);return s[s.length>>1]};
+/* rayon {o,d} et plan (p,n) */
+const hitPlane=(r,p,n)=>{const k=dot(r.d,n);if(Math.abs(k)<1e-5)return null;const t=dot(sub(p,r.o),n)/k;return t>0.01&&t<200?add(r.o,mul(r.d,t)):null};
+/* hauteur le long de l'axe u partant de B, au plus près du rayon */
+const alongAxis=(r,B,u)=>{const w=sub(r.o,B),a=dot(r.d,r.d),b=dot(r.d,u),d=dot(r.d,w),e=dot(u,w),q=a-b*b;return q<1e-4?null:(a*e-b*d)/q};
+const areaVec=P=>{let s=[0,0,0];for(let i=1;i<P.length-1;i++)s=add(s,cross(sub(P[i],P[0]),sub(P[i+1],P[0])));return mul(s,.5)};
+const pathLen=(P,c)=>{let s=0;for(let i=1;i<P.length;i++)s+=dist(P[i-1],P[i]);return c&&P.length>2?s+dist(P.at(-1),P[0]):s};
+function rdp(P,eps){if(P.length<3)return P;const a=P[0],b=P.at(-1),ab=sub(b,a),L=len(ab);let m=0,k=0;for(let i=1;i<P.length-1;i++){const ap=sub(P[i],a),d=L<1e-9?len(ap):(()=>{const t=Math.max(0,Math.min(1,dot(ap,ab)/(L*L)));return len(sub(ap,mul(ab,t)))})();if(d>m){m=d;k=i}}return m<=eps?[a,b]:[...rdp(P.slice(0,k+1),eps).slice(0,-1),...rdp(P.slice(k),eps)]}
+
+/* ---------- réglages ---------- */
+const KEY='metre-camera-1';
+let S={unit:'auto',camH:1.5,planeH:0,k:1,tilt:0,fov:66,fovOk:false,ppmm:0,recs:[]};
+try{Object.assign(S,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S));return true}catch(e){return false}};
+const fr=(x,d)=>x.toLocaleString('fr-BE',{minimumFractionDigits:d,maximumFractionDigits:d});
+function fL(m,e=.001){let u=S.unit;if(u==='auto')u=Math.abs(m)<1?'cm':'m';
+ if(u==='mm')return fr(m*1000,0)+' mm';if(u==='cm')return fr(m*100,e>=.01?0:1)+' cm';return fr(m,e>=.0095?2:3)+' m'}
+function fE(e){return e>=1?'± '+fr(e,1)+' m':e>=.01?'± '+fr(e*100,0)+' cm':e>=.001?'± '+fr(e*1000,0)+' mm':'± 1 mm'}
+const dc=e=>Math.min(4,Math.max(0,1-Math.floor(Math.log10(e||1e-3))));const fA=(a,e=a/200)=>a<.01?fr(a*1e4,1)+' cm²':fr(a,dc(e))+' m²';
+const fV=(v,e)=>v<.001?fr(v*1e6,0)+' cm³':v<.1?fr(v*1000,dc(e*1000))+' litres':fr(v,dc(e))+' m³';
+
+const s2=x=>x>=10?fr(x,0):fr(x,Math.min(6,Math.max(0,1-Math.floor(Math.log10(x||1)))));
+const eA=(a,e)=>a<.01?'± '+s2(e*1e4)+' cm²':'± '+s2(e)+' m²',eV=(v,e)=>v<.001?'± '+s2(e*1e6)+' cm³':v<.1?'± '+s2(e*1000)+' litres':'± '+s2(e)+' m³';
+/* ---------- moteurs ---------- */
+/* E.project(p)->[x,y] écran ; E.pick(x,y)->{p,n} ; E.ray(x,y) ; E.cam() ; E.err(p) ; E.target */
+let E=null, still=null, view={s:1,x:0,y:0};
+const toS=b=>[b[0]*view.s+view.x,b[1]*view.s+view.y], toB=(x,y)=>[(x-view.x)/view.s,(y-view.y)/view.s];
+const stageR=()=>$('stage').getBoundingClientRect();
+
+/* 1. visée : caméra + inclinaison */
+const live={kind:'live',R:null,Rl:null,frozen:null,
+ geo(){const r=stageR(),v=$('vid'),vw=v.videoWidth||1080,vh=v.videoHeight||1440,s=Math.max(r.width/vw,r.height/vh);
+  return{cx:r.left+r.width/2,cy:r.top+r.height/2,s,vw,vh,f:Math.max(vw,vh)/2/Math.tan(S.fov*rad/2)*s}},
+ g(){return this.frozen?this.frozen.g:this.geo()},m(){return this.frozen?this.frozen.R:this.R},
+ cam(){return[0,S.camH,0]},
+ ray(x,y){const R=this.m();if(!R)return null;const g=this.g(),b=toB(x,y);return this.rayR(R,(b[0]-g.cx)/g.f,-(b[1]-g.cy)/g.f)},
+ rayR(R,sx,sy){const c=Math.cos(S.tilt),s=Math.sin(S.tilt);/* correction d'inclinaison */
+  const v=[sx,sy*c+s,sy*s-c];return{o:this.cam(),d:norm([dot(R[0],v),dot(R[1],v),dot(R[2],v)])}},
+ floor(r){const p=r&&hitPlane(r,[0,S.planeH,0],[0,1,0]);return p&&len(p)<80?{p,n:[0,1,0]}:null},
+ pick(x,y){return this.floor(this.ray(x,y))},
+ project(p){const R=this.m();if(!R)return null;const g=this.g(),q=sub(p,this.cam()),v=[0,1,2].map(j=>R[0][j]*q[0]+R[1][j]*q[1]+R[2][j]*q[2]);
+  const c=Math.cos(S.tilt),s=Math.sin(S.tilt),y=v[1]*c+v[2]*s,z=-v[1]*s+v[2]*c;if(z>-.02)return null;return toS([g.cx+v[0]/-z*g.f,g.cy-y/-z*g.f])},
+ err(p){const h=Math.max(.1,S.camH-S.planeH),D=Math.hypot(p[0],p[2]);return (h*h+D*D)/h*(.35*rad)+.005*D/h},
+ center(){const g=this.geo();return[g.cx,g.cy]}};
+/* matrice téléphone -> monde (x est, y haut, z sud) */
+function orient(a,b,c,ang){const cA=Math.cos(a),sA=Math.sin(a),cB=Math.cos(b),sB=Math.sin(b),cG=Math.cos(c),sG=Math.sin(c);
+ const e=[[cA*cG-sA*sB*sG,-cB*sA,cG*sA*sB+cA*sG],[cG*sA+cA*sB*sG,cA*cB,sA*sG-cA*cG*sB],[-cB*sG,sB,cB*cG]];
+ const w=[e[0],e[2],mul(e[1],-1)],ct=Math.cos(ang),st=Math.sin(ang);
+ return w.map(r=>[r[0]*ct-r[1]*st,r[0]*st+r[1]*ct,r[2]])}
+function onOri(ev){if(ev.beta==null)return;const R=orient((ev.alpha||0)*rad,ev.beta*rad,ev.gamma*rad,((screen.orientation&&screen.orientation.angle)||0)*rad);
+ live.seen=Date.now();if(!live.R){live.R=R;return}
+ /* filtre : forte moyenne à l'arrêt, réactif en mouvement */
+ const o=live.R;let d=0;for(let i=0;i<3;i++)for(let j=0;j<3;j++)d+=Math.abs(R[i][j]-o[i][j]);const k=Math.min(1,.12+d*3);
+ const col=j=>[0,1,2].map(i=>o[i][j]+(R[i][j]-o[i][j])*k);let z=norm(col(2)),x=col(0);x=norm(sub(x,mul(z,dot(x,z))));const y=cross(z,x);
+ live.R=[0,1,2].map(i=>[x[i],y[i],z[i]])}
+
+/* 2. réalité augmentée (ARCore via WebXR) */
+const ar={kind:'ar',P:null,V:null,M:null,pos:null,touch:null,
+ cam(){return this.pos},
+ ray(x,y){if(!this.P)return null;const P=this.P,M=this.M,nx=x/innerWidth*2-1,ny=1-y/innerHeight*2,v=[(nx+P[8])/P[0],(ny+P[9])/P[5],-1];
+  return{o:this.pos,d:norm([M[0]*v[0]+M[4]*v[1]+M[8]*v[2],M[1]*v[0]+M[5]*v[1]+M[9]*v[2],M[2]*v[0]+M[6]*v[1]+M[10]*v[2]])}},
+ pick(x,y){if(this.touch&&performance.now()-this.touch.t<250)return this.touch;const h=this.target||this.last;if(!h)return null;const p=hitPlane(this.ray(x,y),h.p,h.n);return p&&dist(p,this.pos)<25?{p,n:h.n}:null},
+ project(p){if(!this.P)return null;const V=this.V,P=this.P,x=V[0]*p[0]+V[4]*p[1]+V[8]*p[2]+V[12],y=V[1]*p[0]+V[5]*p[1]+V[9]*p[2]+V[13],z=V[2]*p[0]+V[6]*p[1]+V[10]*p[2]+V[14];
+  if(z>-.02)return null;const w=-z;return[((P[0]*x+P[8]*z)/w+1)/2*innerWidth,(1-(P[5]*y+P[9]*z)/w)/2*innerHeight]},
+ err(p){return .004+.006*dist(p,this.pos)},
+ center(){return[innerWidth/2,innerHeight/2]}};
+
+/* 3. photo redressée par un repère */
+const photo={kind:'photo',H:null,Hi:null,corners:[],target:null,cam(){return null},ray(){return null},
+ ap(H,x,y){const w=H[6]*x+H[7]*y+H[8];return[(H[0]*x+H[1]*y+H[2])/w,(H[3]*x+H[4]*y+H[5])/w,w]},
+ pick(x,y){const b=toB(x,y);if(!this.H||b[0]<0||b[1]<0||b[0]>still.w||b[1]>still.h)return null;const q=this.ap(this.H,...b);return q[2]*this.sg>0?{p:[q[0],0,q[1]],n:[0,1,0]}:null},
+ project(p){const q=this.ap(this.Hi,p[0],p[2]);return toS(q)},
+ err(p){const b=this.ap(this.Hi,p[0],p[2]),px=.7/view.s,a=this.ap(this.H,b[0]+px,b[1]),c=this.ap(this.H,b[0],b[1]+px);return Math.max(Math.hypot(a[0]-p[0],a[1]-p[2]),Math.hypot(c[0]-p[0],c[1]-p[2]))},
+ center(){const r=stageR();return[r.left+r.width/2,r.top+r.height/2]}};
+function solveH(s,d){const A=[];for(let i=0;i<4;i++){const[x,y]=s[i],[u,v]=d[i];A.push([x,y,1,0,0,0,-u*x,-u*y,u],[0,0,0,x,y,1,-v*x,-v*y,v])}
+ for(let c=0;c<8;c++){let p=c;for(let r=c;r<8;r++)if(Math.abs(A[r][c])>Math.abs(A[p][c]))p=r;[A[c],A[p]]=[A[p],A[c]];if(Math.abs(A[c][c])<1e-12)return null;
+  for(let r=0;r<8;r++)if(r!==c){const f=A[r][c]/A[c][c];for(let k=c;k<9;k++)A[r][k]-=f*A[c][k]}}
+ return[...A.map((r,i)=>r[8]/r[i]),1]}
+
+/* ---------- formes ---------- */
+const TOOLS={dist:'Distance',line:'Longueur',area:'Surface',vol:'Volume',height:'Hauteur',angle:'Angle'};
+let tool='dist',cur=null,done=[],sampling=null,mode='',calib=null;
+const fresh=()=>({tool,pts:[],free:false,end:false,h:null,from:null,mode:E.kind});
+const K=()=>E.kind==='ar'?S.k:1;
+const axisOf=s=>{const n=norm(areaVec(s.pts.map(q=>q.p)));if(Math.abs(n[1])>.5)return[0,1,0];const c=E.cam();return c&&dot(n,sub(c,s.pts[0].p))<0?mul(n,-1):n};
+/* valeur d'une forme, avec un point provisoire éventuel */
+function measure(s,ghost){const k=K(),scaleE=s.mode==='ar'?(S.k===1?.012:.006):s.mode==='photo'?photo.rel||.003:.004;
+ const Q=[...s.pts,...(ghost&&!s.end?[ghost]:[])],P=Q.map(q=>q.p),n=P.length,es=Q.map(q=>q.e??E.err(q.p));
+ const lerr=(L,a,b)=>Math.hypot(a,b,L*scaleE);
+ if(s.tool==='dist'){if(!n)return null;const o=s.from||E.cam(),L=dist(P[0],o)*k,G=Math.hypot(P[0][0]-o[0],P[0][2]-o[2])*k,e=Math.hypot(es[0],L*scaleE);
+  return{v:L,e,t:fL(L,e),sub:'À plat, au sol : '+fL(G,e)+(s.mode==='ar'?' · dénivelé '+fL((P[0][1]-o[1])*k,e):'')}}
+ if(s.tool==='line'){if(n<2)return null;const L=pathLen(P)*k,e=lerr(L,Math.max(...es),Math.max(...es)),last=dist(P[n-2],P[n-1])*k;
+  return{v:L,e,t:fL(L,e),sub:s.free?'Tracé libre au doigt':n>2?(n-1)+' segments · dernier : '+fL(last,e):s.mode==='photo'?'Longueur droite':'Longueur droite · dénivelé '+fL(Math.abs(P[1][1]-P[0][1])*k,e)}}
+ if(s.tool==='angle'){if(n<2)return null;if(n<3)return{v:0,t:'',e:0,sub:'Premier côté : '+fL(dist(P[0],P[1])*k,.01)};
+  const a=sub(P[0],P[1]),b=sub(P[2],P[1]),A=Math.acos(Math.max(-1,Math.min(1,dot(norm(a),norm(b)))))/rad,e=Math.min(45,Math.hypot(es[0]/len(a),es[2]/len(b),es[1]/Math.min(len(a),len(b)))/rad);
+  return{v:A,e,t:fr(A,1)+'°',et:'± '+fr(Math.max(.1,e),1)+'°',sub:'Côtés : '+fL(len(a)*k,.01)+' et '+fL(len(b)*k,.01)}}
+ if(s.tool==='height'){if(s.h==null)return null;const L=Math.abs(s.h)*k,e=lerr(L,es[0],s.he||es[0]);return{v:L,e,t:fL(L,e),sub:'Hauteur au-dessus du point 1'}}
+ if(n<3)return n===2?{v:0,t:'',e:0,sub:'Premier côté : '+fL(dist(P[0],P[1])*k,.01)}:null;
+ const A=len(areaVec(P))*k*k,per=pathLen(P,true)*k,em=es.reduce((a,b)=>a+b,0)/n,ea=Math.hypot(em*per/(2*Math.sqrt(Math.min(n,8))),2*A*scaleE);
+ const base={v:A,e:ea,t:fA(A,ea),et:eA(A,ea),sub:'Contour : '+fL(per,em)};
+ if(s.tool==='area')return base;
+ if(s.h==null)return{...base,t:'',sub:'Base : '+fA(A)+' · contour '+fL(per,em)};
+ const h=Math.abs(s.h)*(s.typed?1:k),V=A*h,eh=s.typed?0:Math.hypot(em,h*scaleE),ev=V*Math.hypot(ea/A,eh/(h||1));
+ return{v:V,e:ev,t:fV(V,ev),et:eV(V,ev),sub:'Base '+fA(A)+' × hauteur '+fL(h,.001)+(V>=.1?' · '+fr(V*1000,0)+' litres':'')}}
+
+/* ce que le viseur mesure en ce moment */
+const needH=()=>cur&&((cur.tool==='height'&&cur.pts.length===1)||(cur.tool==='vol'&&cur.closed))&&!cur.end;
+const maxPts=()=>({dist:1,height:1,angle:3}[tool]||999);
+function heightAt(ray){if(!ray)return null;const u=cur.tool==='vol'?axisOf(cur):[0,1,0];return alongAxis(ray,cur.pts[0].p,u)}
+function centerRay(){const c=E.center();return E.kind==='ar'?E.aim:E.ray(...c)}
+
+function addPoint(h){if(!h||cur.end)return;
+ if(needH()){return}
+ cur.pts.push({p:h.p,n:h.n,e:Math.hypot(E.err(h.p),h.spread||0)});
+ if(tool==='dist')cur.from=[...E.cam()];
+ if(cur.pts.length>=maxPts()&&tool!=='height')cur.end=true;
+ buzz();ui()}
+function setHeight(t){if(t==null||Math.abs(t)<.002)return say('Hauteur introuvable, vise plus haut.');cur.h=t;cur.he=E.err(cur.pts[0].p)*(1+Math.abs(t)*.5);cur.end=true;buzz();ui()}
+const buzz=()=>{try{navigator.vibrate&&navigator.vibrate(25)}catch(e){}};
+function closeShape(){if(tool==='line')cur.end=true;else if(tool==='area')cur.end=true;else cur.closed=true;ui()}
+function nextShape(){if(cur&&cur.end)done.push(cur);cur=fresh();ui()}
+/* « + Point » : 0,6 s d'échantillons, on garde la médiane */
+function shoot(){if(sampling)return;if(E.kind==='live'&&live.frozen){const r=centerRay();if(needH())setHeight(heightAt(r));else addPoint(live.floor(r));return}
+ sampling={a:[],t0:performance.now()};ui()}
+function sampleTick(){if(!sampling)return;const now=performance.now();
+ if(calib){sampling=null;return}
+ if(needH()){const h=heightAt(centerRay());if(h!=null)sampling.a.push([h,0,0])}else if(E.target)sampling.a.push(E.target.p);
+ if(now-sampling.t0<600)return;const a=sampling.a;sampling=null;
+ if(a.length<4){say(E.kind==='live'?'Vise le sol, au pied de l’objet.':'Surface pas encore reconnue : balaie doucement et réessaie.');ui();return}
+ const m=[0,1,2].map(i=>med(a.map(p=>p[i]))),sp=med(a.map(p=>dist(p,m)));
+ if(needH())setHeight(m[0]);else addPoint({p:m,n:E.target?E.target.n:[0,1,0],spread:sp*1.5})}
+let sayT=0,sayM='';function say(m){sayM=m;sayT=Date.now()+3500}
+
+/* ---------- interface de mesure ---------- */
+const btn=(t,fn,c='')=>{const b=document.createElement('button');b.textContent=t;b.className=c;b.onclick=fn;return b};
+function ui(){if(!E)return;const ref=E.kind==='photo'&&!E.H;$('refbox').hidden=!ref;
+ $('freeze').hidden=E.kind!=='live'||!!calib;$('freeze').textContent=live.frozen?'Direct':'Figer';
+ if(E.kind==='photo'){$('freeze').hidden=false;$('freeze').textContent='Autre photo'}
+ const list=Object.entries(TOOLS).filter(([k])=>E.kind!=='photo'||!['dist','height'].includes(k));
+ $('tabs').style.gridTemplateColumns='repeat('+(list.length>4?3:4)+',minmax(0,1fr))';$('tabs').replaceChildren(...list.map(([k,t])=>{const b=btn(t,()=>{if(cur&&cur.end)done.push(cur);tool=k;calib=null;cur=fresh();ui()});b.setAttribute('role','tab');b.setAttribute('aria-selected',k===tool);b.disabled=ref;return b}));
+ const a=[];if(calib){a.push(btn('Annuler',()=>{calib=null;ui()}),btn('Valider le trait '+(calib.R?'du bas':'du haut'),fovStep,'go'))}
+ else if(!ref){const n=cur.pts.length,aim=E.kind!=='photo';
+  if(cur.end){a.push(btn('Nouvelle',nextShape,'go'),btn('Garder',keep));
+   if((E.kind==='ar'&&tool==='line'&&!cur.free&&n===2)||(E.kind==='live'&&tool==='dist'))a.push(btn('Étalonner',calibrate));a.push(btn('Effacer',()=>{cur=fresh();ui()}))}
+  else{if(n||done.length)a.push(btn(n?'Annuler':'Vider',()=>{if(!n)done=[];else if(cur.closed)cur.closed=false;else if(cur.free){cur.pts=[];cur.free=false}else cur.pts.pop();ui()}));
+   if(aim)a.push(btn(sampling?'Ne bouge plus…':needH()?'Valider le haut':'+ Point',shoot,'red'));
+   if(tool==='line'&&n>=2||(tool==='area'||tool==='vol'&&!cur.closed)&&n>=3)a.push(btn(tool==='line'?'Terminer':'Fermer le contour',closeShape,'go'));
+   if(tool==='vol'&&cur.closed)a.push(btn('Taper la hauteur',typeH,aim?'':'go'))}}
+ $('acts').replaceChildren(...a)}
+function hint(){if(Date.now()<sayT)return sayM;
+ if(calib)return calib.R?'Maintenant, incline le téléphone jusqu’à ce que le même détail soit sur le trait du bas.':'Choisis un détail net à plus de 2 m et place-le sur le trait du haut.';
+ if(E.kind==='photo'&&!E.H)return 'Pose les 4 coins rouges sur le repère. Le côté 1–2 est le grand côté. Deux doigts pour zoomer.';
+ if(E.kind==='live'&&!live.R)return 'Capteur d’inclinaison en attente…';
+ if(E.kind==='ar'&&!E.pos)return 'Balaie lentement la pièce avec le téléphone…';
+ if(cur.end)return TOOLS[cur.tool]+' mesurée'.replace('ée',cur.tool==='vol'||cur.tool==='angle'?'é':'ée');
+ const n=cur.pts.length,ph=E.kind==='photo';
+ if(needH())return cur.tool==='vol'?(ph?'Contour fermé. Tape la hauteur ou la profondeur.':'Vise le haut, juste au-dessus du point 1.'):'Vise le haut, à la verticale du point 1.';
+ if(!ph&&!E.target&&!n)return E.kind==='ar'?'Je cherche une surface : balaie doucement.':'Vise le sol, au pied de l’objet.';
+ return{dist:E.kind==='live'?'Vise le pied de l’objet, ou touche-le du doigt.':'Vise un objet, ou touche-le du doigt.',
+  line:n?'Ajoute des points, ou termine.':ph?'Touche deux points, ou trace au doigt.':'Vise ou touche le départ, ou trace au doigt.',
+  area:n?'Point suivant du contour…':'Trace le contour au doigt, ou pose les coins un par un.',
+  vol:n?'Point suivant de la base…':'Trace d’abord la base au doigt, ou pose ses coins.',
+  height:'Vise le bas, au pied de l’objet.',angle:['Pose un point sur le premier côté.','Pose le sommet de l’angle.','Pose un point sur le second côté.'][n]}[tool]}
+function readout(){const h=hint();if($('hint').textContent!==h)$('hint').textContent=h;let r=null,sb='';
+ if(calib||E.kind==='photo'&&!E.H){$('val').textContent='';$('sub').textContent='';return}
+ let g=null;if(E.kind!=='photo'&&!cur.end&&!cur.closed&&E.target&&cur.pts.length<maxPts())g=E.target;
+ if(needH()&&E.kind!=='photo'){const t=heightAt(centerRay());r=t==null?null:measure({...cur,h:t,he:.01})}
+ else r=measure(cur,cur.free?null:g);
+ if(r){sb=r.sub}
+ if(E.kind!=='photo'&&tool!=='dist'&&!cur.end&&E.target){const d=dist(E.target.p,E.cam())*K();sb=(sb?sb+' · ':'')+'Téléphone → cible : '+fL(d,.01)}
+ $('val').innerHTML=r&&r.t?esc(r.t)+' <small>'+esc(r.et||fE(r.e))+'</small>':'';$('sub').textContent=sb}
+
+/* boîte de dialogue dans la page */
+function ask(title,text,fields,ok='Valider'){return new Promise(res=>{const d=$('dlg'),host=$('app').hidden?document.body:$('app');host.append(d);if($('app').hidden)d.style.position='fixed';else d.style.position='';
+ d.innerHTML='<form><h3>'+esc(title)+'</h3>'+(text?'<p>'+esc(text)+'</p>':'')+fields.map((f,i)=>'<label>'+esc(f.l)+'<input id="dq'+i+'" value="'+esc(f.v??'')+'" '+(f.n?'inputmode="decimal"':'')+'></label>').join('')+'<div class="two"><button type="button">Annuler</button><button class="go">'+esc(ok)+'</button></div></form>';
+ d.hidden=false;const f=d.firstChild,end=v=>{d.hidden=true;res(v)};f.querySelector('button').onclick=()=>end(null);f.onsubmit=e=>{e.preventDefault();end(fields.map((_,i)=>$('dq'+i).value))};const q=$('dq0');if(q){q.focus();q.select()}})}
+async function typeH(){const v=await ask('Hauteur du volume','Hauteur ou profondeur, en centimètres.',[{l:'Hauteur (cm)',n:1}]);const x=v&&num(v[0]);if(x>0){cur.h=x/100;cur.typed=true;cur.end=true;ui()}}
+async function calibrate(){const m=measure(cur),raw=E.kind==='ar'?m.v/S.k:0,D=Math.hypot(cur.pts[0].p[0],cur.pts[0].p[2]);
+ const v=await ask('Étalonner',E.kind==='ar'?'Écris la vraie longueur, mesurée au mètre ruban. Idéal : 1 m ou plus.':'Écris la vraie distance au sol entre l’aplomb du téléphone et le point visé. Idéal : 3 m ou plus.',[{l:'Vraie valeur (cm)',n:1}]);
+ const x=v&&num(v[0])/100;if(!(x>0))return;
+ if(E.kind==='ar'){const k=x/raw;if(k<.8||k>1.25)return say('Écart trop grand : refais la mesure de cette longueur.');S.k=k}
+ else{const h=S.camH-S.planeH,t=S.tilt+Math.atan(h/D)-Math.atan(h/x);if(Math.abs(t)>6*rad)return say('Écart trop grand : vérifie la hauteur de l’objectif dans les réglages.');S.tilt=t}
+ save();cur=fresh();say('Étalonnage enregistré. Reprends la mesure.');calText();ui()}
+function fovStep(){const R=live.R;if(!R)return;const fw=mul([R[0][2],R[1][2],R[2][2]],-1);if(!calib.R){calib.R=fw;buzz();return ui()}
+ const th=Math.acos(Math.min(1,dot(fw,calib.R))),g=live.geo(),f=calib.d/Math.tan(th/2),fov=2*Math.atan(Math.max(g.vw,g.vh)*g.s/2/f)/rad;calib=null;
+ if(fov>45&&fov<100){S.fov=fov;S.fovOk=true;save();say('Tracé au doigt étalonné.')}else say('Résultat incohérent : recommence avec un détail plus loin.');calText();ui()}
+async function keep(){const m=measure(cur);if(!m)return;const v=await ask('Garder cette mesure',m.t+' '+(m.et||fE(m.e)),[{l:'Nom',v:TOOLS[cur.tool]+' '+(S.recs.length+1)}],'Garder');if(!v)return;
+ let img='';if(still){draw();const r=stageR(),d=devicePixelRatio||1,c=document.createElement('canvas'),z=Math.min(1,720/r.width);c.width=r.width*z;c.height=r.height*z;c.getContext('2d').drawImage(cv,r.left*cd,r.top*cd,r.width*cd,r.height*cd,0,0,c.width,c.height);try{img=c.toDataURL('image/jpeg',.72)}catch(e){}}
+ const rec={n:v[0]||'Mesure',t:m.t,e:m.et||fE(m.e),s:m.sub,d:new Date().toLocaleString('fr-BE',{dateStyle:'short',timeStyle:'short'}),m:mode,img};S.recs.unshift(rec);
+ if(!save()){rec.img='';if(!save()){S.recs.shift();return say('Mémoire pleine : efface d’anciens relevés.')}}
+ say('Mesure gardée dans Mes relevés.');renderRecs();nextShape()}
+
+/* ---------- dessin ---------- */
+const cv=$('cv'),cx=cv.getContext('2d');let cd=1,labels=[];
+function draw(){cd=Math.min(3,devicePixelRatio||1);const W=innerWidth,H=innerHeight;if(cv.width!==Math.round(W*cd)||cv.height!==Math.round(H*cd)){cv.width=Math.round(W*cd);cv.height=Math.round(H*cd)}
+ cx.setTransform(cd,0,0,cd,0,0);cx.clearRect(0,0,W,H);const r=stageR();cx.save();cx.beginPath();cx.rect(r.left,r.top,r.width,r.height);cx.clip();labels=[];
+ if(still){const a=toS([still.x,still.y]);cx.fillStyle='#2a2820';cx.fillRect(r.left,r.top,r.width,r.height);cx.drawImage(still.c,a[0],a[1],still.w*still.k*view.s,still.h*still.k*view.s)}
+ if(calib){cx.strokeStyle='#c1121f';cx.lineWidth=3;const c=live.center();for(const s of[-1,1]){cx.globalAlpha=(s<0)===!calib.R?1:.25;cx.beginPath();cx.moveTo(c[0]-90,c[1]+s*calib.d);cx.lineTo(c[0]+90,c[1]+s*calib.d);cx.stroke()}cx.globalAlpha=1;reticle(c,true)}
+ else if(E.kind==='photo'&&!E.H)drawRef();
+ else{done.forEach(s=>shape(s,true));shape(cur,false);
+  if(E.kind!=='photo'&&!cur.end){const c=E.center(),t=E.target&&E.project(E.target.p);reticle(needH()||!t?c:t,!!E.target||needH())}}
+ if(stroke&&stroke.scr.length>1){cx.strokeStyle='#17150f';cx.lineWidth=7;trace(stroke.scr);cx.strokeStyle='#f9cf1c';cx.lineWidth=4;trace(stroke.scr)}
+ flush();if(loupe&&still)drawLoupe(r);cx.restore()}
+const trace=(P,c)=>{cx.beginPath();let on=false;for(const p of P){if(!p){on=false;continue}on?cx.lineTo(p[0],p[1]):cx.moveTo(p[0],p[1]);on=true}if(c)cx.closePath();cx.lineJoin=cx.lineCap='round';cx.stroke()};
+function seg(P,c,old){cx.strokeStyle='#17150f';cx.lineWidth=old?5:7;trace(P,c);cx.strokeStyle=old?'#fff':'#f9cf1c';cx.lineWidth=old?2.5:4;trace(P,c)}
+let queue=[];const label=(t,p,big)=>{if(p&&t)queue.push([t,p,big])};
+function flush(){queue.reverse().sort((a,b)=>!!b[2]-!!a[2]).forEach(q=>putLabel(...q));queue=[]}
+function putLabel(t,p,big){cx.font=(big?'800 20px':'700 16px')+' "Barlow Semi Condensed","Roboto Condensed",sans-serif';const w=cx.measureText(t).width+14,h=big?30:24,r=stageR();
+ const x=Math.max(r.left+2,Math.min(r.right-w-2,p[0]-w/2)),y=Math.max(r.top+2,Math.min(r.bottom-h-2,p[1]-h/2));if(labels.some(l=>x<l[0]+l[2]&&x+w>l[0]&&y<l[1]+l[3]&&y+h>l[1]))return;labels.push([x,y,w,h]);
+ cx.fillStyle=big?'#17150f':'#f9cf1c';cx.beginPath();cx.roundRect?cx.roundRect(x,y,w,h,6):cx.rect(x,y,w,h);cx.fill();cx.fillStyle=big?'#fff':'#17150f';cx.textBaseline='middle';cx.fillText(t,x+7,y+h/2+1)}
+const midP=(a,b)=>mul(add(a,b),.5);
+function shape(s,old){const Q=s.pts.map(q=>q.p),P=Q.map(p=>E.project(p)),k=K(),poly=s.tool==='area'||s.tool==='vol',closed=poly&&(s.end||s.closed);if(!P.length)return;
+ let g=null,gp=null;if(!s.end&&!s.closed&&!s.free&&!old&&E.target&&E.kind!=='photo'&&P.length<maxPts()&&s.tool!=='height'){g=E.target.p;gp=E.project(g)}
+ let ht=s.h;if(ht==null&&!old&&needH()&&E.kind!=='photo')ht=heightAt(centerRay());const m=measure(s);
+ if(poly&&P.every(Boolean)&&P.length>2){cx.fillStyle='rgba(249,207,28,.32)';cx.beginPath();P.forEach((p,i)=>i?cx.lineTo(...p):cx.moveTo(...p));cx.closePath();cx.fill()}
+ if(ht!=null&&(s.tool==='height'||s.tool==='vol')&&E.kind!=='photo'){const u=s.tool==='vol'?axisOf(s):[0,1,0],T=Q.map(p=>E.project(add(p,mul(u,ht))));
+  if(s.tool==='vol'){seg(T,true,old);const st=s.free?Math.ceil(P.length/6):1;P.forEach((p,i)=>i%st||p&&T[i]&&seg([p,T[i]],false,old))}else if(P[0]&&T[0])seg([P[0],T[0]],false,old);
+  if(T[0]){dotp(T[0]);label(fL(Math.abs(ht)*(s.typed?1:k),.01),P[0]&&[(P[0][0]+T[0][0])/2+34,(P[0][1]+T[0][1])/2],!old&&s.tool==='height')}}
+ if(s.tool!=='dist')seg(P,closed,old);if(gp&&s.tool!=='dist'){cx.setLineDash([8,8]);seg([P.at(-1),gp],false,old);cx.setLineDash([])}
+ if(!s.free)P.forEach((p,i)=>p&&dotp(p,s.tool==='dist'?'':i+1));
+ if(s.tool==='dist')label(m&&m.t,P[0]&&[P[0][0],P[0][1]-32],true);
+ else if(s.end&&m&&m.t&&s.tool!=='height'&&!(s.tool==='line'&&P.length===2)){const v=P.filter(Boolean);if(v.length)label(m.t,s.tool==='angle'?P[1]&&[P[1][0],P[1][1]-32]:[v.reduce((a,p)=>a+p[0],0)/v.length,v.reduce((a,p)=>a+p[1],0)/v.length],true)}
+ if(!s.free&&s.tool!=='dist'){const A=g?[...Q,g]:Q,n=A.length;for(let i=1;i<n+(closed?1:0);i++){const a=A[i-1],b=A[i%n];label(fL(dist(a,b)*k,.004),E.project(midP(a,b)),!old&&n===2&&s.tool==='line')}}}
+function dotp(p,t=''){cx.beginPath();cx.arc(p[0],p[1],t?11:7,0,7);cx.fillStyle='#c1121f';cx.fill();cx.lineWidth=2;cx.strokeStyle='#fff';cx.stroke();if(t){cx.fillStyle='#fff';cx.font='700 14px sans-serif';cx.textAlign='center';cx.textBaseline='middle';cx.fillText(t,p[0],p[1]+.5);cx.textAlign='left'}}
+function reticle(c,ok){cx.lineWidth=5;for(const col of['#17150f',ok?'#f9cf1c':'#fff']){cx.strokeStyle=col;cx.beginPath();cx.arc(c[0],c[1],20,0,7);for(const[a,b]of[[1,0],[-1,0],[0,1],[0,-1]]){cx.moveTo(c[0]+a*12,c[1]+b*12);cx.lineTo(c[0]+a*30,c[1]+b*30)}cx.stroke();cx.lineWidth=2.5}
+ cx.fillStyle='#c1121f';cx.beginPath();cx.arc(c[0],c[1],3.5,0,7);cx.fill();
+ if(sampling){cx.strokeStyle='#c1121f';cx.lineWidth=5;cx.beginPath();cx.arc(c[0],c[1],26,-PI/2,-PI/2+2*PI*Math.min(1,(performance.now()-sampling.t0)/600));cx.stroke()}}
+function drawRef(){const P=photo.corners.map(toS);cx.fillStyle='rgba(249,207,28,.25)';cx.beginPath();P.forEach((p,i)=>i?cx.lineTo(...p):cx.moveTo(...p));cx.closePath();cx.fill();seg(P,true);
+ P.forEach((p,i)=>{cx.beginPath();cx.arc(p[0],p[1],15,0,7);cx.strokeStyle='#c1121f';cx.lineWidth=4;cx.stroke();cx.beginPath();cx.arc(p[0],p[1],2,0,7);cx.fillStyle='#c1121f';cx.fill();
+  const c=[0,1].map(k=>P.reduce((a,q)=>a+q[k],0)/4),d=Math.hypot(p[0]-c[0],p[1]-c[1])||1;label(String(i+1),[p[0]+(p[0]-c[0])/d*30,p[1]+(p[1]-c[1])/d*30])})}
+function drawLoupe(r){const[x,y]=loupe,R=62,left=x>r.left+r.width/2,X=left?r.left+R+8:r.right-R-8,Y=r.top+R+8,z=3;cx.save();cx.beginPath();cx.arc(X,Y,R,0,7);cx.clip();cx.fillStyle='#2a2820';cx.fillRect(X-R,Y-R,2*R,2*R);
+ const a=toS([still.x,still.y]);cx.drawImage(still.c,X+(a[0]-x)*z,Y+(a[1]-y)*z,still.w*still.k*view.s*z,still.h*still.k*view.s*z);cx.restore();
+ cx.strokeStyle='#fff';cx.lineWidth=4;cx.beginPath();cx.arc(X,Y,R,0,7);cx.stroke();cx.strokeStyle='#c1121f';cx.lineWidth=1.5;cx.beginPath();cx.moveTo(X-R,Y);cx.lineTo(X+R,Y);cx.moveTo(X,Y-R);cx.lineTo(X,Y+R);cx.stroke()}
+
+/* ---------- doigt : toucher = point, glisser = tracé, deux doigts = zoom ---------- */
+let ptr=new Map(),stroke=null,drag=null,pinch=null,loupe=null,down=null;
+const st=$('stage');
+const near=(P,x,y,d)=>{let b=-1,m=d;P.forEach((p,i)=>{if(p){const q=Math.hypot(p[0]-x,p[1]-y);if(q<m){m=q;b=i}}});return b};
+st.addEventListener('pointerdown',e=>{if(!E||calib)return;try{st.setPointerCapture(e.pointerId)}catch(x){}ptr.set(e.pointerId,[e.clientX,e.clientY]);
+ if(ptr.size===2){stroke=drag=down=loupe=null;if(still){const[a,b]=[...ptr.values()];pinch={d:Math.hypot(a[0]-b[0],a[1]-b[1]),b:toB((a[0]+b[0])/2,(a[1]+b[1])/2),s:view.s}}return}
+ if(ptr.size>2)return;const x=e.clientX,y=e.clientY;down=[x,y];if(still)loupe=[x,y];
+ if(E.kind==='photo'&&!E.H){const i=near(E.corners.map(toS),x,y,60);if(i>=0){const c=toS(E.corners[i]);drag={c:i,dx:c[0]-x,dy:c[1]-y};loupe=c}return}
+ if(E.kind!=='ar'&&!cur.free&&cur.pts.length&&!cur.end){const i=near(cur.pts.map(q=>E.project(q.p)),x,y,24);if(i>=0)drag={v:i}}});
+st.addEventListener('pointermove',e=>{if(!ptr.has(e.pointerId))return;ptr.set(e.pointerId,[e.clientX,e.clientY]);const x=e.clientX,y=e.clientY;
+ if(pinch&&ptr.size===2){const[a,b]=[...ptr.values()],mx=(a[0]+b[0])/2,my=(a[1]+b[1])/2;view.s=Math.max(1,Math.min(12,pinch.s*Math.hypot(a[0]-b[0],a[1]-b[1])/pinch.d));view.x=mx-pinch.b[0]*view.s;view.y=my-pinch.b[1]*view.s;return}
+ if(!down)return;
+ if(drag){if('c'in drag){const p=[x+drag.dx,y+drag.dy];E.corners[drag.c]=toB(...p);loupe=p}else{const h=E.pick(x,y);if(h){cur.pts[drag.v]={p:h.p,n:h.n,e:E.err(h.p)};drag.m=1}loupe=[x,y]}return}
+ if(still)loupe=[x,y];if(E.kind==='photo'&&!E.H||cur.end||needH()||!['line','area','vol'].includes(tool))return;
+ if(!stroke){if(Math.hypot(x-down[0],y-down[1])<9||cur.pts.length)return;const h=E.pick(...down)||E.pick(x,y);if(!h)return say(E.kind==='live'?'Trace sur le sol, sous l’horizon.':'Surface pas encore reconnue ici.'),down=null;stroke={h,P:[h.p],scr:[down]}}
+ const evs=e.getCoalescedEvents?e.getCoalescedEvents():[e];for(const v of evs.length?evs:[e]){const l=stroke.scr.at(-1);if(Math.hypot(v.clientX-l[0],v.clientY-l[1])<2.5)continue;
+  const p=E.kind==='ar'?hitPlane(E.ray(v.clientX,v.clientY),stroke.h.p,stroke.h.n):(E.pick(v.clientX,v.clientY)||{}).p;if(p){stroke.P.push(p);stroke.scr.push([v.clientX,v.clientY])}}});
+const up=e=>{if(!ptr.delete(e.pointerId))return;if(pinch){if(!ptr.size)pinch=null;loupe=null;return}
+ const d=down,sk=stroke,dg=drag;down=stroke=drag=null;loupe=null;if(!d||e.type==='pointercancel')return;
+ if(sk){if(sk.P.length<3)return;const px=dist(sk.P[0],sk.P[1])/Math.max(1,Math.hypot(sk.scr[1][0]-sk.scr[0][0],sk.scr[1][1]-sk.scr[0][1])),P=rdp(sk.P,px*.35);
+  if(tool!=='line'&&P.length<3)return say('Tracé trop court : entoure toute la surface.');cur.pts=P.map(p=>({p,n:sk.h.n,e:E.err(p)}));cur.free=true;buzz();closeShape();return}
+ if(dg&&(dg.m||'c'in dg))return ui();if(Math.hypot(e.clientX-d[0],e.clientY-d[1])>12||E.kind==='photo'&&!E.H||cur.end)return;
+ if(needH()){if(E.kind!=='photo')setHeight(heightAt(E.ray(...d)));return}
+ const h=E.pick(...d);h?addPoint(h):say(E.kind==='live'?'Touche le sol, au pied de l’objet.':'Rien de mesurable à cet endroit.')};
+st.addEventListener('pointerup',up);st.addEventListener('pointercancel',up);
+
+/* ---------- boucles, ouverture, fermeture ---------- */
+let raf=0,stream=null,xrs=null;
+function frame(){if(E.kind==='live'){live.target=live.m()?live.floor(live.ray(...live.center())):null}sampleTick();draw();readout()}
+function loop(){if(!E||E.kind==='ar')return;frame();raf=requestAnimationFrame(loop)}
+function open(eng,name,t){E=eng;mode=name;tool=t;done=[];sampling=calib=null;sayT=0;view={s:1,x:0,y:0};$('modeName').textContent=name;$('app').hidden=false;$('home').hidden=true;cur=fresh();ui()}
+function close(){cancelAnimationFrame(raf);if(stream)stream.getTracks().forEach(t=>t.stop());stream=null;$('vid').hidden=true;$('vid').srcObject=null;removeEventListener('deviceorientation',onOri);
+ if(xrs){const s=xrs;xrs=null;s.end().catch(()=>{})}still=null;live.frozen=null;E=null;ptr.clear();$('app').className='';$('app').hidden=true;$('dlg').hidden=true;$('home').hidden=false;renderRecs()}
+$('back').onclick=close;
+const limit=(p,ms)=>Promise.race([p,new Promise(r=>setTimeout(()=>r(null),ms))]);
+async function allow(list){if(!window.claude||!claude.use)return;try{const p=await limit(claude.use('permissions'),2500);if(p)await limit(p.request(list),20000)}catch(e){}}
+const note=(t,m)=>ask(t,m,[],'Compris');
+$('goLive').onclick=async()=>{
+ try{if(window.DeviceOrientationEvent&&DeviceOrientationEvent.requestPermission)await DeviceOrientationEvent.requestPermission()}catch(e){}
+ await allow(['camera','motion']);
+ try{stream=await navigator.mediaDevices.getUserMedia({audio:false,video:{facingMode:{ideal:'environment'},width:{ideal:1600},height:{ideal:1200}}})}
+ catch(e){stream=null;return note('Caméra non disponible ici',e.name==='NotFoundError'?'Aucune caméra trouvée.':'L’appli Claude bloque la caméra en direct. Ouvre cette page dans Chrome et autorise la caméra, ou utilise « Photo avec repère », qui marche ici.')}
+ live.R=null;live.seen=0;live.frozen=null;still=null;open(live,'Visée au sol','dist');const v=$('vid');v.hidden=false;v.srcObject=stream;v.play().catch(()=>{});addEventListener('deviceorientation',onOri);loop();
+ setTimeout(()=>{if(E===live&&!live.seen){close();note('Inclinaison non disponible ici','Le capteur d’inclinaison ne répond pas dans cette fenêtre. Ouvre cette page dans Chrome sur le téléphone.')}},4000);
+ if(!S.hAsked){const a=await ask('Hauteur du téléphone','À quelle hauteur du sol est l’objectif quand tu mesures ? Vérifie avec un vrai mètre : toute la précision en dépend.',[{l:'Hauteur (cm)',n:1,v:fr(S.camH*100,0)}]);const x=a&&num(a[0]);if(x>20&&x<400){S.camH=x/100;S.hAsked=1;save();fill()}}};
+$('freeze').onclick=()=>{if(E.kind==='photo'){pickPhoto();return}
+ if(live.frozen){live.frozen=null;still=null;view={s:1,x:0,y:0};return ui()}if(!live.R)return;const g=live.geo(),v=$('vid'),c=document.createElement('canvas');c.width=g.vw;c.height=g.vh;c.getContext('2d').drawImage(v,0,0);
+ still={c,w:g.vw,h:g.vh,k:g.s,x:g.cx-g.vw*g.s/2,y:g.cy-g.vh*g.s/2};live.frozen={R:live.R.map(r=>[...r]),g};say(S.fovOk?'Image figée : trace au doigt, zoome à deux doigts.':'Image figée. Pour un tracé au doigt précis, étalonne-le dans les réglages.');ui()};
+
+/* photo */
+async function pickPhoto(){const d=$('dlg');const p=ask('Quelle photo ?','Pose une feuille A4 ou une carte à plat sur la surface à mesurer, puis prends la photo la plus en face possible.',[],'Galerie');const f=d.querySelector('form'),b=btn('Prendre une photo',()=>{$('fCam').click();d.hidden=true},'red');b.type='button';f.insertBefore(b,f.lastChild);if(await p)$('fGal').click()}
+$('goPhoto').onclick=pickPhoto;
+for(const i of['fCam','fGal'])$(i).onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;let im;try{im=await createImageBitmap(f,{imageOrientation:'from-image'})}catch(x){try{im=new Image;im.src=URL.createObjectURL(f);await im.decode()}catch(y){return note('Photo illisible','Essaie avec une photo JPEG ou PNG.')}}loadPhoto(im)};
+function loadPhoto(im){const z=Math.min(1,3000/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*z);c.height=Math.round(im.height*z);c.getContext('2d').drawImage(im,0,0,c.width,c.height);
+ cancelAnimationFrame(raf);photo.H=null;open(photo,'Photo','area');still={c,w:c.width,h:c.height,k:1,x:0,y:0};const w=c.width,h=c.height;photo.corners=[[.3,.38],[.7,.38],[.7,.62],[.3,.62]].map(p=>[p[0]*w,p[1]*h]);fit();ui();fit();loop()}
+function fit(){const r=stageR(),s=Math.min(r.width/still.w,r.height/still.h);fit.s=s;view={s,x:r.left+(r.width-still.w*s)/2,y:r.top+(r.height-still.h*s)/2};photo.pxk=1/s}
+$('refSel').onchange=()=>{$('refCustom').hidden=$('refSel').value!=='x'};
+$('refOk').onclick=()=>{let[a,b]=$('refSel').value==='x'?[num($('refL').value)*10,num($('refW').value)*10]:$('refSel').value.split(',').map(Number);if(!(a>0&&b>0))return say('Écris les deux dimensions du repère.');a/=1000;b/=1000;const C=photo.corners;
+ const cr=C.map((p,i)=>{const q=C[(i+1)%4],r=C[(i+2)%4];return Math.sign((q[0]-p[0])*(r[1]-q[1])-(q[1]-p[1])*(r[0]-q[0]))});if(new Set(cr).size>1||!cr[0])return say('Les coins se croisent : suis l’ordre 1, 2, 3, 4 autour du repère.');
+ const D=[[0,0],[a,0],[a,b],[0,b]],H=solveH(C,D),Hi=solveH(D,C);if(!H||!Hi)return say('Coins mal placés : recommence.');
+ photo.H=H;photo.Hi=Hi;photo.sg=Math.sign(H[6]*C[0][0]+H[7]*C[0][1]+H[8]);const sides=C.map((p,i)=>Math.hypot(p[0]-C[(i+1)%4][0],p[1]-C[(i+1)%4][1]));photo.pxk=1/view.s;photo.rel=Math.min(.2,.7*photo.pxk/Math.min(...sides));
+ say(photo.rel>.02?'Repère petit sur l’image : précision limitée. Rapproche-toi si possible.':'Repère validé. Trace au doigt ou pose des points.');cur=fresh();ui()};
+
+/* réalité augmentée */
+let arOk=false,arWhy='';
+(async()=>{const t=$('arState');if(!window.isSecureContext||!navigator.xr){arWhy='Ce navigateur ne propose pas la réalité augmentée. Ouvre l’adresse web de l’appli dans Chrome sur le Galaxy A50, avec « Services Google Play pour la RA » installé.';t.textContent='À ouvrir dans Chrome, à son adresse web';return}
+ try{arOk=await navigator.xr.isSessionSupported('immersive-ar')}catch(e){}
+ t.textContent=arOk?'Prêt sur ce téléphone':'À ouvrir dans Chrome, à son adresse web';if(!arOk)arWhy='La réalité augmentée est bloquée dans cette fenêtre ou absente de cet appareil. Il faut ouvrir l’adresse web de l’appli dans Chrome, avec « Services Google Play pour la RA » installé depuis le Play Store. Ici, utilise « Photo avec repère ».'})();
+$('goAR').onclick=async()=>{if(!arOk)return note('Mesure 3D non disponible ici',arWhy||'Vérification en cours, réessaie dans un instant.');
+ let s;try{open(ar,'Mesure 3D','dist');$('app').className='ar';
+  s=await navigator.xr.requestSession('immersive-ar',{requiredFeatures:['hit-test','dom-overlay'],domOverlay:{root:$('app')}});xrs=s;
+  s.addEventListener('end',()=>{if(E===ar){xrs=null;close()}});$('app').addEventListener('beforexrselect',e=>e.preventDefault());
+  const gc=document.createElement('canvas'),gl=gc.getContext('webgl',{xrCompatible:true,alpha:true});await gl.makeXRCompatible();const layer=new XRWebGLLayer(s,gl);s.updateRenderState({baseLayer:layer});
+  const ref=await s.requestReferenceSpace('local'),vs=await s.requestReferenceSpace('viewer');Object.assign(ar,{P:null,pos:null,target:null,last:null,touch:null,aim:null});
+  const opt={entityTypes:['plane','point']};let src,tsrc=null;try{src=await s.requestHitTestSource({space:vs,...opt})}catch(e){src=await s.requestHitTestSource({space:vs})}
+  try{tsrc=await s.requestHitTestSourceForTransientInput({profile:'generic-touchscreen',...opt})}catch(e){}
+  const hit=r=>{const q=r&&r.getPose(ref);if(!q)return null;const m=q.transform.matrix;return{p:[m[12],m[13],m[14]],n:norm([m[4],m[5],m[6]]),t:performance.now()}};
+  const tick=(t,f)=>{if(!xrs)return;s.requestAnimationFrame(tick);gl.bindFramebuffer(gl.FRAMEBUFFER,layer.framebuffer);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT);
+   const vp=f.getViewerPose(ref);if(vp&&!vp.emulatedPosition){const v=vp.views[0];ar.P=v.projectionMatrix;ar.M=v.transform.matrix;ar.V=v.transform.inverse.matrix;const o=v.transform.position;ar.pos=[o.x,o.y,o.z];
+    const M=vp.transform.matrix;ar.aim={o:[M[12],M[13],M[14]],d:norm([-M[8],-M[9],-M[10]])};
+    ar.target=hit(f.getHitTestResults(src)[0]);if(ar.target)ar.last=ar.target;
+    if(tsrc)for(const r of f.getHitTestResultsForTransientInput(tsrc)){const h=hit(r.results[0]);if(h)ar.touch=h}}
+   else ar.target=null;
+   if(ar.pos)frame();else readout()};
+  s.requestAnimationFrame(tick)}
+ catch(e){if(s)try{xrs=null;s.end()}catch(x){}close();note('Mesure 3D impossible','Vérifie que « Services Google Play pour la RA » est installé et à jour, puis autorise la caméra. ('+(e.message||e.name)+')')}};
+
+/* ---------- règle et niveau ---------- */
+let trf=0,lv=null;const tcv=$('tcv');
+function openTool(n){$('home').hidden=true;$('tool').hidden=false;$('tname').textContent=n}
+$('tback').onclick=()=>{cancelAnimationFrame(trf);removeEventListener('deviceorientation',lvl);$('tool').hidden=true;$('home').hidden=false};
+function tctx(){const r=tcv.getBoundingClientRect(),d=devicePixelRatio||1;tcv.width=r.width*d;tcv.height=r.height*d;const c=tcv.getContext('2d');c.scale(d,d);return[c,r.width,r.height]}
+let rm=60,adj=false;
+$('goRule').onclick=()=>{openTool('Règle à l’écran');adj=!S.ppmm;if(!S.ppmm)S.ppmm=96/25.4*1.02;rule()};
+function rule(){const[c,W,H]=tctx(),k=S.ppmm;c.fillStyle='#f9cf1c';c.fillRect(0,0,96,H);c.fillStyle='#17150f';c.font='800 20px "Barlow Semi Condensed",sans-serif';c.textBaseline='middle';
+ for(let i=0;i*k<H;i++){const y=i*k,l=i%10?i%5?16:26:40;c.fillRect(0,y-.6,l,1.2);if(i%10===0&&i){c.fillStyle='#c1121f';c.fillText(i/10,50,y);c.fillStyle='#17150f'}}
+ if(adj){c.strokeStyle='#17150f';c.lineWidth=2;const w=53.98*k,h=85.6*k;c.fillStyle='#f3efe2';c.fillRect(110,10,w,h);c.strokeRect(110,10,w,h);c.fillStyle='#17150f';c.font='700 18px "Barlow Semi Condensed",sans-serif';c.fillText('Carte bancaire ici',122,10+h/2)}
+ else{c.fillStyle='#c1121f';c.fillRect(0,rm-1,W,2);c.fillStyle='#17150f';c.font='800 44px "Barlow Semi Condensed",sans-serif';c.fillText(fr(rm/k,1)+' mm',112,Math.max(34,rm>H-190?rm-40:rm+38))}
+ const t=$('tc');t.innerHTML='';if(adj){const l=document.createElement('label');l.textContent='Règle le cadre à la taille exacte de la carte';const r=document.createElement('input');r.type='range';r.min=2.5;r.max=9;r.step=.01;r.value=k;r.style.padding=0;r.oninput=()=>{S.ppmm=+r.value;const keepr=r;rule2()};l.append(r);t.append(l,btn('C’est la bonne taille',()=>{adj=false;save();rule()},'go'));rule2=()=>{const a=t.firstChild;const f=document.activeElement;drawOnly()}}
+ else t.append(btn('Réétalonner avec une carte',()=>{adj=true;rule()}))}
+let rule2=()=>{};
+function drawOnly(){const t=$('tc'),kids=[...t.children];const save0=t.cloneNode(false);rule();t.replaceChildren(...kids)}
+tcv.addEventListener('pointermove',e=>{if($('tname').textContent[0]==='R'&&!adj&&e.buttons){rm=e.offsetY;rule()}});tcv.addEventListener('pointerdown',e=>{if($('tname').textContent[0]==='R'&&!adj){rm=e.offsetY;rule()}});
+function lvl(e){if(e.beta==null)return;const b=e.beta*rad,g=e.gamma*rad,v=[-Math.cos(b)*Math.sin(g),Math.sin(b),Math.cos(b)*Math.cos(g)];lv=lv?lv.map((x,i)=>x+(v[i]-x)*.15):v}
+$('goLevel').onclick=async()=>{try{if(window.DeviceOrientationEvent&&DeviceOrientationEvent.requestPermission)await DeviceOrientationEvent.requestPermission()}catch(e){}await allow(['motion']);openTool('Niveau à bulle');$('tc').innerHTML='';lv=null;addEventListener('deviceorientation',lvl);const t0=Date.now();
+ const go=()=>{if($('tool').hidden)return;const[c,W,H]=tctx();c.textAlign='center';c.textBaseline='middle';c.fillStyle='#17150f';
+  if(!lv){c.font='600 18px "Barlow Semi Condensed",sans-serif';c.fillText(Date.now()-t0>1500?'Capteur non disponible ici : ouvre la page dans Chrome.':'Capteur en attente…',W/2,H/2)}
+  else{const n=norm(lv),flat=Math.abs(n[2])>.75;let a,ok;
+   if(flat){const X=Math.asin(n[0])/rad,Y=Math.asin(n[1])/rad;a=Math.acos(Math.min(1,Math.abs(n[2])))/rad;ok=a<.3;c.fillStyle=ok?'#f9cf1c':'#f3efe2';c.fillRect(0,0,W,H);const R=Math.min(W,H)*.36;c.strokeStyle='#17150f';c.lineWidth=3;for(const q of[1,.5,.16]){c.beginPath();c.arc(W/2,H*.42,R*q,0,7);c.stroke()}
+    const m=Math.min(1,Math.hypot(X,Y)/15)*R*.86,t=Math.atan2(-Y,X);c.fillStyle='#c1121f';c.beginPath();c.arc(W/2+Math.cos(t)*m,H*.42+Math.sin(t)*m,R*.14,0,7);c.fill()}
+   else{a=Math.atan2(n[0],n[1])/rad;a=((a+45)%90+90)%90-45;ok=Math.abs(a)<.3;c.fillStyle=ok?'#f9cf1c':'#f3efe2';c.fillRect(0,0,W,H);c.save();c.translate(W/2,H*.42);c.rotate(a*rad);c.fillStyle='#17150f';c.fillRect(-W,0,2*W,H*2);c.restore();c.strokeStyle='#c1121f';c.lineWidth=3;c.beginPath();c.moveTo(20,H*.42);c.lineTo(W-20,H*.42);c.stroke()}
+   c.fillStyle=flat?'#17150f':'#fff';c.font='800 64px "Barlow Semi Condensed",sans-serif';c.fillText(fr(Math.abs(a),1)+'°',W/2,H*.86)}trf=requestAnimationFrame(go)};go()};
+
+/* ---------- accueil ---------- */
+function renderRecs(){$('recs').innerHTML=S.recs.length?S.recs.map((r,i)=>'<div class="rec">'+(/^data:image\/jpeg;base64,[\w+/=]+$/.test(r.img)?'<img alt="Photo annotée" src="'+r.img+'">':'')+'<div>'+esc(r.n)+'<br><b>'+esc(r.t)+'</b> '+esc(r.e)+'<br><small>'+esc(r.s)+'<br>'+esc(r.m)+', '+esc(r.d)+'</small></div><button data-i="'+i+'">Effacer</button></div>').join(''):'<p>Rien pour l’instant. Après une mesure, touche « Garder ».</p>';$('copyAll').disabled=$('clearAll').disabled=!S.recs.length}
+$('recs').onclick=e=>{const i=e.target.dataset.i;if(i!=null){S.recs.splice(+i,1);save();renderRecs()}};
+$('copyAll').onclick=async()=>{const t=S.recs.map(r=>r.n+' : '+r.t+' ('+r.e+') — '+r.s+' — '+r.d).join('\n');try{await navigator.clipboard.writeText(t);$('copyAll').textContent='Liste copiée'}catch(e){$('copyAll').textContent='Copie refusée'}setTimeout(()=>$('copyAll').textContent='Copier la liste',2000)};
+$('clearAll').onclick=async()=>{if(await ask('Tout effacer ?','Les '+S.recs.length+' relevés seront supprimés définitivement.',[],'Effacer')){S.recs=[];save();renderRecs()}};
+function calText(){$('calInfo').textContent='Étalonnage 3D : '+(S.k===1?'non fait':(S.k>1?'+':'')+fr((S.k-1)*100,2)+' %')+'. Inclinaison : '+(S.tilt?fr(S.tilt/rad,2)+'°':'non fait')+'. Tracé au doigt en visée : '+(S.fovOk?'fait ('+fr(S.fov,1)+'°)':'non fait')+'.'}
+function fill(){$('unit').value=S.unit;$('camH').value=fr(S.camH*100,1);$('planeH').value=fr(S.planeH*100,1);calText()}
+$('unit').onchange=()=>{S.unit=$('unit').value;save()};
+$('camH').onchange=()=>{const x=num($('camH').value);if(x>10&&x<500){S.camH=x/100;S.hAsked=1;save()}fill()};
+$('planeH').onchange=()=>{const x=num($('planeH').value);if(x>=0&&x/100<S.camH-.05){S.planeH=x/100;save()}fill()};
+$('calReset').onclick=()=>{S.k=1;S.tilt=0;S.fov=66;S.fovOk=false;save();calText()};
+{const b=btn('Étalonner le tracé au doigt (visée)',async()=>{await $('goLive').onclick();if(E===live){const r=stageR();calib={d:Math.min(r.height*.3,190),R:null};ui()}});$('calReset').before(b)}
+const tp=()=>{const W=$('tape').clientWidth||360,n=Math.ceil(W/8);let s='<rect y="22" width="'+W+'" height="76" fill="#fff3b0"/><rect y="22" width="'+W+'" height="3" fill="#17150f"/><rect y="95" width="'+W+'" height="3" fill="#17150f"/>';
+ for(let i=1;i<n;i++){const x=i*8,l=i%10?i%5?14:22:34;s+='<rect x="'+x+'" y="25" width="'+(i%10?1.4:2.4)+'" height="'+l+'" fill="#17150f"/>';if(i%10===0)s+='<text x="'+x+'" y="87" text-anchor="middle" font-size="30" font-weight="800" fill="'+(i%100?'#17150f':'#c1121f')+'">'+i/10+'</text>'}
+ s+='<path d="M0 14h12v92H0z" fill="#8d8a80"/><path d="M0 98h12v22H0z" fill="#6f6c63"/>';$('tape').innerHTML=s};
+const rot=new ResizeObserver(tp);rot.observe($('tape'));tp();fill();renderRecs();
+addEventListener('resize',()=>{if(E&&E.kind==='photo'&&still)fit()});
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&stream&&E===live)close()});
+window.__metre={get S(){return S},get cur(){return cur},measure:()=>measure(cur),live,ar,photo,loadPhoto,get view(){return view}};
+}
+</script></body></html>
