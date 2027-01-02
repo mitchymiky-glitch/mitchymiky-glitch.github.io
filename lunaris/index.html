@@ -3166,7 +3166,7 @@ function rvInitPl(){
  const good=p=>p&&p.n&&isFinite(p.la)&&isFinite(p.lo)&&Math.abs(p.la)<=90&&Math.abs(p.lo)<=180;
  let L=wxLS.get('lunaris.rv.pl');
  // lieux donnés par l’adresse (#lieux=Nom,lat,lon,pays,fuseau;…) : rangés dans ce téléphone, jamais envoyés
- try{const m=location.hash.match(/^#lieux=(.+)/);if(m){L=decodeURIComponent(m[1]).split(';').map(x=>x.split(',')).map(a=>({n:a[0],la:+a[1],lo:+a[2],cc:a[3]||'',tz:a[4]||''}));wxLS.set('lunaris.rv.pl',L)}}catch(e){}
+ try{const m=location.hash.match(/^#lieux=(.+)/);if(m&&!Array.isArray(L)){L=decodeURIComponent(m[1]).split(';').map(x=>x.split(',')).map(a=>({n:a[0],la:+a[1],lo:+a[2],cc:a[3]||'',tz:a[4]||''}));wxLS.set('lunaris.rv.pl',L)}}catch(e){}
  RV.pl=(Array.isArray(L)?L:RVD0).filter(good).slice(0,6).map(p=>Object.assign({},p,{la:+p.la,lo:+p.lo,n:String(p.n)}));
  RV.at=String(wxLS.get('lunaris.rv.at')||(rvGpsOk()?'gps':RV.pl.length?rvKey(RV.pl[0]):'page'));
  $('rvpl').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
