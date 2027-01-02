@@ -1,0 +1,1124 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Promenade en forêt</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="claude:search" content="Application de promenade en forêt pour la Belgique, la France et l'Espagne : liste des bois et forêts, rose des vents entourée de couronnes de boutons, guidage par GPS, boussole et caméra vers le point de départ, carte, parcours, lampe, SOS en morse lumineux ou sonore, numéros d'urgence. Style vert forêt. Autres noms : GPS de randonnée, boussole, aide aux promeneurs perdus.">
+<style>
+:root{color-scheme:dark;--bg:#0c1a12;--pan:#14291c;--line:#2f5a3f;--ink:#f4f1e1;--dim:#b3c7b4;--g:#4be37f;--b:#4db2ff;--y:#ffd23f;--r:#ff5a4d}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 system-ui,Roboto,sans-serif;display:flex;flex-direction:column;height:100dvh;overflow:hidden}
+button,input,select{font:inherit;color:inherit}
+button,.bt{min-height:46px;border:1px solid var(--line);background:var(--pan);border-radius:10px;padding:8px 12px;cursor:pointer;touch-action:manipulation;color:var(--ink);text-decoration:none;display:inline-flex;align-items:center;justify-content:center;text-align:center;font-weight:600;line-height:1.2}
+button:disabled{opacity:.5}
+.go{background:var(--g);color:#04210f;border:0}.red{background:#d9302a;color:#fff;border:0}.yel{background:var(--y);color:#231a00;border:0}
+:focus-visible{outline:2px solid var(--y);outline-offset:2px}
+.num{font-family:"sans-serif-condensed","Roboto Condensed","Arial Narrow",system-ui,sans-serif;font-variant-numeric:tabular-nums}
+[hidden]{display:none!important}
+.view{flex:1;min-height:0;overflow:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+
+<style>
+header{flex:none;padding:6px 10px 5px;background:#12301f;border-bottom:2px solid var(--line)}
+#h1{display:flex;align-items:baseline;justify-content:space-between;gap:8px}#hD{font-size:15px;font-weight:600}#hH{font-size:27px;font-weight:700;line-height:1;color:var(--y)}
+#h2{display:flex;gap:5px;margin-top:5px;font-size:13px}#h2 div{flex:1 1 auto;text-align:center;background:#0c1a12;border-radius:6px;padding:3px 5px;white-space:nowrap;border-bottom:2px solid var(--line)}
+#h2 .ok{border-color:var(--g)}#h2 .mid{border-color:var(--y)}#h2 .bad{border-color:var(--r)}
+#hP{margin-top:5px;font-size:14px;line-height:1.25;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;color:#dfe9d6}
+#home{display:flex;flex-direction:column;align-items:center;gap:6px;padding:6px}#home>#ins,#home>#act,#home>#st{flex:1 0 auto}#act button{height:auto}#st div{display:flex;flex-direction:column;justify-content:center}
+#ins,#cIns{display:flex;align-items:center;gap:10px;background:#0e2a41;border-radius:12px;padding:7px 10px;min-height:58px;width:100%;flex:none}
+#ins svg,#cIns svg{width:40px;height:40px;flex:none}
+#ins p,#cIns p{margin:0;font-size:17px;font-weight:650;line-height:1.2}#ins small,#cIns small{display:block;color:#c2daee;font-size:14px;font-weight:400;margin-top:2px}
+#crown{position:relative;width:min(100%,max(330px,calc(100dvh - 306px)),620px);aspect-ratio:1;flex:none}
+#cw{position:absolute;inset:0;width:100%;height:100%;user-select:none;-webkit-user-select:none}
+#cw .s{cursor:pointer;touch-action:manipulation}#cw .s path.f{fill:#1b3c28;stroke:#0c1a12;stroke-width:2.5}#cw .s path.i{fill:none;stroke:var(--ink);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+#cw text{font:600 13.2px "sans-serif-condensed","Roboto Condensed",system-ui,sans-serif;fill:var(--ink);text-anchor:middle;pointer-events:none}
+#cw .in path.f{fill:#4a2320}#cw .sos path.f{fill:#d9302a}#cw .s.on path.f{fill:var(--y)}#cw .s.on text{fill:#231a00}#cw .s.on path.i{stroke:#231a00}#cw .s:active path.f{fill:#5d8f6c}#cw .s:focus-visible{outline:none}#cw .s:focus-visible path.f{stroke:var(--y)}
+#slot{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none}
+#rw{position:relative;flex:none;width:56.5%;pointer-events:auto}#r3{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#rose{width:100%;aspect-ratio:1;touch-action:none;display:block;user-select:none;-webkit-user-select:none}#rose.d3{position:relative;aspect-ratio:10/9}
+#rose text{font-family:"sans-serif-condensed","Roboto Condensed",system-ui,sans-serif;text-anchor:middle}
+.big #cw{display:none}.big #slot #rw{width:100%}
+.tz{flex:none!important;width:46px;min-width:46px;height:46px;min-height:46px!important;padding:0!important;border:0;background:none!important}.tz svg{width:34px;height:34px;display:block}
+#crown>.tz,#sosC{position:absolute;bottom:0;width:44px;min-width:44px;height:44px;min-height:44px!important}#crown>.tz[data-z="-1"]{left:0}#crown>.tz[data-z="1"]{right:0}#sosC{top:0;right:0;bottom:auto;padding:0;font-size:14px;display:none}.big #sosC{display:block}
+.z0 #crown{width:min(82%,max(290px,calc((100dvh - 306px)*.82)),510px)}
+#insT,#cT{font-size:calc(17px*var(--z,1))}#ins small,#cIns small{font-size:calc(14px*var(--z,1))}
+.page>*{zoom:var(--z,1)}.large.im #h2,.large.im #hP{display:none}
+#pied{flex:none;display:flex;align-items:center;justify-content:space-between;background:#12301f;border-top:2px solid var(--line);padding:1px 8px;font-size:15px}
+#st{display:flex;gap:5px;width:100%;flex:none;font-size:13px;text-align:center}#st div{flex:1;background:var(--pan);border-radius:8px;padding:4px 2px;color:var(--dim);line-height:1.2}#st b{display:block;font-size:17px;color:var(--ink);white-space:nowrap}
+#act{display:flex;gap:6px;width:100%;flex:none}#act button{flex:1;font-weight:700;min-height:50px;padding:4px 8px}#main{flex:2.2!important}
+@keyframes fl{50%{opacity:.35}}.flash{animation:fl .55s linear infinite}
+@media (orientation:landscape) and (max-height:560px){#home{display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto auto auto 1fr;align-content:start}#crown{grid-row:1/5;width:min(50vw,max(236px,calc(100dvh - 112px)))}#home>:not(#crown){grid-column:2}}
+</style>
+<header><div id="h1"><span id="hD">—</span><span id="hH" class="num">--:--</span></div>
+<div id="h2" class="num"><div id="hB">Batterie —</div><div id="hN">Réseau —</div><div id="hG">GPS arrêté</div><div id="hC">Cap —</div></div><div id="hP">Position inconnue : touchez « Démarrer ».</div></header>
+
+<main id="home" class="view">
+ <div id="ins"><svg viewBox="0 0 48 48" aria-hidden="true"><path id="insP" d="M24 5 40 40 24 32 8 40Z" fill="#4be37f"/></svg><p aria-live="polite"><span id="insT">Bienvenue en forêt</span><small id="insS">Touchez « Démarrer » pour activer le GPS et la boussole.</small></p></div>
+ <div id="crown"><svg id="cw" viewBox="-202 -202 404 404" aria-label="Couronnes de boutons autour de la boussole"></svg><div id="slot"><div id="rw"><canvas id="r3" hidden></canvas><svg id="rose" viewBox="-212 -212 424 424" role="img" aria-label="Rose des vents : flèche verte vers le départ ou la destination, flèche bleue vers le chemin à prendre"></svg></div></div><button class="tz" data-z="-1" aria-label="Réduire"><svg viewBox="0 0 34 34"><path d="M3 31V5L29 31Z" fill="#ff3b30" stroke="#04210f" stroke-width="2" stroke-linejoin="round"/></svg></button><button class="tz" data-z="1" aria-label="Agrandir"><svg viewBox="0 0 34 34"><path d="M31 31V5L5 31Z" fill="#2fd566" stroke="#04210f" stroke-width="2" stroke-linejoin="round"/></svg></button><button id="sosC" class="red">SOS</button></div>
+ <div id="act"><button id="main" class="go">Démarrer</button><button id="sec">Démo</button></div>
+ <div id="st" class="num"><div>parcouru<b id="s1">0 m</b></div><div>durée<b id="s2">0 min</b></div><div>vers le départ<b id="s3">—</b></div><div>nuit à<b id="s4">—</b></div></div>
+</main>
+
+<style>
+.page{padding:0 14px 24px}.top{position:sticky;top:0;z-index:2;background:var(--bg);display:flex;align-items:center;gap:10px;padding:8px 0;margin-bottom:4px}.top h1{font-size:22px;line-height:1.1;margin:0;flex:1}.top button{flex:none;background:#1f4a30}
+.page h2{font-size:18px;margin:20px 0 6px;color:var(--y)}.page p{margin:6px 0;color:#dbe6d3}
+.row{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}.row>*{flex:1 1 auto}
+.ch button{min-height:44px;padding:6px 7px;font-size:15px}.ch .on{background:var(--y);color:#231a00;border-color:var(--y)}
+.page label{display:block;margin-top:12px;font-size:15px}.page input:not([type=range]):not([type=checkbox]),.page select{width:100%;min-height:46px;font-size:16px;background:#08120c;border:1px solid var(--line);border-radius:10px;padding:8px 10px;margin-top:4px}
+.page input[type=range]{width:100%;height:44px;accent-color:var(--y)}
+.ck{display:flex!important;gap:12px;align-items:center;min-height:46px}.ck input{width:26px;height:26px;accent-color:var(--g);flex:none}
+.li{list-style:none;margin:0;padding:0}.li>li{border-bottom:1px solid var(--line);padding:10px 0}
+.li summary{list-style:none;cursor:pointer;display:flex;gap:10px;align-items:center;min-height:44px}.li summary::-webkit-details-marker{display:none}.li summary span{flex:1}.li b{font-size:17px}.li small{display:block;color:var(--dim);font-size:14px}.li .d{flex:none;text-align:right;font-weight:700;font-size:16px;color:var(--g)}
+.star{color:var(--y);letter-spacing:1px;font-size:14px}
+.msg{background:#3b2e08;border-radius:10px;padding:8px 12px;font-size:15px}.msg:empty{display:none}
+#forets .top+*{margin-top:0}
+</style>
+<main id="forets" class="view page" hidden><div class="top"><button data-home>Boussole</button><h1>Bois et forêts</h1></div>
+ <input id="fQ" type="search" placeholder="Nom, région, mot (ex. : cascade)" aria-label="Chercher une forêt">
+ <div class="row ch" id="fP"><button data-p="" class="on">Les 3 pays</button><button data-p="BE">Belgique</button><button data-p="FR">France</button><button data-p="ES">Espagne</button></div>
+ <div class="row ch" id="fS"><button data-s="mix" class="on">Proches et belles</button><button data-s="near">Plus proches</button><button data-s="star">Plus belles</button></div>
+ <button id="fO" class="go" style="width:100%">Chercher tous les bois autour de moi</button><p id="fM" class="msg" role="status"></p>
+ <ul id="fL" class="li"></ul><button id="fX" style="width:100%;margin-top:10px">Afficher la suite</button></main>
+
+<main id="parcours" class="view page" hidden><div class="top"><button data-home>Boussole</button><h1>Parcours</h1></div>
+ <p id="pW"></p><p id="pM" class="msg" role="status"></p>
+ <h2>Promenade libre</h2><p>Vous allez où vous voulez. Chaque pas est mémorisé pour vous ramener.</p><button id="pF" class="go" style="width:100%">Partir librement d'ici</button>
+ <h2>Boucle créée pour vous</h2><p>Un aller-retour en boucle sur les vrais chemins, fléché par l'application.</p><div class="row ch" id="pK"><button data-k="2">2 km</button><button data-k="4">4 km</button><button data-k="6">6 km</button><button data-k="8">8 km</button><button data-k="10">10 km</button></div><ul id="pB" class="li"></ul>
+ <h2>Promenades balisées des environs</h2><p id="pD" hidden>Disponibles hors de la démonstration, avec internet.</p><button id="pR" style="width:100%">Chercher les promenades balisées</button><ul id="pL" class="li"></ul></main>
+
+<style>
+#carte{display:flex;flex-direction:column;overflow:hidden}#mb{position:relative;flex:1;min-height:200px;background:#10241a}#mc{position:absolute;inset:0;width:100%;height:100%;touch-action:none}
+.bar{display:flex;gap:6px;padding:6px 8px;flex:none}.bar button{flex:1 1 auto;padding:4px 3px;font-size:14px}.bar .k{flex:0 0 48px;font-size:22px}.bar .on{background:var(--y);color:#231a00}
+#mI{flex:none;padding:6px 12px;font-size:15px;line-height:1.3;background:var(--pan)}#mI b{color:var(--y)}#mA{font-size:13px;color:var(--dim)}#mA:empty{display:none}
+#camera{display:flex;flex-direction:column;overflow:hidden}#cIns{border-radius:0}#cb{position:relative;flex:1;min-height:160px;background:#050c08;overflow:hidden}#cb video,#cb canvas#cv{position:absolute;inset:0;width:100%;height:100%}#cb video{object-fit:cover}
+#slot2{flex:none;display:flex;justify-content:center;background:#0b1710;padding:2px 0}#slot2 #rw{width:min(62vw,34dvh)}#slot2:empty{display:none}
+@media (orientation:landscape) and (max-height:560px){#camera{display:grid;grid-template-columns:1fr auto;grid-template-rows:auto 1fr auto}#cIns{grid-column:1}#cb{grid-column:1;min-height:60px}#slot2{grid-column:2;grid-row:1/4;align-items:center}#slot2 #rw{width:min(40vw,62dvh)}}
+#nums a{justify-content:space-between;width:100%;margin-top:7px;min-height:52px;text-align:left}#nums a b{font-size:22px}
+#tests{width:100%;border-collapse:collapse}#tests td{padding:8px 4px;border-bottom:1px solid var(--line);font-size:15px;vertical-align:top}#tests td:last-child{text-align:right}.y{color:var(--g)}.n{color:#ffab9f}
+.co{font-size:21px;font-weight:700;margin:4px 0!important;color:var(--ink)!important}
+</style>
+<main id="carte" class="view" hidden><div class="bar"><button data-home>Boussole</button><button id="mR" class="on">Me suivre</button><button id="mT">Fond</button><button id="mo" class="k" aria-label="Dézoomer">−</button><button id="mi" class="k" aria-label="Zoomer">+</button></div><div id="mb"><canvas id="mc"></canvas></div><div id="mI"><div id="mX"></div><div id="mA"></div></div><div class="bar"><button class="tz" data-z="-1" aria-label="Réduire"><svg viewBox="0 0 34 34"><path d="M3 31V5L29 31Z" fill="#ff3b30" stroke="#04210f" stroke-width="2" stroke-linejoin="round"/></svg></button><button id="mG" class="go">Ramène-moi</button><button id="mO">Obstacle</button><button id="mC">Caméra</button><button class="tz" data-z="1" aria-label="Agrandir"><svg viewBox="0 0 34 34"><path d="M31 31V5L5 31Z" fill="#2fd566" stroke="#04210f" stroke-width="2" stroke-linejoin="round"/></svg></button></div></main>
+
+<main id="camera" class="view" hidden><div id="cIns"><svg viewBox="0 0 48 48" aria-hidden="true"><path id="cP" d="" fill="#4db2ff"/></svg><p><span id="cT"></span><small id="cS"></small></p></div><div id="cb"><video id="vid" playsinline muted></video><canvas id="cv"></canvas></div><div id="slot2"></div><div class="bar"><button class="tz" data-z="-1" aria-label="Réduire"><svg viewBox="0 0 34 34"><path d="M3 31V5L29 31Z" fill="#ff3b30" stroke="#04210f" stroke-width="2" stroke-linejoin="round"/></svg></button><button data-home>Boussole</button><button id="cR">Rose : oui</button><button id="c3">2D / 3D</button><button id="cL">Lampe</button><button class="tz" data-z="1" aria-label="Agrandir"><svg viewBox="0 0 34 34"><path d="M31 31V5L5 31Z" fill="#2fd566" stroke="#04210f" stroke-width="2" stroke-linejoin="round"/></svg></button></div></main>
+
+<main id="position" class="view page" hidden><div class="top"><button data-home>Boussole</button><h1>Où suis-je ?</h1></div>
+ <h2>Région</h2><p id="oR" style="font-size:18px"></p><h2>Adresse la plus proche</h2><p id="oA" style="font-size:18px"></p><h2>Coordonnées GPS</h2><p id="oC" class="co num"></p><p id="oD" class="num"></p><p id="oE"></p><h2>Repères</h2><p id="oV"></p>
+ <div class="row"><button id="oM" class="go">Voir sur la carte</button><button id="oL">Lire à voix haute</button><button id="oK">Copier</button><a id="oS" class="bt">Envoyer par SMS</a></div></main>
+
+<main id="secours" class="view page" hidden><div class="top"><button data-home>Boussole</button><h1>Urgence</h1></div>
+ <a class="bt red" href="tel:112" style="width:100%;min-height:70px;font-size:26px">Appeler le 112</a><p>Gratuit, jour et nuit, dans les 3 pays. Le 112 passe par n'importe quel opérateur présent, même si votre propre réseau est absent.</p>
+ <h2>À dire au téléphone</h2><p id="eT" class="msg"></p><div class="row"><button id="eL">Lire à voix haute</button><button id="eK">Copier</button><a id="eS" class="bt">SMS à mon contact</a></div>
+ <h2>Appel à l'aide automatique</h2><p id="eD"></p><button id="eA" class="red" style="width:100%;min-height:58px;font-size:18px">Lancer le SOS intelligent</button>
+ <div class="row"><button id="e1">Morse par la lampe</button><button id="e2">Morse par le son</button><button id="e3">Voix « au secours »</button></div>
+ <label for="eM">Message traduit en morse</label><select id="eM"><option>SOS</option><option>AU SECOURS</option><option>AIDE</option><option>HELP</option><option>SOCORRO</option></select><p id="eC" class="num" style="letter-spacing:2px;overflow-wrap:anywhere"></p>
+ <p>Pour le son, montez aussi le volume du téléphone au maximum avec ses touches : aucune page ne peut le faire à votre place.</p>
+ <h2>Tous les numéros</h2><div class="row ch" id="eP"><button data-p="BE">Belgique</button><button data-p="FR">France</button><button data-p="ES">Espagne</button></div><div id="nums"></div></main>
+
+<main id="refuge" class="view page" hidden><div class="top"><button data-home>Boussole</button><h1>Trouver de l'aide</h1></div><p id="rT"></p><ul id="rL" class="li"></ul><button id="rB" style="width:100%;margin-top:12px">Mettre à jour les lieux autour de moi</button></main>
+
+<main id="reglages" class="view page" hidden><div class="top"><button data-home>Boussole</button><h1>Réglages</h1></div>
+ <h2>Guidage</h2><label for="gM">Système utilisé</label><select id="gM"><option value="auto">GPS et boussole ensemble (conseillé)</option><option value="gps">GPS seul</option><option value="bous">Boussole et pas comptés seuls</option></select>
+ <label for="pas">Longueur de votre pas : <b id="pasV"></b></label><input type="range" id="pas" min="40" max="100">
+ <h2>Voix</h2><label class="ck"><input type="checkbox" id="vO">Guidage vocal</label><label for="vV">Volume : <b id="vVv"></b></label><input type="range" id="vV" min="10" max="100" step="5"><label for="vR">Vitesse : <b id="vRv"></b></label><input type="range" id="vR" min="60" max="150" step="5"><label for="vP">Hauteur : <b id="vPv"></b></label><input type="range" id="vP" min="50" max="150" step="5"><label for="vN">Voix du téléphone</label><select id="vN"></select><button id="vT" style="width:100%;margin-top:8px">Essayer la voix</button>
+ <h2>Lampe</h2><label class="ck"><input type="checkbox" id="lA">Allumer toute seule quand il fait sombre</label>
+ <h2>Surveillance pendant la promenade</h2><label class="ck"><input type="checkbox" id="sI">Me demander si tout va bien quand je ne bouge plus</label><label for="sM">Après : <b id="sMv"></b></label><input type="range" id="sM" min="3" max="30"><label class="ck"><input type="checkbox" id="sC">Détecter une chute</label><p>Sans réponse à trois questions, le SOS se lance tout seul.</p>
+ <h2>Personne à prévenir</h2><label for="kN">Numéro de téléphone (reste dans ce téléphone)</label><input id="kN" type="tel" autocomplete="off" placeholder="+32 …">
+ <h2>Batterie</h2><p id="bT"></p><label for="bM">Niveau indiqué à la main</label><select id="bM"><option value="">Automatique</option><option value="80">Bonne</option><option value="35">Moyenne</option><option value="15">Faible</option><option value="6">Très faible</option></select>
+ <h2>Boussole</h2><p>Avant de partir, dessinez deux ou trois grands 8 avec le téléphone, loin du métal. En marchant droit, l'application affine le cap grâce au GPS.</p><label for="corr">Correction : <b id="corrV"></b></label><input type="range" id="corr" min="-45" max="45"><div class="row"><button id="platB"></button><button id="corr0">Remettre à zéro</button></div>
+ <h2>Adresse</h2><label class="ck"><input type="checkbox" id="aO">Chercher l'adresse par internet</label><p>La position est alors envoyée à OpenStreetMap, le temps de recevoir l'adresse. Le reste ne quitte pas le téléphone.</p>
+ <h2>Forêts gardées hors réseau</h2><ul id="zL" class="li"></ul>
+ <h2>Contrôle des capteurs</h2><table id="tests"><tbody></tbody></table>
+ <h2>Ce qu'il faut savoir</h2><p>L'assistant décide avec des règles programmées dans l'application : batterie, obscurité, distance, chemins, maisons. Il fonctionne sans internet, mais il ne remplace pas votre jugement ni les secours.</p><p>La surveillance, la lampe et le SOS ne marchent que si cette page reste ouverte, écran allumé. Une page web ne peut pas composer seule le 112 : elle ouvre l'appel, et vous touchez le bouton vert.</p><p>Le GPS fonctionne sans réseau mobile. Sous les arbres, comptez 5 à 20 m d'erreur. Respectez les fermetures de chasse et les réserves.</p><p>Cartes et données : © IGN Belgique, © IGN-F/Géoplateforme, © Instituto Geográfico Nacional (Espagne), © SPW Géoportail de la Wallonie, © contributeurs d'OpenStreetMap.</p></main>
+
+<style>
+dialog{background:var(--pan);color:var(--ink);border:2px solid var(--y);border-radius:14px;width:min(92vw,400px);padding:18px}dialog::backdrop{background:#000c}dialog p{margin:0 0 14px;font-size:18px;line-height:1.35;white-space:pre-line}dialog div{display:grid;gap:8px}dialog button{min-height:54px;font-size:17px}dialog small{display:block;margin-top:10px;color:var(--dim);font-size:14px}
+#run{position:fixed;inset:0;background:#000;color:#fff;z-index:20;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:24px 16px;text-align:center}#run.w{background:#fff;color:#000}#run.e{background:#8a8a8a;color:#000}#run h2{font-size:34px;margin:0}#run p{margin:8px 0;font-size:17px;max-width:36ch}#rS{font-size:60px;font-weight:800;min-height:76px;line-height:1.2}#run>div{width:100%;display:grid;gap:10px;max-width:420px;justify-items:center}#run .bt,#run button{width:100%;min-height:64px;font-size:20px}
+</style>
+<div id="pied" hidden><button class="tz" data-z="-1" aria-label="Réduire"><svg viewBox="0 0 34 34"><path d="M3 31V5L29 31Z" fill="#ff3b30" stroke="#04210f" stroke-width="2" stroke-linejoin="round"/></svg></button><span id="piT"></span><button class="tz" data-z="1" aria-label="Agrandir"><svg viewBox="0 0 34 34"><path d="M31 31V5L5 31Z" fill="#2fd566" stroke="#04210f" stroke-width="2" stroke-linejoin="round"/></svg></button></div>
+<div id="run" hidden><div><h2 id="rH">SOS en cours</h2><p id="rW"></p></div><div id="rS" aria-hidden="true"></div><div><p id="rP" class="num"></p><a class="bt red" href="tel:112">Appeler le 112</a><button id="rX" style="background:#14291c;color:#fff">Arrêter le SOS</button></div></div>
+<dialog id="dlg"><p id="dT"></p><div id="dB"></div><small id="dC"></small></dialog>
+
+<script>
+"use strict";{
+const $=i=>document.getElementById(i),D=Math.PI/180,mod=(a,n=360)=>((a%n)+n)%n,rel=a=>mod(a+180)-180,sleep=m=>new Promise(r=>setTimeout(r,m));
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const fd=m=>m==null||!isFinite(m)?'—':m<1000?Math.round(m)+' m':(m/1000).toFixed(m<10000?1:0).replace('.',',')+' km';
+const ft=h=>{const m=Math.round(h*60);return m<60?m+' min':Math.floor(m/60)+' h '+String(m%60).padStart(2,'0')};
+const hm=d=>d?d.toLocaleTimeString('fr-BE',{hour:'2-digit',minute:'2-digit'}):'—';
+const inClaude=!!window.claude;
+const FOR=[
+["BE", "Hertogenwald – La Gileppe", "Liège", 50.588, 5.975, 3, "la plus grande forêt domaniale du pays, lac et lion de la Gileppe"],
+["BE", "Hautes Fagnes – Botrange", "Liège", 50.502, 6.093, 3, "toit de la Belgique, épicéas, tourbières et caillebotis"],
+["BE", "Vallée de la Hoëgne", "Liège", 50.505, 5.969, 3, "torrent, petits ponts de bois et cascades"],
+["BE", "Ninglinspo", "Liège", 50.475, 5.747, 3, "seul torrent de Belgique, cascades et baignoires naturelles"],
+["BE", "Vallée de la Helle – Ternell", "Liège", 50.587, 6.12, 2, "forêt profonde au sud d'Eupen"],
+["BE", "Forêt d'Eupen – lac de la Vesdre", "Liège", 50.619, 6.098, 2, "tour du lac, grands conifères"],
+["BE", "Cascade du Bayehon", "Liège", 50.482, 6.083, 2, "chêne des six frères et chute d'eau"],
+["BE", "Reinhardstein – lac de Robertville", "Liège", 50.453, 6.103, 2, "château et vallée de la Warche"],
+["BE", "Vallée de la Holzwarche", "Liège", 50.425, 6.325, 2, "jonquilles sauvages au printemps"],
+["BE", "Fagne de Malchamps – Spa", "Liège", 50.463, 5.905, 2, "tour panoramique, lande et hêtraie"],
+["BE", "Bois de Spa – promenade des Artistes", "Liège", 50.48, 5.882, 2, "ruisseaux, sources et petits ponts"],
+["BE", "Bois de Staneux", "Liège", 50.513, 5.85, 2, "hêtraie calme entre Theux et Polleur"],
+["BE", "Banneux – Bois des Chênes", "Liège", 50.54, 5.745, 1, "sous-bois faciles près du sanctuaire"],
+["BE", "Fond-de-Forêt – vallée de la Magne", "Liège", 50.588, 5.705, 2, "vallon boisé, ruisseau et grottes"],
+["BE", "Bois les Dames – Chaudfontaine", "Liège", 50.59, 5.63, 2, "balade en hauteur sur la Vesdre"],
+["BE", "Sart Tilman", "Liège", 50.578, 5.57, 2, "forêt de l'université, sculptures en plein air"],
+["BE", "La Roche aux Faucons", "Liège", 50.553, 5.565, 3, "panorama sur une boucle de l'Ourthe"],
+["BE", "Bois de Rognac", "Liège", 50.575, 5.5, 1, "chênes et hêtres au-dessus de Seraing"],
+["BE", "Coo – Trois-Ponts", "Liège", 50.392, 5.876, 2, "cascade et crêtes boisées de l'Amblève"],
+["BE", "Bois de Tihange", "Liège", 50.518, 5.265, 1, "forêt du Condroz près de Huy"],
+["BE", "Grand Bois de Vielsalm", "Luxembourg", 50.277, 5.96, 2, "hêtraie et anciennes ardoisières"],
+["BE", "Plateau des Tailles", "Luxembourg", 50.245, 5.745, 2, "fagnes et épicéas, près de Baraque de Fraiture"],
+["BE", "Nisramont – les deux Ourthes", "Luxembourg", 50.14, 5.67, 3, "tour du lac, l'une des plus belles marches d'Ardenne"],
+["BE", "Le Hérou – Nadrin", "Luxembourg", 50.15, 5.69, 3, "crête rocheuse dans les méandres de l'Ourthe"],
+["BE", "Vallée des Fées – Achouffe", "Luxembourg", 50.147, 5.745, 2, "ruisseau et sentier féerique"],
+["BE", "Forêt de Saint-Hubert – Fourneau", "Luxembourg", 50.083, 5.345, 3, "royaume du cerf, village ancien"],
+["BE", "Forêt de Freyr", "Luxembourg", 50.065, 5.44, 2, "grands silences et brame en automne"],
+["BE", "Mochamps", "Luxembourg", 50.115, 5.425, 2, "aires de vision du cerf"],
+["BE", "Forêt d'Anlier", "Luxembourg", 49.79, 5.62, 3, "plus grande hêtraie de Belgique"],
+["BE", "Forêt de Chiny", "Luxembourg", 49.745, 5.35, 2, "méandres de la Semois"],
+["BE", "Forêt d'Herbeumont", "Luxembourg", 49.78, 5.23, 2, "château en ruine et Semois"],
+["BE", "Bouillon – Tombeau du Géant", "Luxembourg", 49.823, 5.01, 3, "colline boisée cerclée par la Semois"],
+["BE", "Forêt d'Orval", "Luxembourg", 49.64, 5.345, 2, "autour de l'abbaye"],
+["BE", "Forêt d'Arlon", "Luxembourg", 49.705, 5.77, 1, "hêtraie aux portes de la ville"],
+["BE", "Croix-Scaille – Gedinne", "Namur", 49.955, 4.85, 2, "tour du Millénaire, toit de la province"],
+["BE", "Parc de Furfooz", "Namur", 50.215, 4.96, 3, "grottes et rochers de la Lesse"],
+["BE", "Han – bois du Massif de Boine", "Namur", 50.118, 5.19, 2, "forêt sur le massif des grottes"],
+["BE", "Nismes – Fondry des Chiens", "Namur", 50.07, 4.56, 2, "gouffres calcaires et pelouses"],
+["BE", "Forêt de Couvin – Brûly-de-Pesche", "Namur", 50.002, 4.465, 2, "forêt d'Ardenne près de la frontière"],
+["BE", "Marche-les-Dames", "Namur", 50.488, 4.96, 2, "rochers et bois de la Meuse"],
+["BE", "Bois de la Marlagne", "Namur", 50.42, 4.795, 2, "hauteurs de Wépion"],
+["BE", "Forêt de Chimay – Virelles", "Hainaut", 50.07, 4.35, 2, "étang, chênes et cigognes noires"],
+["BE", "Forêt de Rance", "Hainaut", 50.13, 4.28, 1, "chênaie tranquille"],
+["BE", "Forêt de Bonsecours", "Hainaut", 50.485, 3.605, 3, "maison des arbres, à cheval sur la France"],
+["BE", "Bois de la Houssière", "Hainaut", 50.62, 4.2, 2, "sables, pins et jacinthes"],
+["BE", "Bois de Colfontaine", "Hainaut", 50.398, 3.855, 2, "grand bois du Borinage"],
+["BE", "Bois d'Havré", "Hainaut", 50.462, 4.03, 1, "étangs et chênes près de Mons"],
+["BE", "Bois de Baudour", "Hainaut", 50.5, 3.83, 1, "pins et chênes"],
+["BE", "Forêt de Soignes – Rouge-Cloître", "Bruxelles", 50.806, 4.45, 3, "hêtraie cathédrale, patrimoine mondial"],
+["BE", "Forêt de Soignes – Groenendael", "Brabant flamand", 50.768, 4.43, 3, "étangs et vieux hêtres"],
+["BE", "Bois de la Cambre", "Bruxelles", 50.803, 4.382, 1, "parc forestier de la capitale"],
+["BE", "Bois de Hal (Hallerbos)", "Brabant flamand", 50.707, 4.285, 3, "tapis bleu de jacinthes en avril"],
+["BE", "Bois de Lauzelle", "Brabant wallon", 50.68, 4.6, 2, "entre Wavre et Louvain-la-Neuve"],
+["BE", "Villers-la-Ville", "Brabant wallon", 50.59, 4.52, 2, "bois autour de l'abbaye en ruine"],
+["BE", "Meerdaalwoud", "Brabant flamand", 50.8, 4.7, 2, "vieux chênes au sud de Louvain"],
+["BE", "Heverleebos", "Brabant flamand", 50.84, 4.69, 2, "drèves et étang de Zoet Water"],
+["BE", "Buggenhoutbos", "Flandre-Orientale", 50.995, 4.205, 1, "reste de l'ancienne forêt du Brabant"],
+["BE", "Muziekbos – Renaix", "Flandre-Orientale", 50.768, 3.64, 2, "sources et jacinthes"],
+["BE", "Kluisbos", "Flandre-Orientale", 50.768, 3.5, 2, "mont boisé des Ardennes flamandes"],
+["BE", "Bos t'Ename", "Flandre-Orientale", 50.855, 3.65, 2, "bois ancien restauré"],
+["BE", "Drongengoedbos", "Flandre-Orientale", 51.17, 3.53, 2, "grand massif de pins et landes"],
+["BE", "Tillegembos – Bruges", "Flandre-Occidentale", 51.175, 3.185, 1, "château et étangs"],
+["BE", "Houthulstbos", "Flandre-Occidentale", 50.965, 2.96, 1, "lande et bois de l'Yser"],
+["BE", "Kalmthoutse Heide", "Anvers", 51.395, 4.43, 3, "landes, dunes et pins"],
+["BE", "Peerdsbos – Brasschaat", "Anvers", 51.272, 4.48, 1, "hêtres aux portes d'Anvers"],
+["BE", "Bois de Postel", "Anvers", 51.285, 5.2, 1, "pins autour de l'abbaye"],
+["BE", "Averbode Bos en Heide", "Brabant flamand", 51.04, 4.995, 2, "landes, mares et pinèdes"],
+["BE", "Hoge Kempen – Mechelse Heide", "Limbourg", 50.975, 5.635, 3, "premier parc national de Belgique"],
+["BE", "Pijnven – Hechtel-Eksel", "Limbourg", 51.165, 5.31, 2, "piste cyclable dans les arbres"],
+["BE", "Bosland – Lommel", "Limbourg", 51.24, 5.3, 2, "pins et sables, grande forêt aventure"],
+["BE", "Veursbos – Fourons", "Limbourg", 50.755, 5.84, 2, "bois vallonnés près de Visé"],
+["FR", "Fontainebleau – Franchard", "Île-de-France", 48.41, 2.64, 3, "rochers, sables et vieux chênes"],
+["FR", "Fontainebleau – Trois Pignons", "Île-de-France", 48.37, 2.52, 3, "chaos de grès et mer de sable"],
+["FR", "Forêt de Rambouillet", "Île-de-France", 48.69, 1.82, 3, "étangs, cerfs et chênaies"],
+["FR", "Forêt de Saint-Germain", "Île-de-France", 48.93, 2.095, 2, "grandes allées royales"],
+["FR", "Forêt de Montmorency", "Île-de-France", 49.03, 2.28, 2, "châtaigniers et château de la Chasse"],
+["FR", "Forêt de Sénart", "Île-de-France", 48.67, 2.48, 2, "mares et chênes au sud de Paris"],
+["FR", "Bois de Vincennes", "Île-de-France", 48.83, 2.44, 1, "lacs et sous-bois parisiens"],
+["FR", "Forêt de Compiègne", "Hauts-de-France", 49.37, 2.9, 3, "hêtraie immense, château de Pierrefonds"],
+["FR", "Forêt de Chantilly", "Hauts-de-France", 49.165, 2.485, 2, "étangs de Commelles"],
+["FR", "Forêt d'Ermenonville", "Hauts-de-France", 49.145, 2.67, 2, "pins et mer de sable"],
+["FR", "Forêt d'Halatte", "Hauts-de-France", 49.255, 2.61, 2, "hêtres au nord de Senlis"],
+["FR", "Forêt de Retz", "Hauts-de-France", 49.265, 3.08, 3, "parmi les plus hautes hêtraies de France"],
+["FR", "Forêt de Saint-Gobain", "Hauts-de-France", 49.59, 3.4, 2, "abbayes et étangs"],
+["FR", "Forêt de Mormal", "Hauts-de-France", 50.205, 3.75, 2, "plus grande forêt du Nord"],
+["FR", "Forêt de Raismes-Saint-Amand", "Hauts-de-France", 50.405, 3.47, 2, "mare à Goriaux, anciens terrils"],
+["FR", "Val Joly – Trélon", "Hauts-de-France", 50.11, 4.11, 2, "lac et bocage de l'Avesnois"],
+["FR", "Forêt de Desvres", "Hauts-de-France", 50.69, 1.83, 2, "vallons du Boulonnais"],
+["FR", "Forêt de Crécy", "Hauts-de-France", 50.235, 1.84, 2, "chênes remarquables de la Somme"],
+["FR", "Monthermé – Quatre Fils Aymon", "Grand Est", 49.88, 4.745, 3, "boucle de la Meuse en Ardenne"],
+["FR", "Revin – Mont Malgré Tout", "Grand Est", 49.94, 4.65, 2, "crêtes et points de vue"],
+["FR", "Forêt d'Argonne", "Grand Est", 49.17, 5.01, 2, "ravins boisés et histoire"],
+["FR", "Faux de Verzy", "Grand Est", 49.145, 4.17, 3, "hêtres tortillards uniques au monde"],
+["FR", "Forêt d'Orient", "Grand Est", 48.285, 4.35, 3, "chênaie au bord des grands lacs"],
+["FR", "Forêt de Verdun – Douaumont", "Grand Est", 49.21, 5.425, 2, "forêt de mémoire : restez sur les chemins"],
+["FR", "Forêt de Haye", "Grand Est", 48.68, 6.09, 2, "hêtraie de Nancy"],
+["FR", "Forêt de Darney", "Grand Est", 48.06, 6.01, 2, "chênes réputés et verreries"],
+["FR", "Gérardmer", "Grand Est", 48.06, 6.85, 3, "lac, cascades et sapins"],
+["FR", "La Schlucht – sentier des Roches", "Grand Est", 48.06, 7.025, 3, "hautes Vosges, passages raides"],
+["FR", "Ballon d'Alsace", "Grand Est", 47.825, 6.85, 3, "sommet et sapinières"],
+["FR", "Le Donon", "Grand Est", 48.513, 7.165, 2, "temple au sommet, sapins"],
+["FR", "Mont Sainte-Odile", "Grand Est", 48.437, 7.4, 3, "mur païen et forêt sacrée"],
+["FR", "Rocher de Dabo", "Grand Est", 48.648, 7.245, 2, "chapelle perchée, grès rose"],
+["FR", "La Petite-Pierre", "Grand Est", 48.862, 7.315, 2, "Vosges du Nord, rochers"],
+["FR", "Forêt de Haguenau", "Grand Est", 48.83, 7.87, 3, "gros chêne et pins"],
+["FR", "Haut-Kœnigsbourg", "Grand Est", 48.248, 7.345, 2, "château et châtaigniers"],
+["FR", "Forêt de Châtillon", "Bourgogne-Franche-Comté", 47.87, 4.69, 2, "cœur du parc national de forêts"],
+["FR", "Bibracte – Mont Beuvray", "Bourgogne-Franche-Comté", 46.925, 4.035, 3, "queules tordues du Morvan"],
+["FR", "Morvan – lac des Settons", "Bourgogne-Franche-Comté", 47.18, 4.055, 2, "lac entouré de sapins"],
+["FR", "Combe Lavaux", "Bourgogne-Franche-Comté", 47.22, 4.935, 2, "gorges boisées de Gevrey"],
+["FR", "Forêt de Chaux", "Bourgogne-Franche-Comté", 47.095, 5.68, 2, "baraques des bûcherons"],
+["FR", "Forêt de la Joux", "Bourgogne-Franche-Comté", 46.84, 6.01, 3, "sapins géants du Jura"],
+["FR", "Cascades du Hérisson", "Bourgogne-Franche-Comté", 46.614, 5.86, 3, "sentier des 31 chutes"],
+["FR", "Forêt du Risoux", "Bourgogne-Franche-Comté", 46.56, 6.08, 2, "bois de résonance, haut Jura"],
+["FR", "Forêt des Bertranges", "Bourgogne-Franche-Comté", 47.19, 3.13, 2, "chênaie de la Nièvre"],
+["FR", "Forêt de Tronçais", "Auvergne-Rhône-Alpes", 46.645, 2.72, 3, "plus belle chênaie d'Europe"],
+["FR", "Chaîne des Puys", "Auvergne-Rhône-Alpes", 45.78, 2.95, 2, "volcans et hêtraies"],
+["FR", "La Chaise-Dieu", "Auvergne-Rhône-Alpes", 45.33, 3.71, 2, "sapins du Livradois"],
+["FR", "Massif du Pilat", "Auvergne-Rhône-Alpes", 45.37, 4.54, 2, "hêtres et crêts"],
+["FR", "Grande Chartreuse", "Auvergne-Rhône-Alpes", 45.364, 5.795, 3, "désert des Chartreux, sapins"],
+["FR", "Forêt de Lente – Vercors", "Auvergne-Rhône-Alpes", 44.945, 5.33, 3, "hauts plateaux et gouffres"],
+["FR", "Forêt des Coulmes", "Auvergne-Rhône-Alpes", 45.095, 5.42, 2, "dernière forêt du Vercors"],
+["FR", "Forêt de Saoû", "Auvergne-Rhône-Alpes", 44.655, 5.12, 3, "synclinal perché de la Drôme"],
+["FR", "Le Semnoz – Annecy", "Auvergne-Rhône-Alpes", 45.84, 6.11, 2, "montagne boisée au-dessus du lac"],
+["FR", "Chamonix – bois du Bouchet", "Auvergne-Rhône-Alpes", 45.935, 6.882, 2, "balade facile face au Mont-Blanc"],
+["FR", "Forêt d'Orléans", "Centre-Val de Loire", 48.01, 2.29, 2, "plus vaste forêt domaniale, balbuzards"],
+["FR", "Forêt de Chambord", "Centre-Val de Loire", 47.61, 1.54, 3, "parc du château, brame du cerf"],
+["FR", "Forêt de Loches", "Centre-Val de Loire", 47.12, 1.05, 2, "chênes et pyramides"],
+["FR", "Forêt de Bercé", "Pays de la Loire", 47.795, 0.39, 3, "futaie des Clos, chênes de 300 ans"],
+["FR", "Forêt du Gâvre", "Pays de la Loire", 47.53, -1.82, 2, "étoile de dix allées"],
+["FR", "Forêt de Mervent-Vouvant", "Pays de la Loire", 46.53, -0.77, 2, "lac et vallées de Vendée"],
+["FR", "Forêt d'Olonne", "Pays de la Loire", 46.56, -1.8, 2, "pins et dunes de l'océan"],
+["FR", "Forêt de Bellême", "Normandie", 48.39, 0.53, 3, "étang de la Herse, chêne de l'École"],
+["FR", "Forêt de Réno-Valdieu", "Normandie", 48.515, 0.67, 2, "chênes de 40 mètres"],
+["FR", "Forêt d'Écouves", "Normandie", 48.54, 0.07, 2, "point culminant de Normandie"],
+["FR", "Forêt des Andaines", "Normandie", 48.57, -0.45, 2, "près de Bagnoles-de-l'Orne"],
+["FR", "Forêt de Lyons", "Normandie", 49.41, 1.49, 3, "plus belle hêtraie de Normandie"],
+["FR", "Forêt d'Eawy", "Normandie", 49.745, 1.31, 3, "allée des Limousins"],
+["FR", "Forêt de Brotonne", "Normandie", 49.46, 0.74, 3, "dans une boucle de la Seine"],
+["FR", "Forêt de Cerisy", "Normandie", 49.195, -0.87, 2, "hêtraie et carabe doré"],
+["FR", "Forêt de Huelgoat", "Bretagne", 48.365, -3.735, 3, "chaos de granit et roche tremblante"],
+["FR", "Brocéliande – Val sans Retour", "Bretagne", 48.0, -2.28, 3, "légendes de Merlin"],
+["FR", "Brocéliande – Paimpont", "Bretagne", 48.03, -2.2, 3, "étangs et grands bois"],
+["FR", "Forêt de Fougères", "Bretagne", 48.385, -1.165, 2, "hêtres et mégalithes"],
+["FR", "Forêt de Rennes", "Bretagne", 48.195, -1.555, 2, "grandes étoiles forestières"],
+["FR", "Forêt du Cranou", "Bretagne", 48.315, -4.08, 2, "vieux chênes de l'Arrée"],
+["FR", "Forêt de Carnoët", "Bretagne", 47.825, -3.535, 2, "au bord de la Laïta"],
+["FR", "Forêt de Quénécan", "Bretagne", 48.19, -3.08, 2, "lac de Guerlédan"],
+["FR", "Forêt de la Coubre", "Nouvelle-Aquitaine", 45.71, -1.21, 3, "pins, dunes et phare"],
+["FR", "Oléron – les Saumonards", "Nouvelle-Aquitaine", 45.985, -1.245, 2, "pins face à Fort Boyard"],
+["FR", "Forêt de Chizé", "Nouvelle-Aquitaine", 46.14, -0.43, 2, "hêtraie la plus au sud de la plaine"],
+["FR", "Forêt de Moulière", "Nouvelle-Aquitaine", 46.65, 0.5, 2, "brandes du Poitou"],
+["FR", "Forêt de la Braconne", "Nouvelle-Aquitaine", 45.74, 0.29, 2, "gouffres en sous-bois"],
+["FR", "Lac de Vassivière", "Nouvelle-Aquitaine", 45.805, 1.87, 2, "bois du plateau de Millevaches"],
+["FR", "La Teste – dune du Pilat", "Nouvelle-Aquitaine", 44.59, -1.195, 3, "pins et plus haute dune d'Europe"],
+["FR", "Forêt de Lacanau", "Nouvelle-Aquitaine", 44.99, -1.17, 2, "pinède et lac"],
+["FR", "Forêt d'Iraty", "Nouvelle-Aquitaine", 43.035, -1.055, 3, "immense hêtraie basque"],
+["FR", "Holzarté", "Nouvelle-Aquitaine", 42.995, -0.935, 2, "passerelle suspendue, gorges"],
+["FR", "Forêt d'Issaux", "Nouvelle-Aquitaine", 43.01, -0.68, 2, "sapins de la marine royale"],
+["FR", "Pont d'Espagne – Cauterets", "Occitanie", 42.85, -0.14, 3, "cascades et pins à crochets"],
+["FR", "Lac de Payolle", "Occitanie", 42.935, 0.295, 2, "sapinière au pied de l'Arbizon"],
+["FR", "Forêt de la Grésigne", "Occitanie", 44.04, 1.75, 3, "plus grande chênaie du Sud"],
+["FR", "Forêt de Bouconne", "Occitanie", 43.635, 1.225, 2, "forêt de Toulouse"],
+["FR", "Montagne Noire – Lampy", "Occitanie", 43.412, 2.185, 2, "hêtres et lac"],
+["FR", "Forêt de Bélesta", "Occitanie", 42.88, 1.945, 2, "sapinière et Fontestorbes"],
+["FR", "Mont Aigoual", "Occitanie", 44.115, 3.57, 3, "hêtraies des Cévennes"],
+["FR", "Chaos de Montpellier-le-Vieux", "Occitanie", 44.14, 3.205, 2, "cité de pierres et pins"],
+["FR", "Forêt de la Matte – Matemale", "Occitanie", 42.57, 2.11, 2, "pins à crochets du Capcir"],
+["FR", "Mont Ventoux – Bédoin", "Provence-Alpes-Côte d'Azur", 44.14, 5.22, 3, "cèdres et combes"],
+["FR", "Forêt des cèdres – Luberon", "Provence-Alpes-Côte d'Azur", 43.81, 5.24, 3, "cèdres de l'Atlas"],
+["FR", "Sainte-Baume", "Provence-Alpes-Côte d'Azur", 43.33, 5.765, 3, "forêt sacrée, hêtres en Provence"],
+["FR", "Massif de l'Estérel", "Provence-Alpes-Côte d'Azur", 43.49, 6.87, 3, "roches rouges et pins"],
+["FR", "Massif des Maures – Collobrières", "Provence-Alpes-Côte d'Azur", 43.22, 6.33, 2, "châtaigniers et chênes-lièges"],
+["FR", "Forêt de Boscodon", "Provence-Alpes-Côte d'Azur", 44.49, 6.45, 3, "abbaye et mélèzes"],
+["FR", "Forêt de Turini", "Provence-Alpes-Côte d'Azur", 43.977, 7.391, 3, "épicéas au-dessus de Nice"],
+["FR", "Le Boréon", "Provence-Alpes-Côte d'Azur", 44.113, 7.29, 2, "mélèzes du Mercantour"],
+["FR", "Forêt de Vizzavona", "Corse", 42.125, 9.13, 3, "pins laricio et cascade des Anglais"],
+["FR", "Forêt d'Aïtone", "Corse", 42.255, 8.84, 3, "piscines naturelles et pins"],
+["FR", "Aiguilles de Bavella", "Corse", 41.795, 9.225, 3, "pins tordus par le vent"],
+["FR", "Forêt de Bonifatu", "Corse", 42.435, 8.85, 2, "cirque de granit près de Calvi"],
+["FR", "Valdu Niellu", "Corse", 42.29, 8.91, 2, "plus hauts pins laricio"],
+["ES", "Selva de Irati", "Navarre", 42.99, -1.11, 3, "l'une des plus grandes hêtraies-sapinières d'Europe"],
+["ES", "Señorío de Bertiz", "Navarre", 43.145, -1.605, 3, "jardin et forêt de conte"],
+["ES", "Urbasa", "Navarre", 42.82, -2.16, 3, "hêtraie enchantée et falaises"],
+["ES", "San Miguel de Aralar", "Navarre", 42.945, -1.96, 2, "hêtres et sanctuaire"],
+["ES", "Otzarreta – Gorbeia", "Pays basque", 43.075, -2.725, 3, "hêtres aux bras dressés"],
+["ES", "Forêt d'Oma", "Pays basque", 43.35, -2.62, 2, "arbres peints d'Ibarrola"],
+["ES", "Parc d'Izki", "Pays basque", 42.7, -2.5, 2, "grande forêt de chênes tauzins"],
+["ES", "Pagoeta", "Pays basque", 43.235, -2.165, 2, "forge et vieux hêtres"],
+["ES", "Muniellos", "Asturies", 43.03, -6.7, 3, "plus grande chênaie d'Espagne, entrée sur réservation"],
+["ES", "Somiedo", "Asturies", 43.09, -6.24, 3, "hêtraies et ours bruns"],
+["ES", "Parc de Redes", "Asturies", 43.17, -5.35, 2, "route de l'Alba, hêtres"],
+["ES", "Monte Cabezón – séquoias", "Cantabrie", 43.34, -4.24, 3, "séquoias géants"],
+["ES", "Saja-Besaya – Bárcena Mayor", "Cantabrie", 43.14, -4.2, 3, "hêtraies et village ancien"],
+["ES", "Liébana – Fuente Dé", "Cantabrie", 43.14, -4.8, 2, "au pied des Picos de Europa"],
+["ES", "Fragas do Eume", "Galice", 43.415, -8.06, 3, "forêt atlantique et monastère"],
+["ES", "Devesa da Rogueira – Courel", "Galice", 42.61, -7.11, 3, "jardin botanique sauvage"],
+["ES", "Os Ancares", "Galice", 42.82, -6.9, 2, "montagnes et chênaies"],
+["ES", "Fraga de Catasós", "Galice", 42.635, -8.09, 2, "châtaigniers les plus hauts d'Europe"],
+["ES", "Monte Aloia", "Galice", 42.08, -8.68, 2, "vue sur le Minho"],
+["ES", "Las Médulas", "Castille-et-León", 42.46, -6.765, 3, "mines d'or romaines, châtaigniers"],
+["ES", "Faedo de Ciñera", "Castille-et-León", 42.89, -5.63, 3, "petite hêtraie magique"],
+["ES", "Tejeda de Tosande", "Castille-et-León", 42.83, -4.54, 2, "ifs millénaires"],
+["ES", "Laguna Negra – Urbión", "Castille-et-León", 41.995, -2.845, 3, "lac glaciaire et pins"],
+["ES", "Cañón del Río Lobos", "Castille-et-León", 41.755, -3.055, 3, "canyon, pins et ermitage"],
+["ES", "Hayedo de la Pedrosa", "Castille-et-León", 41.24, -3.35, 3, "hêtraie du sud"],
+["ES", "Pinar de Valsaín", "Castille-et-León", 40.86, -4.02, 3, "pins de Guadarrama"],
+["ES", "Castañar de El Tiemblo", "Castille-et-León", 40.36, -4.53, 3, "châtaignier de 500 ans"],
+["ES", "Pinar de Hoyocasero", "Castille-et-León", 40.395, -4.98, 2, "pins et flore rare"],
+["ES", "Las Batuecas", "Castille-et-León", 40.47, -6.13, 2, "vallée secrète"],
+["ES", "Sierra de la Demanda – Ezcaray", "La Rioja", 42.28, -3.02, 2, "hêtres et pins"],
+["ES", "Sierra Cebollera", "La Rioja", 42.05, -2.65, 2, "cascades de Puente Ra"],
+["ES", "Ordesa", "Aragon", 42.65, -0.06, 3, "hêtres et cascades du Mont-Perdu"],
+["ES", "Pardina del Señor – Fanlo", "Aragon", 42.595, -0.05, 2, "automne multicolore"],
+["ES", "Selva de Oza", "Aragon", 42.835, -0.71, 3, "sapins de la vallée de Hecho"],
+["ES", "San Juan de la Peña", "Aragon", 42.508, -0.67, 3, "monastère sous la roche"],
+["ES", "Moncayo – Agramonte", "Aragon", 41.795, -1.82, 3, "hêtres et pins sur la montagne"],
+["ES", "Pinares de Rodeno – Albarracín", "Aragon", 40.39, -1.43, 3, "pins, grès rouge et peintures"],
+["ES", "Fageda d'en Jordà", "Catalogne", 42.15, 2.513, 3, "hêtraie sur une coulée de lave"],
+["ES", "Montseny – Santa Fe", "Catalogne", 41.773, 2.465, 3, "hêtres et étang"],
+["ES", "Aigüestortes – Sant Maurici", "Catalogne", 42.582, 1.01, 3, "lacs et pins noirs"],
+["ES", "Mata de València", "Catalogne", 42.635, 1.09, 2, "plus grande sapinière des Pyrénées"],
+["ES", "Gresolet – Pedraforca", "Catalogne", 42.25, 1.72, 2, "hêtres au pied du Pedraforca"],
+["ES", "Bois de Poblet", "Catalogne", 41.35, 1.06, 2, "monastère et chênes verts"],
+["ES", "Els Ports", "Catalogne", 40.79, 0.31, 2, "pins et rochers du sud"],
+["ES", "Montserrat", "Catalogne", 41.6, 1.82, 2, "chênes verts sous les aiguilles"],
+["ES", "Collserola", "Catalogne", 41.425, 2.09, 2, "grand parc de Barcelone"],
+["ES", "Montnegre", "Catalogne", 41.66, 2.58, 2, "chênes-lièges face à la mer"],
+["ES", "Hayedo de Montejo", "Madrid", 41.115, -3.5, 3, "patrimoine mondial, visite sur réservation"],
+["ES", "Fuenfría – Cercedilla", "Madrid", 40.77, -4.065, 3, "voie romaine et pins"],
+["ES", "La Herrería – L'Escorial", "Madrid", 40.575, -4.16, 2, "chênes et frênes royaux"],
+["ES", "El Paular – Rascafría", "Madrid", 40.88, -3.89, 2, "bois finlandais et cascades"],
+["ES", "Casa de Campo", "Madrid", 40.42, -3.76, 1, "grand bois de la capitale"],
+["ES", "Hayedo de Tejera Negra", "Castille-La Manche", 41.24, -3.41, 3, "hêtraie patrimoine mondial"],
+["ES", "Ciudad Encantada – Cuenca", "Castille-La Manche", 40.205, -2.005, 3, "rochers sculptés et pins"],
+["ES", "Alto Tajo", "Castille-La Manche", 40.82, -2.03, 2, "gorges et pinèdes"],
+["ES", "Calares del Mundo – Riópar", "Castille-La Manche", 38.455, -2.44, 3, "source du Mundo en cascade"],
+["ES", "Cabañeros", "Castille-La Manche", 39.33, -4.48, 2, "forêt méditerranéenne"],
+["ES", "Monfragüe", "Estrémadure", 39.83, -6.04, 2, "chênes verts et vautours"],
+["ES", "Castañar de l'Ambroz – Hervás", "Estrémadure", 40.26, -5.87, 2, "châtaigniers dorés"],
+["ES", "Cazorla – Torre del Vinagre", "Andalousie", 38.01, -2.87, 3, "plus grand parc naturel d'Espagne"],
+["ES", "Pinsapar de Grazalema", "Andalousie", 36.77, -5.41, 3, "sapins d'Espagne, accès réglementé"],
+["ES", "Sierra de las Nieves", "Andalousie", 36.69, -5.02, 3, "pinsapos centenaires"],
+["ES", "Los Alcornocales", "Andalousie", 36.5, -5.6, 3, "immense forêt de chênes-lièges"],
+["ES", "La Breña – Barbate", "Andalousie", 36.19, -5.97, 3, "pins parasols et falaises"],
+["ES", "Sierra de Aracena", "Andalousie", 37.89, -6.6, 2, "châtaigniers et villages blancs"],
+["ES", "Doñana – El Acebrón", "Andalousie", 37.14, -6.55, 2, "forêt de rive"],
+["ES", "Sierra de Huétor", "Andalousie", 37.25, -3.48, 2, "pins près de Grenade"],
+["ES", "Montes de Málaga", "Andalousie", 36.83, -4.37, 2, "pinède au-dessus de Malaga"],
+["ES", "Sierra de Hornachuelos", "Andalousie", 37.83, -5.26, 2, "chênes et rivière Bembézar"],
+["ES", "Sierra María – Los Vélez", "Andalousie", 37.69, -2.19, 2, "pins et jardin botanique"],
+["ES", "Sierra Espuña", "Murcie", 37.865, -1.54, 3, "forêt replantée, ravins et vues"],
+["ES", "El Valle – Carrascoy", "Murcie", 37.93, -1.115, 2, "pins près de Murcie"],
+["ES", "Calblanque", "Murcie", 37.605, -0.755, 2, "pins et plages sauvages"],
+["ES", "Dunes et pinède de Guardamar", "Communauté valencienne", 38.095, -0.652, 2, "pins plantés sur les dunes, au bord de la mer"],
+["ES", "Sierra Escalona – Campoamor", "Communauté valencienne", 37.935, -0.83, 2, "pins et garrigue de la Costa Blanca"],
+["ES", "Font Roja – Alcoy", "Communauté valencienne", 38.665, -0.54, 3, "chênes et sanctuaire"],
+["ES", "Sierra de Mariola", "Communauté valencienne", 38.735, -0.53, 2, "herbes, sources et glacières"],
+["ES", "El Maigmó", "Communauté valencienne", 38.505, -0.635, 2, "pins au-dessus d'Alicante"],
+["ES", "Le Montgó – Dénia", "Communauté valencienne", 38.815, 0.11, 2, "montagne face à la mer"],
+["ES", "Sierra Calderona", "Communauté valencienne", 39.68, -0.45, 2, "pins de Valence"],
+["ES", "Sierra de Espadán", "Communauté valencienne", 39.89, -0.37, 2, "chênes-lièges sur grès rouge"],
+["ES", "Penyagolosa", "Communauté valencienne", 40.25, -0.35, 3, "sanctuaire et pins"],
+["ES", "Lluc – Tramuntana", "Baléares", 39.825, 2.885, 2, "chênes verts et monastère de Majorque"],
+["ES", "Garajonay – La Gomera", "Canaries", 28.125, -17.24, 3, "forêt de lauriers préhistorique"],
+["ES", "Anaga – Cruz del Carmen", "Canaries", 28.532, -16.285, 3, "laurisylve dans la brume"],
+["ES", "Los Tilos – La Palma", "Canaries", 28.79, -17.805, 3, "lauriers et cascades"],
+["ES", "La Esperanza – Tenerife", "Canaries", 28.425, -16.385, 2, "pins canariens"],
+["ES", "Tamadaba – Gran Canaria", "Canaries", 28.05, -15.69, 2, "pins au-dessus de l'océan"]
+];
+
+/* ---------- mémoire du téléphone ---------- */
+let storeOK=true;
+const load=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){storeOK=false;return false}};
+/* zones hors réseau et fonds de carte : base IndexedDB, avec mémoire vive en secours */
+const mem=new Map(),dbP=new Promise(r=>{try{const q=indexedDB.open('promenade',1);q.onupgradeneeded=()=>q.result.createObjectStore('k');q.onsuccess=()=>r(q.result);q.onerror=()=>r(null)}catch(e){r(null)}});
+const dbDo=async(m,f)=>{const d=await dbP;if(!d)return null;return new Promise(r=>{try{const q=f(d.transaction('k',m).objectStore('k'));q.onsuccess=()=>r(q.result);q.onerror=()=>r(null)}catch(e){r(null)}})};
+const kGet=async k=>mem.get(k)??await dbDo('readonly',s=>s.get(k)),kPut=(k,v)=>dbDo('readwrite',s=>s.put(v,k)),kDel=k=>{mem.delete(k);return dbDo('readwrite',s=>s.delete(k))};
+const DEF={voix:true,vol:100,vit:100,haut:100,vn:'',corr:0,auto:0,pas:70,guide:'auto',lampe:true,immo:true,immoM:8,chute:true,tel:'',bat:'',adr:true,plat:false,rose:true,taille:2};
+let set=Object.assign({},DEF,load('prf_set',{}));const keep=()=>save('prf_set',set);
+/* ---------- état ---------- */
+let me=null,heading=null,rawHead=null,lastOri=0,absOK=false,R=null,kind='',relOff=0,nOri=0,nMot=0,motAt=0,motOK='';
+let demo=null,started=false,geoErr='',t0=0;
+let dep=load('prf_dep',null),trail=load('prf_trail',[]),walk=load('prf_walk',null),obst=load('prf_obst',[]),parc=load('prf_parc',null),goal=load('prf_goal',null),extra=load('prf_bois',[]);
+let clean=[],graph=null,zone=null,route=null,arrived=false,netMsg='',view='home',place=load('prf_lieu',null),pause=0;
+/* goal : {t:'depart'} | {t:'pas',i} | {t:'point',lat,lon,n,k} | {t:'parcours'} */
+
+/* ---------- géométrie : repère local en mètres autour de O ---------- */
+let O=null;
+function setOrigin(p){const f=p.lat*D;O={lat:p.lat,lon:p.lon,ky:111132.954-559.822*Math.cos(2*f)+1.175*Math.cos(4*f),kx:111412.84*Math.cos(f)-93.5*Math.cos(3*f)}}
+const xy=(la,lo)=>[(lo-O.lon)*O.kx,(la-O.lat)*O.ky],geo=p=>[O.lat+p[1]/O.ky,O.lon+p[0]/O.kx];
+const az=(a,b)=>mod(Math.atan2(b[0]-a[0],b[1]-a[1])/D),dist=(a,b)=>Math.hypot(b[0]-a[0],b[1]-a[1]);
+const gd=(a,b,c,d)=>{const k=Math.cos((a+c)/2*D);return Math.hypot((c-a)*111200,(d-b)*111320*k)};
+const gaz=(a,b,c,d)=>mod(Math.atan2((d-b)*Math.cos((a+c)/2*D),c-a)/D);
+function proj(p,a,b){const dx=b[0]-a[0],dy=b[1]-a[1],l=dx*dx+dy*dy,t=l?Math.max(0,Math.min(1,((p[0]-a[0])*dx+(p[1]-a[1])*dy)/l)):0;return[a[0]+t*dx,a[1]+t*dy]}
+
+/* ---------- Soleil ---------- */
+function sunAlt(t,la,lo){const d=t/864e5+2440587.5-2451545,g=(357.529+.98560028*d)*D,q=280.459+.98564736*d,L=(q+1.915*Math.sin(g)+.02*Math.sin(2*g))*D,e=(23.439-36e-8*d)*D,ra=Math.atan2(Math.cos(e)*Math.sin(L),Math.cos(L)),de=Math.asin(Math.sin(e)*Math.sin(L)),gm=mod(280.46061837+360.98564736629*d)*D,H=gm+lo*D-ra;return Math.asin(Math.sin(la*D)*Math.sin(de)+Math.cos(la*D)*Math.cos(de)*Math.cos(H))/D}
+let nK='',nV=null;
+function night(now=Date.now()){const p=me||dep;if(!p)return null;const k=Math.floor(now/6e5)+p.lat.toFixed(1)+p.lon.toFixed(1);if(k===nK)return nV;nK=k;nV=null;if(sunAlt(now,p.lat,p.lon)<-4){nV=new Date(now);return nV}for(let t=now;t<now+864e5;t+=12e4)if(sunAlt(t,p.lat,p.lon)<-4){nV=new Date(t);break}return nV}
+
+/* ---------- chemins et plus court trajet ---------- */
+const KN={steps:'Escaliers',footway:'Allée piétonne',path:'Sentier',cycleway:'Piste cyclable',bridleway:'Allée cavalière',pedestrian:'Zone piétonne',service:'Allée de service',track:'Chemin forestier'};
+const isPath=k=>/^(footway|path|steps|cycleway|track|bridleway)/.test(k||'');
+function buildGraph(ways,fix){
+ const N=[],id=new Map(),E=[],adj=[];
+ const node=p=>{const k=p[0].toFixed(5)+','+p[1].toFixed(5);let i=id.get(k);if(i===undefined){i=N.length;id.set(k,i);N.push(xy(p[0],p[1]));adj.push([])}return i};
+ for(const w of ways){let a=-1;const f=w.d?1.7:/^(primary|trunk|secondary)/.test(w.k)?1.35:isPath(w.k)?1:1.08;
+  for(const p of w.p){const b=node(p);if(a>=0&&a!==b){const l=dist(N[a],N[b]);adj[a].push(E.length);adj[b].push(E.length);E.push({a,b,l,w:l*f,n:w.n||'',k:w.k})}a=b}}
+ if(!E.length)return null;
+ const g={N,E,adj,no:new Set()};
+ g.cut=(i,q)=>{const e=E[i],n=N.length,c=e.b,f=e.w/(e.l||1);N.push(q);adj.push([i]);adj[c]=adj[c].filter(x=>x!==i);const l=dist(q,N[c]);adj[c].push(E.length);adj[n].push(E.length);E.push({...e,a:n,b:c,l,w:l*f});e.b=n;e.l=dist(N[e.a],q);e.w=e.l*f;return n};
+ /* données sans nœuds communs : un bout de chemin à moins de 3 m d'un autre lui est raccordé */
+ if(fix){const ends=[];adj.forEach((x,i)=>{if(x.length===1)ends.push(i)});
+  for(const u of ends){const p=N[u];let bi=-1,bd=3,bq=null;for(let i=0;i<E.length;i++){const e=E[i];if(e.a===u||e.b===u)continue;const a=N[e.a],b=N[e.b];if(Math.min(a[0],b[0])>p[0]+3||Math.max(a[0],b[0])<p[0]-3||Math.min(a[1],b[1])>p[1]+3||Math.max(a[1],b[1])<p[1]-3)continue;const q=proj(p,a,b),d=dist(p,q);if(d<bd){bd=d;bi=i;bq=q}}
+   if(bi<0)continue;const e=E[bi],v=dist(bq,N[e.a])<.3?e.a:dist(bq,N[e.b])<.3?e.b:g.cut(bi,bq),l=dist(p,N[v]);adj[u].push(E.length);adj[v].push(E.length);E.push({a:u,b:v,l,w:l,n:E[adj[u][0]].n,k:E[adj[u][0]].k})}}
+ const comp=new Int32Array(N.length).fill(-1),size=[];
+ for(let i=0;i<N.length;i++)if(comp[i]<0){const c=size.length;let n=0;const st=[i];comp[i]=c;while(st.length){const u=st.pop();n++;for(const e of adj[u]){const v=E[e].a===u?E[e].b:E[e].a;if(comp[v]<0){comp[v]=c;st.push(v)}}}size.push(n)}
+ let big=0;size.forEach((s,i)=>{if(s>size[big])big=i});for(const e of E)e.ok=comp[e.a]===big;
+ for(const o of obst)cutAt(g,o);return g}
+/* un obstacle coupe le chemin à cet endroit précis : impossible de le traverser */
+function cutAt(g,o){const p=xy(o.lat,o.lon),n=g.E.length;for(let i=0;i<n;i++){const e=g.E[i],a=g.N[e.a],b=g.N[e.b],q=proj(p,a,b);if(dist(p,q)>9)continue;const r=Math.abs(rel(2*(az(a,b)-o.b)))/2;if(r>35)continue;g.no.add(g.cut(i,q))}g.aimed=null}
+function dijk(g,seeds,pen){const n=g.N.length,dd=new Float64Array(n).fill(Infinity),nx=new Int32Array(n).fill(-1),ne=new Int32Array(n).fill(-1),H=[];
+ const push=(d,i)=>{let c=H.length;H.push([d,i]);while(c){const p=(c-1)>>1;if(H[p][0]<=H[c][0])break;[H[p],H[c]]=[H[c],H[p]];c=p}};
+ const pop=()=>{const t=H[0],l=H.pop();if(H.length){H[0]=l;let c=0;for(;;){let m=c,a=2*c+1;if(a<H.length&&H[a][0]<H[m][0])m=a;if(a+1<H.length&&H[a+1][0]<H[m][0])m=a+1;if(m===c)break;[H[m],H[c]]=[H[c],H[m]];c=m}}return t};
+ for(const[i,d]of seeds)if(!g.no.has(i)&&d<dd[i]){dd[i]=d;push(d,i)}
+ while(H.length){const[d,u]=pop();if(d>dd[u])continue;for(const e of g.adj[u]){const q=g.E[e],v=q.a===u?q.b:q.a;if(g.no.has(v))continue;const k=d+q.w*(pen&&pen.has(e)?4:1);if(k<dd[v]){dd[v]=k;nx[v]=u;ne[v]=e;push(k,v)}}}
+ return{dd,nx,ne}}
+function snap(g,p,prefer){let best=null,bs=1/0;for(let i=0;i<g.E.length;i++){const e=g.E[i];if(!e.ok)continue;const q=proj(p,g.N[e.a],g.N[e.b]),d=dist(p,q),s=d-(prefer&&prefer.has(i)?6:0);if(s<bs){bs=s;best={e:i,p:q,d}}}return best}
+function aim(g,lat,lon){const k=lat.toFixed(5)+lon.toFixed(5);if(g.aimed&&g.aimed.k===k)return g.aimed;const p=xy(lat,lon),s=snap(g,p);if(!s)return null;const e=g.E[s.e],f=e.w/(e.l||1);return g.aimed={k,p,s,...dijk(g,[[e.a,dist(g.N[e.a],s.p)*f],[e.b,dist(g.N[e.b],s.p)*f]])}}
+function mk(P,nm,off,start,x){const cum=[0];for(let i=1;i<P.length;i++)cum.push(cum[i-1]+dist(P[i-1],P[i]));const r={P,nm,cum,len:cum[cum.length-1],off,start:start||'',...x};r.man=maneuvers(r);return r}
+function graphRoute(g,p,G){
+ const A=aim(g,G.lat,G.lon);if(!A||A.s.d>350)return null;const s=snap(g,p,route&&route.set);if(!s||s.d>600)return null;
+ const e=g.E[s.e],used=new Set([s.e]),P=[s.p],nm=[],f=e.w/(e.l||1),ca=dist(s.p,g.N[e.a])*f+A.dd[e.a],cb=dist(s.p,g.N[e.b])*f+A.dd[e.b],same=s.e===A.s.e?dist(s.p,A.s.p)*f:1/0;
+ const add=(q,n)=>{if(dist(P[P.length-1],q)>.3){P.push(q);nm.push(n)}};
+ if(same<=Math.min(ca,cb)&&same<1/0)add(A.s.p,e.n);
+ else{let u=ca<=cb?e.a:e.b;if(!isFinite(Math.min(ca,cb)))return null;add(g.N[u],e.n);while(A.nx[u]>=0){const q=A.ne[u];used.add(q);add(g.N[A.nx[u]],g.E[q].n);u=A.nx[u]}add(A.s.p,g.E[A.s.e].n)}
+ if(A.s.d>4)add(A.p,'');
+ return mk(P,nm,s.d,e.n,{set:used,src:'chemins'})}
+function at(r,d){d=Math.max(0,Math.min(r.len,d));let i=1;while(i<r.P.length-1&&r.cum[i]<d)i++;if(r.P.length<2)return r.P[0];const a=r.P[i-1],b=r.P[i],l=r.cum[i]-r.cum[i-1]||1,t=(d-r.cum[i-1])/l;return[a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t]}
+function maneuvers(r){const c=[];
+ for(let i=1;i<r.P.length-1&&r.cum[i]<3000;i++){const d=r.cum[i],p=r.P[i],turn=rel(az(p,at(r,Math.min(r.len,d+9)))-az(at(r,Math.max(0,d-9)),p)),n=r.nm[i],o=r.nm[i-1],A=Math.abs(turn);
+  if(A>=50||(A>=32&&n!==o))c.push({d,turn,n});else if(n&&n!==o)c.push({d,turn:0,n})}
+ const out=[];for(const m of c){const l=out[out.length-1];if(l&&m.d-l.d<13){if(Math.abs(m.turn)>Math.abs(l.turn))l.turn=m.turn;if(m.n)l.n=m.n}else out.push({...m})}
+ return out.filter((m,i)=>m.turn||!i||out[i-1].n!==m.n)}
+const side=t=>t<0?'gauche':'droite',tword=t=>{const a=Math.abs(t);return!t?'Continuez':a<55?'Légèrement à '+side(t):a<140?'À '+side(t):'Virage serré à '+side(t)};
+
+/* ---------- mémoire des pas : la trace, débarrassée de ses boucles ---------- */
+function addClean(q){for(let j=0;j<clean.length-4;j++)if(gd(clean[j][0],clean[j][1],q[0],q[1])<8){clean.length=j+1;return}clean.push(q)}
+function reclean(){clean=[];for(const q of trail)addClean(q)}
+function traceRoute(p,i){if(clean.length<2)return null;let b=clean.length-1,bd=1/0;for(let j=clean.length-1;j>=0;j--){const d=dist(p,xy(clean[j][0],clean[j][1]));if(d<bd-2){bd=d;b=j}}
+ i=Math.min(i||0,b);const P=[];for(let j=b;j>=i;j--)P.push(xy(clean[j][0],clean[j][1]));if(P.length<2)P.push(P[0]);
+ return mk(P,P.slice(1).map(()=>'Votre propre trace'),bd,'votre trace',{src:'trace'})}
+function parcRoute(p){const q=parc.p.map(a=>xy(a[0],a[1]));let c=0,best=null;const cum=[0];for(let i=1;i<q.length;i++)cum.push(cum[i-1]+dist(q[i-1],q[i]));const L=cum[cum.length-1];parc.len=L;
+ const look=(lo,hi)=>{let r=null;for(let i=1;i<q.length;i++){if(cum[i]<lo||cum[i-1]>hi)continue;const s=proj(p,q[i-1],q[i]),d=dist(p,s),k=cum[i-1]+dist(q[i-1],s);if(!r||d<r.d-1)r={d,k,i,s}}return r};
+ c=parc.at||0;best=look(c-60,c+250);if(!best||best.d>45){const a=look(0,parc.at?L:L/2);if(a&&(!best||a.d<best.d-15))best=a}
+ if(!best)return null;if(best.d<45)parc.at=best.k;const P=[best.s,...q.slice(best.i)];if(P.length<2)P.push(P[0]);return mk(P,P.slice(1).map(()=>parc.n),best.d,parc.n,{src:'parcours',done:best.k,tot:L})}
+
+/* ---------- internet : chemins, lieux d'aide, parcours, adresses ---------- */
+let netOK=0,netKO=0;
+async function grab(url,opt,ms){const c=new AbortController(),t=setTimeout(()=>c.abort(),ms);try{const r=await fetch(url,{...opt,signal:c.signal});if(!r.ok)throw Error('HTTP '+r.status);const j=await r.json();netOK=Date.now();return j}catch(e){netKO=Date.now();throw e}finally{clearTimeout(t)}}
+/* OpenStreetMap : serveurs en Allemagne et en Autriche, deux essais chacun */
+async function over(q,say){if(inClaude)throw Error('claude');for(let k=0;k<2;k++){for(const u of['https://overpass-api.de/api/interpreter','https://overpass.private.coffee/api/interpreter'])try{const j=await grab(u,{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:'data='+encodeURIComponent(q)},45000);if(j.remark&&/error/.test(j.remark)&&!(j.elements||[]).length)throw Error('occupé');return j.elements||[]}catch(e){if(navigator.onLine===false)throw Error('hors réseau')}if(!k){say&&say('Les serveurs de cartes sont occupés, nouvel essai…');await sleep(4000)}}throw Error('occupé')}
+const R5=v=>+(v/200).toFixed(3);
+function box(la,lo,rad){const ky=111200,kx=111320*Math.cos(la*D);return[R5(Math.floor((la-rad/ky)*200)),R5(Math.floor((lo-rad/kx)*200)),R5(Math.ceil((la+rad/ky)*200)),R5(Math.ceil((lo+rad/kx)*200))]}
+const r5=p=>[+p[0].toFixed(5),+p[1].toFixed(5)];
+const HK={phone:["Borne ou cabine d'appel",-300],police:['Police ou gendarmerie',-200],fire_station:['Pompiers',-300],hospital:['Hôpital ou clinique',-300],house:['Maison habitée',0],farm:['Ferme',-50],hotel:['Hôtel, gîte ou refuge',-100],cafe:['Café ou restaurant',0],shop:['Commerce',0],hamlet:['Village ou hameau',100],road:['Route fréquentée',250],bati:['Bâtiment à vérifier',500],shelter:['Abri (sans personne)',1500]};
+function helpKind(t){const a=t.amenity||'',b=t.building||'';if(t.emergency==='phone'||a==='telephone'||t.highway==='emergency_access_point')return t.highway==='emergency_access_point'?'':'phone';if(a==='police')return'police';if(a==='fire_station')return'fire_station';if(/hospital|clinic|doctors/.test(a))return'hospital';if(/hotel|guest_house|hostel|alpine_hut|camp_site|chalet/.test(t.tourism||''))return'hotel';if(/restaurant|cafe|bar|pub/.test(a))return'cafe';if(t.shop||/pharmacy|fuel/.test(a))return'shop';if(/shelter/.test(a)||t.tourism==='wilderness_hut')return'shelter';if(t.place)return'hamlet';if(/^farm/.test(b))return'farm';if(b)return b==='yes'?'bati':'house';return''}
+/* télécharge les chemins et les lieux d'aide d'une zone large et arrondie ; la position exacte n'est pas envoyée */
+async function getZone(la,lo,rad,name,say=()=>{}){
+ const B=box(la,lo,rad),bb=B.join();let w=null,o='',H=[],fix=false;
+ say('Réception des chemins… cela peut prendre une minute.');
+ try{const e=await over(`[out:json][timeout:60];way(${bb})[highway][highway!~"^(motorway|motorway_link|trunk_link|construction|proposed|raceway|bus_guideway|abandoned|platform)$"][foot!~"^(no|private)$"][access!~"^(no|private)$"][area!=yes];out tags geom;`,say);
+  w=e.filter(x=>x.geometry).map(x=>({n:(x.tags.name||KN[x.tags.highway]||'Route').slice(0,60),k:x.tags.highway,p:x.geometry.map(p=>r5([p.lat,p.lon])),...(/mountain|alpine/.test((x.tags.sac_scale||'').replace(/^mountain_hiking$/,''))||/bad|horrible|no/.test(x.tags.trail_visibility||'')?{d:1}:{})}));if(w.length)o='OpenStreetMap';else w=null}catch(e){}
+ /* secours : cartographie officielle belge (Wallonie) ou française (IGN) */
+ if(!w&&!inClaude&&la>49.4&&la<50.9&&lo>2.8&&lo<6.5)try{const a=[];for(let pg=0;pg<8;pg++){const j=await grab('https://geoservices.wallonie.be/arcgis/rest/services/TOPOGRAPHIE/PICC_VDIFF/MapServer/21/query?'+new URLSearchParams({where:"NATUR_CODE<>'ATR'",geometry:[B[1],B[0],B[3],B[2]].join(),geometryType:'esriGeometryEnvelope',inSR:4326,outSR:4326,outFields:'RUE_NOM1,NATUR_CODE',geometryPrecision:6,orderByFields:'OBJECTID',resultOffset:pg*2000,resultRecordCount:2000,f:'geojson'}),{},25000);
+   for(const f of j.features){const g=f.geometry,k={NTL:'primary',CHA:'path',PCA:'cycleway'}[f.properties.NATUR_CODE]||'residential';if(g)for(const c of g.type==='MultiLineString'?g.coordinates:[g.coordinates])a.push({n:(f.properties.RUE_NOM1||KN[k]||'Route').slice(0,60),k,p:c.map(q=>r5([q[1],q[0]]))})}
+   if(!(j.exceededTransferLimit||j.properties&&j.properties.exceededTransferLimit))break}if(a.length>20){w=a;o='Géoportail de la Wallonie';fix=true}}catch(e){}
+ if(!w&&!inClaude&&la>41.2&&la<51.2&&lo>-5.3&&lo<9.7)try{const a=[];for(let pg=0;pg<6;pg++){const j=await grab('https://data.geopf.fr/wfs/ows?SERVICE=WFS&VERSION=2.0.0&REQUEST=GetFeature&TYPENAMES=BDTOPO_V3:troncon_de_route&OUTPUTFORMAT=application/json&SRSNAME=EPSG:4326&PROPERTYNAME=nature,nom_voie_ban_gauche,geometrie&SORTBY=cleabs&COUNT=3000&STARTINDEX='+pg*3000+'&BBOX='+[B[1],B[0],B[3],B[2]].join()+',EPSG:4326',{},30000);
+   for(const f of j.features){const n=f.properties.nature||'';if(/autorou|bretelle|bac/i.test(n)||!f.geometry)continue;const k=/sentier/i.test(n)?'path':/escalier/i.test(n)?'steps':/chemin|empierr/i.test(n)?'track':/2 chauss/i.test(n)?'primary':'residential';a.push({n:(f.properties.nom_voie_ban_gauche||KN[k]||'Route').slice(0,60),k,p:f.geometry.coordinates.map(q=>r5([q[1],q[0]]))})}
+   if(j.features.length<3000)break}if(a.length>20){w=a;o='IGN France'}}catch(e){}
+ if(!w)return null;
+ say('Chemins reçus. Recherche des maisons et des secours…');
+ try{const e=await over(`[out:json][timeout:60];(nwr(${bb})[emergency=phone];nwr(${bb})[amenity~"^(telephone|police|fire_station|hospital|clinic|doctors|pharmacy|fuel|restaurant|cafe|bar|pub|shelter)$"];nwr(${bb})[tourism~"^(hotel|guest_house|hostel|alpine_hut|wilderness_hut|camp_site|chalet)$"];nwr(${bb})[shop];node(${bb})[place~"^(village|hamlet|town|isolated_dwelling|suburb)$"];way(${bb})[building~"^(house|residential|farm|detached|semidetached_house|terrace|apartments|bungalow)$"];);out tags center qt 9000;way(${bb})[building=yes];out ids center qt 6000;`);
+  const grid=new Map();for(const x of e){const t=x.tags||{building:'yes'},k=helpKind(t),c=x.center||x;if(!k||c.lat===undefined)continue;const h={k,lat:+c.lat.toFixed(5),lon:+c.lon.toFixed(5),n:(t.name||'').slice(0,60)};if(k==='house'||k==='bati'){const q=k+Math.round(c.lat*700)+','+Math.round(c.lon*450);if(grid.has(q))continue;grid.set(q,1)}H.push(h)}}catch(e){}
+ const z={id:'z'+la.toFixed(3)+','+lo.toFixed(3),n:name||'',c:[la,lo],b:B,t:Date.now(),o,w,H,fix};mem.set(z.id,z);await kPut(z.id,z);const L=load('prf_zones',[]).filter(x=>x.id!==z.id);L.unshift({id:z.id,n:z.n,b:B,t:z.t,w:w.length,h:H.length});while(L.length>25)kDel(L.pop().id);save('prf_zones',L);return z}
+function useZone(z){zone=z;if(z)setOrigin({lat:z.c[0],lon:z.c[1]});else if(dep||me)setOrigin(dep||me);route=null;near=null;graph=z?buildGraph(z.w,z.fix):null}
+const inB=(b,p,m)=>p.lat>b[0]+m/111200&&p.lat<b[2]-m/111200&&p.lon>b[1]+m/75000&&p.lon<b[3]-m/75000;
+let zBusy=0,zTry=0;
+async function needZone(force){if(demo||!me||zBusy)return;if(!force&&zone&&inB(zone.b,me,700))return;
+ zBusy=1;try{for(const x of load('prf_zones',[]))if(inB(x.b,me,force?1200:600)&&!(force&&zone&&x.id===zone.id)){const z=await kGet(x.id);if(z&&!demo){useZone(z);netMsg='';tick();return}}
+  if(inClaude||navigator.onLine===false||(!force&&Date.now()-zTry<(netMsg?180000:30000)))return;zTry=Date.now();const z=await getZone(me.lat,me.lon,3200,'',t=>{netMsg=t});netMsg=z?'':'Chemins indisponibles pour le moment : la boussole et votre trace prennent le relais.';if(z&&!demo){useZone(z);tick()}}finally{zBusy=0}}
+let adT=0,adP=null;
+async function address(){const p=me;if(!p||demo||inClaude||!set.adr||navigator.onLine===false)return;if(Date.now()-adT<(place?15000:8000)||(adP&&gd(adP[0],adP[1],p.lat,p.lon)<80))return;adT=Date.now();
+ try{const j=await grab(`https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=${p.lat.toFixed(5)}&lon=${p.lon.toFixed(5)}&zoom=18&addressdetails=1&accept-language=fr`,{},12000),a=j.address||{};adP=[p.lat,p.lon];
+  place={lat:p.lat,lon:p.lon,t:Date.now(),cc:(a.country_code||'').toUpperCase(),rue:[a.road||a.path||a.footway||a.track||j.name,a.house_number].filter(Boolean).join(' '),ville:[a.postcode,a.village||a.town||a.city||a.municipality||a.hamlet].filter(Boolean).join(' '),reg:[...new Set([a.county,a.state,a.region,a.country].filter(Boolean))].join(', ')};save('prf_lieu',place)}catch(e){}}
+function country(){const p=me||dep;if(place&&place.cc&&(!p||gd(place.lat,place.lon,p.lat,p.lon)<15000))return place.cc;if(!p)return'BE';let b=null,bd=1/0;for(const f of FOR){const d=gd(f[3],f[4],p.lat,p.lon);if(d<bd){bd=d;b=f}}return b[0]}
+const CN={BE:'Belgique',FR:'France',ES:'Espagne'},DIR=['nord','nord-est','est','sud-est','sud','sud-ouest','ouest','nord-ouest'],dir=a=>DIR[Math.round(a/45)%8];
+function nearF(p){let b=null,bd=1/0;for(const f of FOR.concat(extra)){const d=gd(p.lat,p.lon,f[3],f[4]);if(d<bd){bd=d;b=f}}return[b,bd]}
+function whereTxt(){const p=me;if(!p)return{r:'Position inconnue',a:'—',v:''};
+ if(demo)return{r:'Forêt de démonstration',a:'Sentier des Hêtres (exemple)',v:'Ces lieux sont inventés pour la démonstration.'};
+ const fresh=place&&gd(place.lat,place.lon,p.lat,p.lon),[f,d]=nearF(p),c=CN[country()]||'';let v=`Forêt connue la plus proche : ${f[1]} (${f[2]}), à ${fd(d)} au ${dir(gaz(p.lat,p.lon,f[3],f[4]))}.`;
+ let h=null,hd=1/0;if(zone)for(const x of zone.H)if(x.k==='hamlet'){const k=gd(x.lat,x.lon,p.lat,p.lon);if(k<hd){hd=k;h=x}}if(h)v+=` Village : ${h.n}, vous êtes à ${fd(hd)} au ${dir(gaz(h.lat,h.lon,p.lat,p.lon))}.`;
+ if(fresh!==null&&fresh!==undefined&&fresh<1500)return{r:place.reg,a:[place.rue,place.ville].filter(Boolean).join(', ')+(fresh>120?` (à ${fd(fresh)} d'ici)`:''),v};
+ return{r:d<40000?f[2]+', '+c:c+' (région à préciser)',a:h?`à ${fd(hd)} au ${dir(gaz(h.lat,h.lon,p.lat,p.lon))} de ${h.n}`:inClaude?'non disponible dans le lien Claude':!set.adr?'recherche d’adresse désactivée':navigator.onLine===false?'pas de réseau : donnez les coordonnées':'recherche…',v}}
+const coord=p=>p.lat.toFixed(5)+', '+p.lon.toFixed(5),dms=(v,a,b)=>{const s=v<0?b:a;v=Math.abs(v);const d=Math.floor(v),m=Math.floor((v-d)*60),x=((v-d)*60-m)*60;return`${d}° ${m}′ ${x.toFixed(1).replace('.',',')}″ ${s}`};
+
+/* ---------- GPS ---------- */
+let watch=null,kal=null,gpsAt=0;
+const gpsOK=p=>{if(demo)return;geoErr='';gpsAt=Date.now();if(set.guide==='bous'&&me)return;const c=p.coords;onFix({lat:c.latitude,lon:c.longitude,acc:Math.max(3,c.accuracy||50),sp:c.speed,co:c.heading,alt:c.altitude,t:Date.now()})};
+function gpsKO(e){geoErr=e.code===1?'refusé':e.code===3?'recherche…':'indisponible';if(e.code===1&&watch!==null){navigator.geolocation.clearWatch(watch);watch=null}}
+function startGPS(){if(!navigator.geolocation){geoErr='absent';return}if(watch!==null)return;geoErr='';try{navigator.geolocation.getCurrentPosition(p=>{if(!me)gpsOK(p)},e=>{if(e.code===1)gpsKO(e)},{enableHighAccuracy:false,maximumAge:60000,timeout:15000});watch=navigator.geolocation.watchPosition(gpsOK,gpsKO,{enableHighAccuracy:true,maximumAge:0,timeout:30000})}catch(e){geoErr='refusé'}}
+function onFix(f){
+ const jump=kal?gd(kal.lat,kal.lon,f.lat,f.lon):0;
+ if(!kal||f.t-kal.t>15000||jump>Math.max(25,3*Math.sqrt(kal.v+f.acc*f.acc)))kal={lat:f.lat,lon:f.lon,v:f.acc*f.acc,t:f.t};
+ else{const sp=f.sp>0?f.sp:1.2;kal.v+=(f.t-kal.t)/1000*(sp*sp+.6);kal.t=f.t;const k=kal.v/(kal.v+f.acc*f.acc);kal.lat+=k*(f.lat-kal.lat);kal.lon+=k*(f.lon-kal.lon);kal.v*=1-k}
+ me={...f,lat:kal.lat,lon:kal.lon};if(!O)useZone(null);
+ if(f.sp>.9&&f.acc<=15&&f.co!=null&&!isNaN(f.co)){const ok=rawHead!==null&&Date.now()-lastOri<1500&&set.guide!=='gps';if(kind==='rel'&&ok)relOff+=rel(f.co-mod(rawHead+relOff+set.corr))*(relOff?.25:1);else if(ok){const d=rel(f.co-(rawHead+set.corr+set.auto));if(Math.abs(d)<35)set.auto=Math.max(-25,Math.min(25,set.auto+d*.04))}else heading=f.co}
+ if(f.acc<=30)mark();needZone();address();tick()}
+/* chaque pas est mémorisé : un point tous les 6 mètres */
+let trS=0;
+function mark(){if(!walk)return;const q=[+me.lat.toFixed(5),+me.lon.toFixed(5),Math.round(Date.now()/1000)],l=trail[trail.length-1];if(l){const d=gd(l[0],l[1],q[0],q[1]);if(d<6)return;if(d<400)walk.km+=d}
+ trail.push(q);addClean(q);moved();if(trail.length>12000)trail=trail.filter((x,i)=>i%2===0||i>11000);if(!demo&&Date.now()-trS>5000){trS=Date.now();save('prf_trail',trail);save('prf_walk',walk)}}
+const goalPt=()=>!goal?null:goal.t==='depart'?dep:goal.t==='pas'?clean[Math.min(goal.i,clean.length-1)]&&{lat:clean[Math.min(goal.i,clean.length-1)][0],lon:clean[Math.min(goal.i,clean.length-1)][1]}:goal.t==='parcours'?null:goal;
+const goalName=()=>!goal?'':goal.t==='depart'?'le départ':goal.t==='pas'?'vos pas précédents':goal.t==='parcours'?parc?parc.n:'':goal.n;
+let offT=0,lowT=0;
+function tick(){
+ if(!me||!O){route=null;return}
+ const p=me.p=xy(me.lat,me.lon),G=goalPt(),T=G||dep;near=null;
+ if(dep){const q=xy(dep.lat,dep.lon);me.dd=dist(p,q)}else me.dd=null;
+ if(T){const q=xy(T.lat,T.lon);me.g=az(p,q);me.gd=dist(p,q);me.gp=q}else me.g=me.gd=me.gp=null;
+ let r=null;
+ if(goal){if(goal.t==='parcours'){if(parc)r=parcRoute(p)}else if(goal.t==='pas')r=traceRoute(p,goal.i);else if(G){r=graph?graphRoute(graph,p,G):null;if(goal.t==='depart'&&(!r||r.off>120)&&clean.length>1){const q=traceRoute(p,0);if(q&&(!r||q.off<r.off))r=q}}}
+ route=r;
+ if(r){me.blue=r.off>Math.max(16,Math.min(35,me.acc))?az(p,r.P[0]):r.len<1?me.g:az(r.P[0],at(r,Math.min(r.len,13)));if(G&&me.gd<14)me.blue=me.g;if(me.blue==null||isNaN(me.blue))me.blue=null}else me.blue=null;
+ if(goal&&r&&r.src==='parcours'){if(r.off>Math.max(40,me.acc*1.5)){if(!offT)offT=Date.now();else if(Date.now()-offT>12000&&parc.at){say('Attention, vous vous éloignez du parcours.');offT=Date.now()+60000}}else offT=0}
+ const was=arrived;arrived=!!goal&&(r&&r.src==='parcours'?r.done>r.tot-18&&r.done>60:goal.t==='pas'?!!r&&r.len<12&&r.off<20:me.gd<Math.max(9,Math.min(15,me.acc))||(was&&me.gd<24));
+ if(arrived&&!was){buzz([200,100,200,100,400]);say(goal.t==='parcours'?'Parcours terminé. Bravo.':'Vous êtes arrivé : '+goalName()+'.')}}
+const buzz=p=>{try{navigator.vibrate&&navigator.vibrate(p)}catch(e){}};
+
+/* ---------- boussole : téléphone à plat, debout ou couché ---------- */
+function matrix(a,b,g){a*=D;b*=D;g*=D;const A=Math.cos(a),a_=Math.sin(a),B=Math.cos(b),b_=Math.sin(b),G=Math.cos(g),g_=Math.sin(g);
+ return[[A*G-a_*b_*g_,-a_*B,A*g_+a_*b_*G],[a_*G+A*b_*g_,A*B,a_*g_-A*b_*G],[-B*g_,b_,B*G]]}
+const scr=()=>((screen.orientation&&screen.orientation.angle)??window.orientation??0)*D;
+function headOf(m){const s=scr(),sx=Math.sin(s),sy=Math.cos(s),w=Math.max(0,m[2][2]);
+ const e=(m[0][0]*sx+m[0][1]*sy)*w-m[0][2],n=(m[1][0]*sx+m[1][1]*sy)*w-m[1][2];return Math.hypot(e,n)<.12?null:mod(Math.atan2(e,n)/D)}
+/* écart nord magnétique / nord vrai, environ 3° est en Belgique, 0 à 2° en Espagne, −3° aux Canaries */
+const decl=()=>{const p=me||dep;return p?1.6+.3*p.lon:3};
+function feed(m,k){
+ if(k==='abs')absOK=true;else if(absOK)return;kind=k;nOri++;R=m;const h=headOf(m);if(h===null)return;
+ rawHead=k==='abs'?mod(h+decl()):h;lastOri=Date.now();const t=mod(rawHead+set.corr+(k==='abs'?set.auto:relOff));
+ if(heading===null)heading=t;else{const d=rel(t-heading);heading=mod(heading+d*(Math.abs(d)>25?.45:Math.abs(d)>6?.25:.12))}}
+function onOri(e){
+ if(demo||e.alpha===null||e.alpha===undefined||e.beta===null)return;
+ if(typeof e.webkitCompassHeading==='number'&&!isNaN(e.webkitCompassHeading))feed(matrix(360-e.webkitCompassHeading,e.beta,e.gamma),'abs');
+ else feed(matrix(e.alpha,e.beta,e.gamma),e.type==='deviceorientationabsolute'||e.absolute?'abs':'rel')}
+/* secours : capteurs d'orientation lus directement */
+function sensor(){if(rawHead!==null)return;for(const[C,k]of[['AbsoluteOrientationSensor','abs'],['RelativeOrientationSensor','rel']])try{if(!window[C])continue;const S=new window[C]({frequency:30});S.onreading=()=>{if(demo)return;const[x,y,z,w]=S.quaternion;feed([[1-2*(y*y+z*z),2*(x*y-z*w),2*(x*z+y*w)],[2*(x*y+z*w),1-2*(x*x+z*z),2*(y*z-x*w)],[2*(x*z-y*w),2*(y*z+x*w),1-2*(x*x+y*y)]],k)};S.onerror=e=>{motOK=(e.error&&e.error.name)||'erreur'};S.start()}catch(e){motOK=e.name}}
+
+/* ---------- pas comptés, immobilité et chute ---------- */
+let gA=9.8,armed=true,lastStep=0,steps=0,moveAt=Date.now(),fallAt=0,fallS=0;
+const moved=()=>{moveAt=Date.now()};
+function onMot(e){const a=e.accelerationIncludingGravity;if(!a||a.x===null)return;nMot++;motAt=Date.now();const v=Math.hypot(a.x,a.y,a.z);gA+=(v-gA)*.05;const d=v-gA;if(d<.25)armed=true;
+ if(v>32&&walk&&set.chute&&!demo){fallAt=motAt;fallS=steps}
+ if(d>1.05&&armed&&motAt-lastStep>290){armed=false;lastStep=motAt;steps++;if(steps%4===0)moved();
+  /* la boussole prend le relais : sans GPS, chaque pas avance la position dans le sens du téléphone */
+  if(me&&O&&!demo&&heading!==null&&(set.guide==='bous'||(set.guide==='auto'&&motAt-gpsAt>12000))){const h=heading*D,l=set.pas/100,q=xy(me.lat,me.lon),g=geo([q[0]+Math.sin(h)*l,q[1]+Math.cos(h)*l]);me={...me,lat:g[0],lon:g[1],acc:Math.min(120,(me.acc||10)+l*.08),t:motAt,pas:1};kal=null;mark();tick()}}}
+async function startOri(){
+ if(inClaude)try{const p=await Promise.race([claude.use('permissions'),sleep(5000)]);if(p){let st='';try{st=await p.state('motion')}catch(e){}if(st==='unavailable')motOK='indisponible ici';else{try{sessionStorage.setItem('prf_go',Date.now())}catch(e){}await p.request(['motion','camera'])}}}catch(e){motOK='refusé'}
+ for(const E of[window.DeviceOrientationEvent,window.DeviceMotionEvent])try{if(E&&E.requestPermission)await E.requestPermission()}catch(e){motOK='refusé'}
+ if(!startOri.on){startOri.on=1;addEventListener('deviceorientationabsolute',onOri);addEventListener('deviceorientation',onOri);addEventListener('devicemotion',onMot)}setTimeout(sensor,1200)}
+
+/* ---------- batterie ---------- */
+let bat=null,batLog=[];
+if(navigator.getBattery)navigator.getBattery().then(b=>{bat=b;const f=()=>{batLog.push([Date.now(),b.level,b.charging]);if(batLog.length>40)batLog.shift()};f();b.onlevelchange=b.onchargingchange=f}).catch(()=>{});
+const level=()=>set.bat?+set.bat:bat?Math.round(bat.level*100):null,charging=()=>!set.bat&&!!bat&&bat.charging;
+/* % par heure : mesuré pendant la promenade, sinon 18 % (écran et GPS allumés) */
+function drain(){const L=batLog.filter(x=>!x[2]);if(L.length>2){const a=L[0],b=L[L.length-1],h=(b[0]-a[0])/36e5;if(h>.3&&a[1]>b[1])return Math.max(6,Math.min(60,(a[1]-b[1])*100/h))}return 18+(cam.has('lampe')?8:0)+(cam.has('ra')?12:0)}
+
+/* ---------- caméra et lampe : une seule caméra partagée ---------- */
+const cam=new Set();let stream=null,camErr='',camP=null,lampOn=false,lampUser=null,lampMsg='',dark=false,darkCam=null,camSeen=load('prf_cam',false);
+async function camNeed(w){cam.add(w);if(stream||demo&&w==='ra')return!!stream;if(camP)return camP;
+ return camP=(async()=>{try{const s=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'},width:{ideal:1280},height:{ideal:720}},audio:false});camP=null;if(!cam.size){s.getTracks().forEach(t=>t.stop());return false}stream=s;camErr='';camSeen=true;save('prf_cam',true);$('vid').srcObject=s;$('vid').play().catch(()=>{});await sleep(250);return true}catch(e){camP=null;camErr=e.name==='NotAllowedError'?'refusée':'indisponible';cam.delete(w);return false}})()}
+function camFree(w){cam.delete(w);if(!cam.size&&stream){stream.getTracks().forEach(t=>t.stop());stream=null;$('vid').srcObject=null}}
+const track=()=>stream&&stream.getVideoTracks()[0],canTorch=()=>{const t=track();try{return!!(t&&t.getCapabilities&&t.getCapabilities().torch)}catch(e){return false}};
+async function torch(v){const t=track();if(!t)return false;try{await t.applyConstraints({advanced:[{torch:v}]});return true}catch(e){return false}}
+async function lamp(v,user){if(user)lampUser=v;
+ if(!v){lampOn=false;await torch(false);camFree('lampe');lampMsg='';return}
+ if(demo){lampOn=true;return}
+ if(!await camNeed('lampe')){lampMsg='Lampe impossible : caméra '+camErr+'. Autorisez la caméra pour cette page.';return}
+ if(!canTorch()||!await torch(true)){camFree('lampe');lampMsg='Ce téléphone ne laisse pas la page allumer sa lampe.';return}lampOn=true;lampMsg=''}
+/* lumière réelle vue par la caméra (0 à 255) */
+const lc=document.createElement('canvas');lc.width=32;lc.height=24;
+function lum(){const v=$('vid');if(!stream||!v.videoWidth)return null;try{const x=lc.getContext('2d',{willReadFrequently:true});x.drawImage(v,0,0,32,24);const d=x.getImageData(0,0,32,24).data;let s=0;for(let i=0;i<d.length;i+=4)s+=.3*d[i]+.59*d[i+1]+.11*d[i+2];return s/768}catch(e){return null}}
+let luT=0;
+async function watchLight(){const p=me||dep,a=p?sunAlt(Date.now(),p.lat,p.lon):20;
+ if(!lampOn&&stream){const l=lum();if(l!==null)darkCam=l<(darkCam?34:24)}
+ else if(!lampOn&&started&&!demo&&camSeen&&set.lampe&&lampUser===null&&a<7&&a>-4&&Date.now()-luT>180000&&!sos.on){luT=Date.now();if(await camNeed('mesure')){await sleep(900);const l=lum();if(l!==null)darkCam=l<24;if(!darkCam)camFree('mesure')}}
+ else if(lampOn&&lampUser===null&&a>7&&!demo&&!sos.on&&Date.now()-luT>120000){/* de jour (grotte, tunnel) : on revérifie la lumière toutes les 2 minutes */luT=Date.now();await torch(false);await sleep(900);const l=lum();if(l!==null)darkCam=l<30;if(darkCam&&lampOn)await torch(true)}
+ else if(!stream&&a>7)darkCam=null;
+ dark=demo?!!demo.dark:a<-4||!!darkCam;
+ if(!set.lampe||(!started&&!demo)||sos.on)return;const b=level();
+ if(!dark&&lampOn&&lampUser===null&&a>2){lamp(false)}
+ if(dark&&!lampOn&&lampUser===null){if(b!==null&&b<8&&!charging()){if(lampMsg!=='eco'){lampMsg='eco';say('Il fait sombre, mais la batterie est presque vide. Je garde la lampe éteinte. Touchez Lampe pour l’allumer quand même.')}}else if(camSeen||demo){await lamp(true);camFree('mesure');if(lampOn)say('Il fait sombre, j’allume la lampe.')}else if(!lampMsg)lampMsg='Il fait sombre : touchez « Lampe » une fois pour autoriser la caméra.'}}
+
+/* ---------- voix ---------- */
+let lastSay='',lastSayT=0,voices=[];
+const getV=()=>{try{voices=speechSynthesis.getVoices()}catch(e){}};getV();try{speechSynthesis.onvoiceschanged=()=>{getV();fillV()}}catch(e){}
+function speak(t,o={}){if(!window.speechSynthesis)return Promise.resolve(false);return new Promise(r=>{try{if(!o.queue)speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t),l=o.lang||'fr-FR',v=voices.find(v=>v.name===set.vn&&l.startsWith('fr'))||voices.find(v=>v.lang.replace('_','-').startsWith(l))||voices.find(v=>v.lang.startsWith(l.slice(0,2)));u.lang=l;if(v)u.voice=v;u.volume=o.vol??set.vol/100;u.rate=set.vit/100;u.pitch=set.haut/100;u.onend=u.onerror=()=>r(true);speechSynthesis.speak(u);setTimeout(()=>r(true),Math.max(4000,t.length*130))}catch(e){r(false)}})}
+function say(t,f){if(!f&&(!set.voix||(t===lastSay&&Date.now()-lastSayT<25000)||sos.on))return;lastSay=t;lastSayT=Date.now();return speak(t)}
+/* écoute une réponse courte (selon le téléphone, avec ou sans internet) */
+function listen(cb,ms){const C=window.SpeechRecognition||window.webkitSpeechRecognition;if(!C||inClaude)return()=>{};let on=true,r;const go=()=>{if(!on)return;try{r=new C();r.lang='fr-FR';r.interimResults=true;r.onresult=e=>{const t=[...e.results].map(x=>x[0].transcript).join(' ').toLowerCase();if(on)cb(t)};r.onend=()=>{if(on)setTimeout(go,400)};r.onerror=e=>{if(/not-allowed|service|audio/.test(e.error))on=false};r.start()}catch(e){on=false}};go();const s=()=>{on=false;try{r&&r.abort()}catch(e){}};setTimeout(s,ms);return s}
+
+/* ---------- questions à l'écran, avec réponse vocale et délai ---------- */
+let asking=null;
+function ask(t,opts,o={}){if(asking){if(!o.force)return Promise.resolve(null);asking(null)}
+ return new Promise(res=>{const d=$('dlg');$('dT').textContent=t;$('dB').innerHTML='';let n=o.sec||0,stop=()=>{};
+  const end=v=>{asking=null;clearInterval(tm);stop();try{d.close()}catch(e){}d.oncancel=null;res(v)};asking=end;
+  for(const[v,l,c,w]of opts){const b=document.createElement('button');b.textContent=l;if(c)b.className=c;b.onclick=()=>{moved();end(v)};$('dB').append(b)}
+  const sh=()=>{$('dC').textContent=n?(o.note||'Réponse automatique')+' dans '+n+' s.'+(o.mic?' Vous pouvez aussi répondre de vive voix.':''):''};sh();
+  const tm=setInterval(()=>{if(!o.sec)return;n--;sh();if(n<=0)end(o.def??null)},1000);
+  d.oncancel=e=>{e.preventDefault();end(opts.find(x=>x[0]===false)?false:null)};try{d.showModal()}catch(e){}
+  if(o.say)say(o.say===true?t:o.say,1).then(()=>{if(asking===end&&o.mic&&(level()??50)>=10)stop=listen(x=>{for(const[v,,,w]of opts)if(w&&w.test(x)){moved();end(v);return}},(o.sec||40)*1000)})})}
+
+/* ---------- SOS : décision, morse, voix ---------- */
+const MO={A:'.-',B:'-...',C:'-.-.',D:'-..',E:'.',F:'..-.',G:'--.',H:'....',I:'..',J:'.---',K:'-.-',L:'.-..',M:'--',N:'-.',O:'---',P:'.--.',Q:'--.-',R:'.-.',S:'...',T:'-',U:'..-',V:'...-',W:'.--',X:'-..-',Y:'-.--',Z:'--..',0:'-----',1:'.----',2:'..---',3:'...--',4:'....-',5:'.....',6:'-....',7:'--...',8:'---..',9:'----.'};
+const morse=t=>t.toUpperCase().normalize('NFD').replace(/[^A-Z0-9 ]/g,'');
+const HELP={BE:[['fr-FR','Au secours ! J’ai besoin d’aide !'],['nl-BE','Help! Ik heb hulp nodig!'],['de-DE','Hilfe! Ich brauche Hilfe!']],FR:[['fr-FR','Au secours ! J’ai besoin d’aide !'],['en-GB','Help! I need help!']],ES:[['es-ES','¡Socorro! ¡Necesito ayuda!'],['fr-FR','Au secours ! J’ai besoin d’aide !'],['en-GB','Help! I need help!']]};
+/* choix de la lumière, du son ou de la voix selon la batterie et l'obscurité */
+function decide({b,ch,dark,torch}){
+ const B=ch?100:b??50,T=B>=50?0:B>=20?1:B>=8?2:3,p={T,gain:[1,.9,.5,.35][T],pause:[4,8,20,40][T]*1000,light:false,sound:false,voice:0,why:''};
+ const lv=['bonne','moyenne','faible, mode économique','très faible, mode survie'][T]+(b==null?'':' ('+b+' %)');
+ if(dark){if(T===0)Object.assign(p,{light:true,sound:true,voice:2,why:'Il fait sombre : la lumière se voit de loin, et j’ajoute le son et la voix.'});
+  else if(T===1)Object.assign(p,{light:true,voice:3,why:'Il fait sombre : la lumière d’abord, avec un appel à voix haute de temps en temps.'});
+  else if(T===2)Object.assign(p,{light:true,why:'Il fait sombre : la lumière seule, avec de longues pauses pour durer.'});
+  else Object.assign(p,{sound:true,why:'La lampe demande trop d’énergie : un son court et espacé suffit à vous situer.'})}
+ else if(T<2)Object.assign(p,{sound:true,voice:T?3:2,why:'Il fait clair : la lumière se verrait mal, le son et la voix portent mieux.'});
+ else Object.assign(p,{sound:true,why:'Il fait clair : le son seul, moins fort et espacé, pour économiser la batterie.'});
+ if(p.light&&!torch)p.screen=true;p.txt='Batterie '+lv+'. '+p.why;return p}
+const sos={on:false};let ac=null;
+const audio=()=>{try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume()}catch(e){}};
+let osc=null;
+function tone(v,g){if(!ac)return;if(v){try{const o=ac.createOscillator(),o2=ac.createOscillator(),G=ac.createGain(),c=ac.createDynamicsCompressor();o.type=o2.type='square';o.frequency.value=2850;o2.frequency.value=2910;G.gain.setValueAtTime(0,ac.currentTime);G.gain.linearRampToValueAtTime(.5*g,ac.currentTime+.008);o.connect(G);o2.connect(G);G.connect(c);c.connect(ac.destination);o.start();o2.start();osc=[o,o2,G]}catch(e){}}else if(osc){const[o,o2,G]=osc;osc=null;try{G.gain.setTargetAtTime(0,ac.currentTime,.006);o.stop(ac.currentTime+.05);o2.stop(ac.currentTime+.05)}catch(e){}}}
+/* canal forcé : 'light', 'sound', 'voice' ; sinon choix automatique, revu à chaque cycle */
+async function startSOS(ch,txt){audio();sos.ch=ch||'';sos.msg=txt||$('eM').value||'SOS';if(sos.on)return;sos.on=true;const id=sos.id=(sos.id||0)+1,on=()=>sos.on&&sos.id===id;try{speechSynthesis.cancel()}catch(e){}$('run').hidden=false;wake();const keepLamp=lampOn;let n=0;
+ while(on()){const wantL=!sos.ch||sos.ch==='light';if(wantL&&!demo&&(dark||sos.ch==='light')&&!stream)await camNeed('sos');
+  let p=decide({b:level(),ch:charging(),dark,torch:canTorch()});
+  if(sos.ch){p={...p,light:sos.ch==='light',sound:sos.ch==='sound',voice:sos.ch==='voice'?1:0,screen:sos.ch==='light'&&!canTorch()};p.txt=p.txt.split('. ')[0]+'. Choix : '+{light:'morse par la lumière',sound:'morse par le son',voice:'appel à voix haute'}[sos.ch]+(p.screen?' de l’écran, car la lampe ne répond pas':'')+'.'}
+  if(!p.light&&!lampOn)camFree('sos');sos.plan=p;$('rW').textContent=p.txt;$('rP').textContent=me?'Position : '+coord(me):'';
+  if(p.light||p.sound){const u=p.light?280:150;if(p.light&&lampOn){await torch(false);await sleep(700)}
+   for(const c of morse(sos.msg)){if(!on())break;if(c===' '){await sleep(u*4);continue}$('rS').textContent=c+'  '+MO[c].replace(/\./g,'•').replace(/-/g,'—');
+    for(const s of MO[c]){if(!on())break;if(p.screen)$('run').className=p.T>1?'e':'w';else if(p.light)await torch(true);if(p.sound)tone(1,p.gain);await sleep(s==='-'?u*3:u);tone(0);if(p.screen)$('run').className='';else if(p.light)await torch(false);await sleep(u)}await sleep(u*2)}
+   if(p.light&&lampOn&&on())await torch(true)}
+  if(p.voice&&n%p.voice===0)for(const[l,t]of HELP[country()]||HELP.FR){if(!on())break;$('rS').textContent='Voix';await speak(t,{lang:l,vol:p.gain})}
+  $('rS').textContent='';n++;for(let w=sos.ch==='voice'?2500:p.pause;w>0&&on();w-=250)await sleep(250)}
+ if(sos.id!==id)return;tone(0);$('run').className='';if(keepLamp)torch(true);else await torch(false);camFree('sos');$('run').hidden=true}
+function stopSOS(){sos.on=false;tone(0);$('run').hidden=true;moved();asked=0;try{speechSynthesis.cancel()}catch(e){}}
+/* SOS complet : annulation possible, ouverture de l'appel, puis signaux */
+async function launchSOS(why){const r=await ask((why?why+'\n':'')+'Je lance l’appel à l’aide : ouverture du 112, puis signal SOS.',[['go','Lancer tout de suite','red'],['no','Annuler','',/annul|stop|non/]],{sec:20,def:'go',note:'Lancement',say:'Je lance un SOS dans vingt secondes. Dites annuler, ou touchez Annuler, si tout va bien.',mic:1,force:1});
+ if(r!=='go'){asked=0;moved();return}if(!inClaude&&!demo)try{const a=document.createElement('a');a.href='tel:112';document.body.append(a);a.click();a.remove()}catch(e){}startSOS()}
+
+/* ---------- l'assistant : tout va bien ? ---------- */
+let asked=0;
+const WY=/\boui\b|problème|aide|secours/,WN=/\bnon\b|ça va|tout va bien|pas de problème/;
+async function problem(auto){if(asking||sos.on)return;
+ const r=await ask(auto===2?'J’ai senti un choc. Y a-t-il un problème ?':auto?'Vous ne bougez plus depuis un moment. Y a-t-il un problème ?':'Y a-t-il un problème ?',[[true,'Oui','red',/\boui\b|secours|blessé/],[false,'Non, tout va bien','go',WN],...(auto?[['pause','Je fais une pause (30 min)','',/pause/]]:[])],{sec:auto?45:0,say:true,mic:1,note:'Nouvelle question'});
+ if(r===false){asked=0;moved();pause=0;return}if(r==='pause'){asked=0;pause=Date.now()+18e5;return}
+ if(r===null){if(!auto)return;asked++;buzz([500,200,500,200,500]);if(asked>=3)launchSOS('Vous n’avez pas répondu trois fois.');else setTimeout(()=>problem(1),4000);return}
+ const q=await ask('Que se passe-t-il ?',[['b','Je suis blessé','red',/bless|mal|tomb|secours/],['p','Je suis perdu','',/perdu|égar/],['o','Le passage est bloqué','',/bloqu|passage|obstacle|chemin/],['f','Il fait noir','',/noir|sombre|lampe/],['x','Autre besoin d’aide','',/autre|aide/]],{sec:auto?60:0,def:'b',say:'Que se passe-t-il ? Blessé, perdu, passage bloqué ou autre ?',mic:1,note:'Sans réponse, SOS'});
+ moved();asked=0;if(q==='b')hurt();else if(q==='p')lost();else if(q==='o')obstacle();else if(q==='f')lamp(true,true);else if(q==='x')go('secours')}
+async function hurt(){const r=await ask('Pouvez-vous marcher ?',[['n','Non','red',/\bnon\b/],['o','Oui, un peu','',/\boui\b/]],{sec:40,def:'n',say:true,mic:1,note:'Sans réponse, SOS'});if(r==='o'){const L=refuges(true);if(L.length&&L[0].d<1500){setGoal({t:'point',...L[0].h,n:L[0].n});say('Je vous guide vers '+L[0].n+'. Appelez le 112 dès maintenant.',1);go('secours');return}}launchSOS('Vous êtes blessé.')}
+function lost(){const d=choose();if(d.k==='depart'){setGoal({t:'depart'});go('home');say(d.txt,1)}else if(d.k==='refuge'){setGoal(d.goal);go('home');say(d.txt,1)}else launchSOS('Vous êtes perdu et aucun chemin sûr n’est connu.')}
+/* durée du retour, batterie et nuit : départ ou aide la plus proche ? */
+function budget(){const len=dep&&me&&me.dd!=null?((goal&&goal.t==='depart'&&route?route.len+route.off:0)||homeLen()||me.dd*1.35):null,v=dark?2.3:3.6,h=len===null?null:len/1000/v,b=level(),bh=b===null||charging()?null:b/drain(),n=night(),nh=n?(n-Date.now())/36e5:null;return{len,h,b,bh,nh}}
+let hl=[0,null];
+function homeLen(){if(!me||!dep||!me.p)return null;if(Date.now()-hl[0]<20000)return hl[1];let L=null;if(graph){const g=graph,k=g.aimed;const r=graphRoute(g,me.p,dep);g.aimed=k;if(r)L=r.len+r.off}const t=traceRoute(me.p,0);if(t&&(!L||L>t.len*1.6))L=t.len+t.off;hl=[Date.now(),L];return L}
+function choose(B=budget(),force){const L=refuges(),r=L[0],rh=r?r.d/1000/(dark?2.3:3.6):null,G=r&&{t:'point',lat:r.h.lat,lon:r.h.lon,n:r.n,k:r.h.k};
+ const why=[];if(B.h!==null){if(B.bh!==null&&B.bh<B.h*1.25)why.push(`la batterie (${B.b} %) ne tiendra pas jusqu’au départ (${ft(B.h)} de marche)`);if(B.nh!==null&&B.h>1&&B.nh<B.h*.6)why.push('la nuit tombera bien avant votre retour')}
+ if(B.h===null||(why.length||force)){if(r&&(B.h===null||rh<B.h*.6))return{k:'refuge',goal:G,why,txt:`Je vous conseille ${r.n}, à ${fd(r.d)}`+(why.length?' : '+why.join(', et ')+'.':'.')};if(B.h===null)return{k:'rien',why,txt:'Aucun départ ni refuge connu.'}}
+ return{k:'depart',why,txt:`Retour au départ : ${fd(B.len)}, environ ${ft(B.h)}.`}}
+let warned={};
+async function assistant(){if(!walk||sos.on||asking||demo&&!demo.ia)return;const now=Date.now();
+ if(pause&&now>pause)pause=0;if(!pause&&!demo){
+  if(fallAt&&now-fallAt>15000){const f=fallAt;fallAt=0;if(now-f<60000&&steps-fallS<4){problem(2);return}}
+  if(set.immo&&now-moveAt>set.immoM*6e4){moveAt=now-set.immoM*6e4+6e4;problem(1);return}}
+ const B=budget();if(B.h===null)return;
+ const w=(k,min)=>{if(now-(warned[k]||0)<min*6e4)return false;warned[k]=now;return true};
+ const toHelp=goal&&goal.t==='point';
+ if(!toHelp&&B.bh!==null&&B.bh<B.h*1.25&&w('bat',20)){const d=choose(B),h=d.k==='refuge';
+  const r=await ask(`Batterie ${B.b} % : il reste environ ${ft(B.bh)}, et le retour prend ${ft(B.h)}.\n${d.txt}`,[['a',h?'Y aller':'Rentrer maintenant','go',/\boui\b|aller|rentrer/],...(h?[['d','Non, retour au départ','',/départ/]]:[]),['n','Continuer ma promenade','',/\bnon\b|continuer/]],{sec:40,def:'a',say:d.txt+' Je change le guidage dans quarante secondes.',mic:1,note:'Changement de guidage'});
+  if(r==='a')setGoal(h?d.goal:{t:'depart'});else if(r==='d')setGoal({t:'depart'});return}
+ if(!toHelp&&(!goal||goal.t!=='depart')&&B.nh!==null&&B.nh>0&&B.nh<B.h+.35&&B.len>300&&w('nuit',30)){const r=await ask(`La nuit tombe à ${hm(night())} et le retour prend environ ${ft(B.h)}. Je vous conseille de rentrer maintenant.`,[['a','Rentrer au départ','go',/\boui\b|rentrer/],['n','Continuer','',/\bnon\b|continuer/]],{sec:60,say:true,mic:1,note:'Message fermé'});if(r==='a')setGoal({t:'depart'})}}
+
+/* ---------- lieux d'aide, du meilleur au moins bon ---------- */
+function refuges(hurtB){if(!me||!O||!me.p)return[];const p=me.p,H=zone?zone.H.slice():[],h=new Date().getHours(),nt=dark||h<7||h>21;
+ if(graph){let b=null,bd=1/0;for(const e of graph.E)if(/^(primary|secondary|tertiary|residential|unclassified)/.test(e.k)){const q=proj(p,graph.N[e.a],graph.N[e.b]),d=dist(p,q);if(d<bd){bd=d;b=[q,e.n]}}if(b){const g=geo(b[0]);H.push({k:'road',lat:g[0],lon:g[1],n:b[1]&&b[1]!=='Route'?b[1]:''})}}
+ let L=H.map(x=>{const[l,s]=HK[x.k],d=dist(p,xy(x.lat,x.lon)),n=nt&&/cafe|shop/.test(x.k)?900:0,u=hurtB&&/hospital|fire|phone|house|farm/.test(x.k)?-150:0;return{h:x,d:d*1.3,c:d*1.3+s+n+u,n:l+(x.n?' : '+x.n:'')}}).sort((a,b)=>a.c-b.c).slice(0,14);
+ if(graph&&L.length){const s=snap(graph,p);if(s&&s.d<300){const e=graph.E[s.e],Q=dijk(graph,[[e.a,dist(graph.N[e.a],s.p)],[e.b,dist(graph.N[e.b],s.p)]]);for(const x of L){const q=xy(x.h.lat,x.h.lon);let b=1/0;for(let i=0;i<graph.N.length;i++){const d=dist(q,graph.N[i]);if(d<160&&Q.dd[i]+d<b)b=Q.dd[i]+d}if(b<1/0){x.c+=b+s.d-x.d;x.d=b+s.d}else x.c+=600}}}
+ return L.sort((a,b)=>a.c-b.c).slice(0,8)}
+
+/* ---------- obstacle et demi-tour ---------- */
+async function obstacle(){if(!me||!me.p){toast('Il faut d’abord une position.');return}
+ const old=route,ah=old&&old.off<40?Math.min(22,old.len):0,q=ah?at(old,ah):[me.p[0]+Math.sin((heading||0)*D)*12,me.p[1]+Math.cos((heading||0)*D)*12],b=ah?az(at(old,Math.max(0,ah-5)),at(old,Math.min(old.len,ah+5))):heading||0,g=geo(q),o={lat:+g[0].toFixed(6),lon:+g[1].toFixed(6),b:Math.round(b),t:Date.now()};
+ obst.push(o);if(obst.length>60)obst.shift();if(!demo)save('prf_obst',obst);if(graph)cutAt(graph,o);hl=[0,null];
+ if(goal&&goal.t==='parcours'&&parc&&graph){/* contourner : viser la suite du parcours, après l'obstacle */const P=parc.p.map(a=>xy(a[0],a[1])),c=[0];for(let i=1;i<P.length;i++)c.push(c[i-1]+dist(P[i-1],P[i]));let best=null;for(const ex of[60,120,250,500,900]){const k=(parc.at||0)+ah+ex;if(k>c[c.length-1])break;let i=c.findIndex(x=>x>=k);const t=geo(P[i]),r=graphRoute(graph,me.p,{lat:t[0],lon:t[1]});if(r&&r.len<4000&&(!best||r.len-ex<best.v))best={v:r.len-ex,r,i}}
+  if(best){const nw=[...best.r.P.map(geo).map(r5),...parc.p.slice(best.i)];parc={...parc,p:nw,at:0,dev:1};if(!demo)save('prf_parc',parc);tick();say('Passage bloqué noté. Nouveau chemin trouvé, détour de '+fd(best.v)+'.',1);toast('Nouveau chemin : détour de '+fd(best.v)+'.');return}}
+ tick();if(!goal){toast('Passage bloqué noté sur la carte.');say('Passage bloqué noté.',1);return}
+ if(route&&route.src==='chemins'){const dv=old?Math.max(0,route.len-old.len):0;say('Passage bloqué noté. Nouveau chemin, '+(Math.abs(rel((me.blue??0)-(heading??0)))>110?'faites demi-tour. ':'')+(dv>20?'Détour de '+fd(dv)+'.':'Sans détour.'),1);toast('Nouveau chemin'+(dv>20?' : détour de '+fd(dv)+'.':', sans détour.'));return}
+ const r=await ask('Je ne connais pas d’autre chemin d’ici. Que voulez-vous faire ?',[['p','Revenir un peu sur mes pas','go',/pas|revenir/],['r','Chercher de l’aide proche','',/aide|refuge/],['n','Continuer à la boussole','',/boussole|continuer/]],{say:true,mic:1});
+ if(r==='p')backBy(200);else if(r==='r')go('refuge')}
+function backBy(m){if(clean.length<2){toast('Aucun pas mémorisé pour le moment.');return}let i=clean.length-1,s=0;while(i>0&&s<m){s+=gd(clean[i][0],clean[i][1],clean[i-1][0],clean[i-1][1]);i--}setGoal({t:'pas',i});say('Je vous ramène sur vos pas.',1);go('home')}
+async function mySteps(){if(!walk||clean.length<2){toast('Vos pas sont mémorisés dès que la promenade commence.');return}const r=await ask('Revenir sur vos pas :',[['1','100 mètres en arrière'],['3','300 mètres en arrière'],['d','Jusqu’au départ, par le même chemin','go'],[false,'Annuler']]);if(r==='1')backBy(100);else if(r==='3')backBy(300);else if(r==='d')backBy(1e9)}
+function setGoal(g){goal=g;arrived=false;route=null;smooth.g=smooth.b=null;if(!demo)save('prf_goal',g);if(graph)graph.aimed=null;lastSay='';tick();ui()}
+function begin(){if(!me){toast('Attendez la position GPS, puis recommencez.');return false}dep={lat:+me.lat.toFixed(6),lon:+me.lon.toFixed(6),t:Date.now()};trail=[];clean=[];walk={t:Date.now(),km:0};obst=[];asked=0;warned={};lampUser=null;hl=[0,null];moved();if(!zone)setOrigin(dep);mark();if(!demo){save('prf_dep',dep);save('prf_walk',walk);save('prf_trail',trail);save('prf_obst',obst)}setGoal(null);return true}
+async function finish(){if(!await ask('Terminer la promenade ? Le départ et vos pas seront effacés.',[[true,'Terminer','red'],[false,'Non','']]))return;walk=null;dep=null;parc=null;trail=[];clean=[];for(const k of['dep','walk','trail','parc'])try{localStorage.removeItem('prf_'+k)}catch(e){}setGoal(null)}
+
+/* ---------- boucles créées sur les vrais chemins ---------- */
+function loops(g,la,lo,km){const s=snap(g,xy(la,lo));if(!s||s.d>800)return[];const e=g.E[s.e],st=dist(g.N[e.a],s.p)<dist(g.N[e.b],s.p)?e.a:e.b,L=km*1000,D0=dijk(g,[[st,0]]),out=[];
+ const path=(Q,u)=>{const p=[u],E=[];while(Q.nx[u]>=0){E.push(Q.ne[u]);u=Q.nx[u];p.push(u)}return{p,E}};
+ const pick=(f)=>{let b=-1,bv=1/0;for(let i=0;i<g.N.length;i++){const v=f(i);if(v<bv){bv=v;b=i}}return bv<1/0?b:-1};
+ for(let k=0;k<8;k++){const A=k*45+20,a=pick(i=>{const d=D0.dd[i];if(!isFinite(d)||d<L*.15||d>L*.5)return 1/0;return Math.abs(d-L*.31)+Math.abs(rel(az(g.N[st],g.N[i])-A))*L/260});if(a<0)continue;
+  const p1=path(D0,a),u1=new Set(p1.E),D1=dijk(g,[[a,0]],u1),b=pick(i=>{const d=D1.dd[i],h=D0.dd[i];if(!isFinite(d)||!isFinite(h))return 1/0;return Math.abs(d-L*.33)+Math.abs(h-L*.33)+Math.max(0,60-Math.abs(rel(az(g.N[st],g.N[i])-az(g.N[st],g.N[a]))))*L/300});if(b<0)continue;
+  const p2=path(D1,b),u2=new Set([...u1,...p2.E]),D2=dijk(g,[[st,0]],u2),p3=path(D2,b);
+  const E=[...p1.E,...p2.E,...p3.E],N=[...p1.p.slice().reverse(),...p2.p.slice().reverse().slice(1),...p3.p.slice(1)];let len=0,wood=0;const seen=new Set();let rep=0;for(const i of E){const l=g.E[i].l;len+=l;if(isPath(g.E[i].k))wood+=l;if(seen.has(i))rep+=l;seen.add(i)}
+  if(len<L*.5||len>L*1.6)continue;out.push({len,wood:wood/len,rep:rep/len,v:Math.abs(len-L)/L+rep/len*2+(1-wood/len)*.6,p:N.map(i=>r5(geo(g.N[i]))),set:seen,dir:dir(az(g.N[st],g.N[a]))})}
+ out.sort((a,b)=>a.v-b.v);const r=[];for(const o of out){if(r.some(q=>{let c=0;for(const x of o.set)if(q.set.has(x))c++;return c>o.set.size*.7}))continue;r.push(o);if(r.length>3)break}return r.map(({set,...o})=>o)}
+/* assemble les morceaux d'une promenade balisée en un seul tracé */
+function stitch(W){W=W.filter(w=>w.length>1).map(w=>w.slice());if(!W.length)return[];let c=W.shift();while(W.length){let b=null;const a=c[0],z=c[c.length-1];W.forEach((w,i)=>{const s=w[0],e=w[w.length-1];for(const[d,f]of[[gd(...z,...s),0],[gd(...z,...e),1],[gd(...a,...e),2],[gd(...a,...s),3]])if(!b||d<b.d)b={d,f,i}});if(b.d>250)break;let w=W.splice(b.i,1)[0];if(b.f===1||b.f===3)w=w.reverse();c=b.f<2?c.concat(w):w.concat(c)}return c}
+async function takeParc(n,p,la,lo){parc={n,p,at:0};if(!demo)save('prf_parc',parc);const far=me&&gd(me.lat,me.lon,p[0][0],p[0][1])>1500;
+ if(far||!me){go('carte');mapAt(p[0][0],p[0][1]);toast('Parcours gardé dans le téléphone. Lancez-le quand vous serez sur place.');return}
+ if(!walk&&!begin())return;/* commencer par le point du parcours le plus proche */
+ const c=p.length>3&&gd(...p[0],...p[p.length-1])<60;if(c){let b=0,bd=1/0;p.forEach((q,i)=>{const d=gd(me.lat,me.lon,q[0],q[1]);if(d<bd){bd=d;b=i}});parc.p=[...p.slice(b),...p.slice(1,b+1)]}else if(gd(me.lat,me.lon,...p[p.length-1])<gd(me.lat,me.lon,...p[0]))parc.p=p.slice().reverse();
+ if(!demo)save('prf_parc',parc);setGoal({t:'parcours'});go('home');say('Parcours choisi : '+n+'. Suivez la flèche bleue.',1)}
+
+/* ---------- consignes ---------- */
+const short=['N','NNE','NE','ENE','E','ESE','SE','SSE','S','SSO','SO','OSO','O','ONO','NO','NNO'];
+const noGPS=()=>!me&&/refus|absent|indispo/.test(geoErr),local=location.protocol==='content:';
+function instr(){
+ if(!started&&!demo)return{a:0,g:1,t:walk?'Promenade en cours retrouvée':'Bienvenue en forêt',s:walk?'Touchez « Reprendre » : votre départ et vos pas sont gardés.':'Touchez « Démarrer » pour activer le GPS et la boussole.'};
+ if(noGPS())return{a:0,t:geoErr==='indisponible'?'Position introuvable':'GPS bloqué',s:inClaude?'Le lien Claude n’a pas accès au GPS. Utilisez le fichier, ou touchez « Démo ».':local?'Ouvrez le fichier par la barre d’adresse de Chrome : file:///storage/emulated/0/Download/':'Autorisez la position pour cette page, et activez la localisation du téléphone.'};
+ if(!me)return{a:0,g:1,t:'Recherche des satellites…',s:'À ciel ouvert, cela prend jusqu’à une minute. Le réseau mobile n’est pas nécessaire.'};
+ if(!walk)return{a:0,g:1,t:'Prêt à partir',s:netMsg||'Touchez « Je pars d’ici » : je mémorise votre départ et chacun de vos pas.'};
+ const h=x=>heading===null?0:rel(x-heading);
+ if(!goal)return{a:h(me.g??0),g:1,t:'Promenade libre',s:netMsg||(me.dd>25?`Départ à ${fd(me.dd)} au ${dir(me.g)}. La flèche verte le montre.`:'Bonne balade. La flèche verte montrera votre départ.')};
+ if(arrived)return{a:0,g:1,t:'Vous êtes arrivé',s:goal.t==='parcours'?'Parcours terminé.':goalName()};
+ if(!route)return{a:h(me.g),g:1,t:'Suivez la flèche verte',s:`${fd(me.gd)} en ligne droite vers ${goalName()}. ${netMsg||'Chemins inconnus ici : prudence.'}`};
+ const r=route,a=h(me.blue),n=r.man[0],A=Math.abs(a);
+ if(r.off>Math.max(16,Math.min(35,me.acc)))return{a,t:r.src==='trace'?'Rejoignez votre trace':r.src==='parcours'?'Rejoignez le parcours':'Rejoignez le chemin',s:'À '+fd(r.off)+', dans le sens de la flèche bleue'};
+ const nn=n&&n.n&&n.n!==(parc&&parc.n)&&n.n!=='Votre propre trace'?n.n:'',left=n?'puis '+tword(n.turn).toLowerCase()+(nn?' : '+nn:''):"jusqu'à l'arrivée";
+ if(A>120)return{a:180,f:1,t:'Faites demi-tour',s:fd(n?n.d:r.len)+', '+left};
+ if(n&&n.d<14&&n.turn)return{a:n.turn,f:1,t:tword(n.turn)+' maintenant',s:nn};
+ if(A>40)return{a,f:1,t:'Tournez-vous à '+side(a),s:fd(n?n.d:r.len)+', '+left};
+ return{a:0,t:'Tout droit, '+fd(n?n.d:r.len),s:left[0].toUpperCase()+left.slice(1)+' · reste '+fd(r.len),near:n&&n.d<45?n:null}}
+function icon(a){const x=Math.max(-180,Math.min(180,a));return Math.abs(x)<20?'M24 4 38 22H29V44H19V22H10Z':Math.abs(x)>150?'M14 44V18a10 10 0 0 1 20 0v8h7L30 42 19 26h7V18a4 4 0 0 0-4 0V44Z':x<0?'M4 20 20 6V15H40V44H31V25H20V34Z':'M44 20 28 6V15H8V44H17V25H28V34Z'}
+
+/* ---------- couronnes de boutons ---------- */
+const IC={tree:'M12 3 6 12h3l-4 6h14l-4-6h3ZM12 18v3',way:'M5 20h8a4 4 0 0 0 0-8H9a4 4 0 0 1 0-8h9M15 1l3 3-3 3',map:'M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2ZM9 4v14M15 6v14',cam:'M3 8h4l2-3h6l2 3h4v11H3ZM12 17a4 4 0 1 0 0-8 4 4 0 0 0 0 8',pin:'M12 21s7-7 7-12a7 7 0 0 0-14 0c0 5 7 12 7 12ZM12 11.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5',back:'M9 4 4 9l5 5M4 9h10a6 6 0 0 1 0 11h-4',obs:'M12 3 22 20H2ZM12 9v5M12 17v.3',pause:'M8 5v14M16 5v14',cube:'M12 3 20 7.5v9L12 21 4 16.5v-9ZM4 7.5l8 4.5 8-4.5M12 12v9',set:'M4 7h10M19 7h1M4 17h2M11 17h9M16.5 4.5v5M8.5 14.5v5',sos:'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18ZM12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6ZM6 6l4 4M14 14l4 4M18 6l-4 4M10 14l-4 4',bulb:'M9 18h6M10 21h4M9 15a6 6 0 1 1 6 0v3H9Z',snd:'M4 10v4h4l5 4V6L8 10ZM16 9a4 4 0 0 1 0 6M19 6a8 8 0 0 1 0 12',lamp:'M7 3h10v4l-3 3v11h-4V10L7 7ZM12 13v2',home:'M3 11 12 4l9 7M6 9v11h12V9M10 20v-6h4v6',help:'M9 9a3 3 0 1 1 4 3c-1 .5-1 1-1 2M12 18v.3',voice:'M5 5h14v10h-7l-4 4v-4H5Z'};
+const OUT=[['forets','Forêts','tree'],['parcours','Parcours','way'],['carte','Carte','map'],['camera','Caméra','cam'],['position','Où suis-je','pin'],['pas','Mes pas','back'],['obst','Obstacle','obs'],['pause','Pause','pause'],['d3','2D / 3D','cube'],['reglages','Réglages','set']],INN=[['secours','SOS','sos'],['ml','Morse lampe','bulb'],['ms','Morse son','snd'],['lampe','Lampe','lamp'],['refuge','Refuge','home'],['prob','Problème','help'],['voix','Voix','voice']];
+(function(){const P=(r,a)=>(r*Math.sin(a*D)).toFixed(2)+' '+(-r*Math.cos(a*D)).toFixed(2);let df='',s='';
+ const ring=(L,r1,r2,cl)=>{const n=L.length,w=360/n;L.forEach(([id,t,i],k)=>{const c=k*w,a=c-w/2+.4,b=c+w/2-.4,low=c>95&&c<265,ri=(r1+r2)/2+9,rt=low?r1+(r2-r1)*.37:r1+(r2-r1)*.15;
+  df+=low?`<path id="t${id}" d="M${P(rt,b)}A${rt} ${rt} 0 0 0 ${P(rt,a)}"/>`:`<path id="t${id}" d="M${P(rt,a)}A${rt} ${rt} 0 0 1 ${P(rt,b)}"/>`;
+  const q=P(ri,c).split(' ');s+=`<g class="s ${cl}${id==='secours'?' sos':''}" data-b="${id}" role="button" tabindex="0" aria-label="${t}"><path class="f" d="M${P(r1,a)}L${P(r2,a)}A${r2} ${r2} 0 0 1 ${P(r2,b)}L${P(r1,b)}A${r1} ${r1} 0 0 0 ${P(r1,a)}Z"/><path class="i" transform="translate(${(+q[0]-9.6).toFixed(1)} ${(+q[1]-9.6).toFixed(1)}) scale(.8)" d="${IC[i]}"/><text><textPath href="#t${id}" startOffset="50%">${t}</textPath></text></g>`})};
+ ring(OUT,158,201,'');ring(INN,115,157,'in');$('cw').innerHTML='<defs>'+df+'</defs>'+s})();
+const act={pas:mySteps,obst:obstacle,pause(){pause=pause?0:Date.now()+18e5;moved();toast(pause?'Pause de 30 minutes : je ne poserai pas de question.':'Surveillance reprise.')},d3(){set.plat=!set.plat;keep();mode3();if(G3===null&&!set.plat)toast('La 3D n’est pas disponible sur cet appareil.')},
+ ml:()=>startSOS('light'),ms:()=>startSOS('sound'),lampe:async()=>{await lamp(!lampOn,true);if(lampMsg&&lampMsg!=='eco')toast(lampMsg);ui()},prob:()=>problem(),voix(){set.voix=!set.voix;keep();if(set.voix)say('Guidage vocal activé.',1);else try{speechSynthesis.cancel()}catch(e){}toast(set.voix?'Voix activée. Son réglable dans Réglages.':'Voix coupée.')}};
+const press=e=>{const s=e.target.closest('.s');if(!s)return;const b=s.dataset.b;audio();act[b]?act[b]():go(b);ui()};
+$('cw').addEventListener('click',press);$('cw').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();press(e)}});
+/* ---------- plein écran et taille : 0 réduit, 1 normal, 2 plein écran, 3 et 4 agrandis ---------- */
+const TZ=['Affichage réduit','Affichage normal','Plein écran','Plein écran, grand','Plein écran, très grand'],ZZ=[.85,1,1,1.15,1.3];
+let tz=set.taille,fsT=0;const isFS=()=>!!(document.fullscreenElement||document.webkitFullscreenElement);
+function showTZ(){const b=document.body;b.style.setProperty('--z',ZZ[tz]);b.classList.toggle('z0',tz===0);b.classList.toggle('big',tz>2);b.classList.toggle('large',tz>2);b.classList.toggle('im',view==='carte'||view==='camera');$('pied').hidden=!$(view).classList.contains('page');$('piT').textContent=TZ[tz];k3=''}
+async function fullS(){if(isFS())return true;const e=document.documentElement,f=e.requestFullscreen||e.webkitRequestFullscreen;if(!f)return false;try{await f.call(e,{navigationUI:'hide'});return true}catch(x){return false}}
+async function sizeTo(n){n=Math.max(0,Math.min(4,n));tz=set.taille=n;keep();showTZ();if(n>=2)await fullS();else if(isFS())try{await(document.exitFullscreen||document.webkitExitFullscreen).call(document)}catch(x){}toast(TZ[tz]+'.')}
+document.addEventListener('click',e=>{const b=e.target.closest('.tz');if(b){sizeTo(tz+ +b.dataset.z);return}/* le navigateur n'accepte le plein écran qu'après un toucher */if(tz>=2&&!isFS()&&fsT<2&&!e.target.closest('a')){fsT++;fullS()}});
+document.addEventListener('fullscreenchange',()=>{if(!isFS()&&tz>=2&&fsT>=2){tz=1;showTZ()}});
+$('sosC').onclick=()=>go('secours');
+let toT=0;function toast(t){toT=Date.now()+4500;toast.t=t;ui()}
+
+/* ---------- pages ---------- */
+const PG=['home','forets','parcours','carte','camera','position','secours','refuge','reglages'];
+let pg={};
+function go(v,nh){if(v===view)return;if(view==='camera')camFree('ra');view=v;for(const p of PG)$(p).hidden=p!==v;
+ if(v==='camera'){$('slot2').append($('rw'));if(!demo)camNeed('ra')}else $('slot').append($('rw'));$('slot2').hidden=!set.rose;k3='';showTZ();
+ if(!nh&&v!=='home'&&!inClaude)try{history.pushState({v},'')}catch(e){}
+ $(v).scrollTop=0;if(v==='forets')listF();if(v==='parcours')openP();if(v==='secours')openS();if(v==='refuge')listR();if(v==='reglages')openR();if(v==='carte'&&!mv.k)mapAt();ui()}
+addEventListener('popstate',()=>{if(asking)return;if(view!=='home')go('home',1)});
+document.addEventListener('click',e=>{if(e.target.closest('[data-home]'))go('home')});
+
+/* forêts */
+let fp='',fs='mix',fn=40,fHere=null;
+function listF(){const p=me&&!demo?me:dep&&!demo?dep:place,q=$('fQ').value.trim().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');let L=FOR.map((f,i)=>({f,i})).concat(extra.map((f,i)=>({f,i:'x'+i})));
+ if(fp)L=L.filter(x=>x.f[0]===fp);if(q)L=L.filter(x=>x.f.join(' ').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').includes(q));
+ for(const x of L){x.d=p?gd(p.lat,p.lon,x.f[3],x.f[4]):null;x.v=fs==='star'||!p?-x.f[5]*1e7+(x.d||0):fs==='near'?x.d:x.d*[1.5,1.25,1,.72][x.f[5]]+[9e3,6e3,2e3,0][x.f[5]]}
+ L.sort((a,b)=>a.v-b.v);$('fX').hidden=L.length<=fn;$('fO').hidden=inClaude;
+ const o=L.slice(0,fn).map(({f,i,d})=>`<li><details data-i="${i}"><summary><span><b>${esc(f[1])}</b><small>${esc(f[2])}, ${CN[f[0]]||''} · <span class="star" aria-label="${f[5]} étoiles sur 3">${'★'.repeat(f[5])||'bois local'}</span></small></span><span class="d">${d===null?'':fd(d)}</span></summary><p>${esc(f[6][0].toUpperCase()+f[6].slice(1))}.</p><p class="num">${f[3].toFixed(4)}, ${f[4].toFixed(4)} (repère approximatif)</p><div class="row"><a class="bt go" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=${f[5]?encodeURIComponent(f[1].replace(' – ',', ')+', '+f[2]+', '+CN[f[0]]):f[3]+','+f[4]}">Y aller en voiture</a><button data-a="p">Voir les parcours</button><button data-a="z">Garder hors réseau</button><button data-a="m">Carte</button></div><p class="msg" role="status"></p></details></li>`).join('');
+ $('fL').innerHTML=o||'<li>Aucune forêt ne correspond. Essayez un autre mot.</li>';
+ if(!$('fM').dataset.k)$('fM').textContent=p?'':'Sans position, la liste commence par les plus belles. Touchez « Démarrer » sur la boussole pour voir les plus proches.'}
+const fOf=i=>String(i)[0]==='x'?extra[+i.slice(1)]:FOR[+i];
+$('fL').onclick=async e=>{const b=e.target.closest('button');if(!b)return;const d=b.closest('details'),f=fOf(d.dataset.i),m=d.querySelector('.msg');
+ if(b.dataset.a==='p'){fHere={lat:f[3],lon:f[4],n:f[1]};go('parcours')}else if(b.dataset.a==='m'){go('carte');mapAt(f[3],f[4])}
+ else{if(inClaude){m.textContent='Le lien Claude bloque les cartes. Utilisez le fichier de l’application.';return}b.disabled=true;const z=await getZone(f[3],f[4],3600,f[1],t=>m.textContent=t);m.textContent=z?'Chemins gardés. Téléchargement du fond de carte…':'Les serveurs de cartes ne répondent pas. Réessayez dans quelques minutes.';if(z){const n=await keepTiles(z);m.textContent=`Prêt hors réseau : ${z.w.length} chemins, ${z.H.length} lieux d’aide${n?', fond de carte':''}.`}b.disabled=false}};
+$('fQ').oninput=()=>{fn=40;listF()};$('fX').onclick=()=>{fn+=60;listF()};
+$('fP').onclick=e=>{const b=e.target.closest('button');if(b){fp=b.dataset.p;chip('fP',b);fn=40;listF()}};$('fS').onclick=e=>{const b=e.target.closest('button');if(b){fs=b.dataset.s;chip('fS',b);listF()}};
+const chip=(i,b)=>{for(const x of $(i).children)x.classList.toggle('on',x===b)};
+$('fO').onclick=async()=>{const p=me||dep||place,m=$('fM');m.dataset.k=1;if(!p||demo){m.textContent='Il faut d’abord votre position : touchez « Démarrer » sur la boussole.';return}$('fO').disabled=true;m.textContent='Recherche de tous les bois dans un rayon de 15 km…';
+ try{const a=p.lat.toFixed(2)+','+p.lon.toFixed(2),e=await over(`[out:json][timeout:60];(wr(around:15000,${a})[landuse=forest][name];wr(around:15000,${a})[natural=wood][name];);out tags center 400;`,t=>m.textContent=t),cc=country(),s=new Set(FOR.concat(extra).map(f=>f[1].toLowerCase()));let n=0;
+  for(const x of e){const c=x.center,t=x.tags.name.slice(0,70);if(!c||s.has(t.toLowerCase()))continue;s.add(t.toLowerCase());extra.push([cc,t,'autour de votre position',+c.lat.toFixed(5),+c.lon.toFixed(5),0,'bois trouvé sur OpenStreetMap ; vérifiez sur place qu’il est ouvert aux promeneurs']);n++}
+  if(extra.length>1500)extra=extra.slice(-1500);save('prf_bois',extra);m.textContent=n?n+(n>1?' bois ajoutés':' bois ajouté')+' à la liste.':'Aucun nouveau bois trouvé.';fs='near';chip('fS',$('fS').children[1]);listF()}catch(e){m.textContent='Les serveurs de cartes ne répondent pas. Réessayez dans quelques minutes.'}$('fO').disabled=false};
+
+/* parcours */
+let pH=null,pZ=null,pLst=[],pBk=[];
+function openP(){const h=fHere||(me?{lat:me.lat,lon:me.lon,n:''}:null);fHere=null;pH=h;pZ=null;$('pL').innerHTML=$('pB').innerHTML='';$('pM').textContent='';$('pW').textContent=h?h.n?'Autour de : '+h.n+'.':'Autour de votre position.':'Position inconnue : touchez « Démarrer » sur la boussole, ou choisissez une forêt dans la liste.';$('pF').disabled=!me||!!(h&&h.n);$('pR').hidden=!!demo;$('pD').hidden=!demo;if(parc&&!demo)$('pM').textContent='Parcours gardé : '+parc.n+'.'}
+async function zoneFor(h){if(demo||(zone&&inB(zone.b,h,900)))return zone;for(const x of load('prf_zones',[]))if(inB(x.b,h,900)){const z=await kGet(x.id);if(z)return z}return getZone(h.lat,h.lon,3600,h.n,t=>$('pM').textContent=t)}
+$('pK').onclick=async e=>{const b=e.target.closest('button');if(!b)return;if(!pH){$('pM').textContent='Il faut une position ou une forêt choisie.';return}if(inClaude&&!demo){$('pM').textContent='Le lien Claude bloque les cartes. Utilisez le fichier, ou la démonstration.';return}chip('pK',b);b.disabled=true;const H=pH,z=await zoneFor(H);b.disabled=false;if(!z){$('pM').textContent='Les serveurs de cartes ne répondent pas. Réessayez dans quelques minutes, ou partez librement.';return}
+ if(z!==zone){if(walk&&me&&zone){const o=O;setOrigin({lat:z.c[0],lon:z.c[1]});const g=buildGraph(z.w,z.fix);pBk=loops(g,H.lat,H.lon,+b.dataset.k);O=o}else{useZone(z);pBk=loops(graph,H.lat,H.lon,+b.dataset.k);tick()}}else pBk=loops(graph,H.lat,H.lon,+b.dataset.k);
+ $('pM').textContent=pBk.length?'':'Pas de boucle de cette longueur ici. Essayez une autre distance.';$('pB').innerHTML=pBk.map((o,i)=>`<li class="row" style="align-items:center"><span><b>Boucle par le ${o.dir}, ${fd(o.len)}</b><small>${ft(o.len/1000/3.8)} de marche, ${Math.round(o.wood*100)} % de chemins${o.rep>.12?', '+Math.round(o.rep*100)+' % en aller-retour':''}</small></span><button class="go" data-i="${i}" style="flex:0 0 auto">Choisir</button></li>`).join('')};
+$('pB').onclick=e=>{const b=e.target.closest('button');if(b){const o=pBk[+b.dataset.i];takeParc('boucle de '+fd(o.len)+' par le '+o.dir,o.p)}};
+const COL={red:'#e33',blue:'#39f',green:'#3c6',yellow:'#fd3',white:'#fff',black:'#111',orange:'#f93',purple:'#a5f',brown:'#a63'};
+$('pR').onclick=async()=>{const h=pH,m=$('pM');if(!h){m.textContent='Il faut une position ou une forêt choisie.';return}if(inClaude){m.textContent='Le lien Claude bloque les cartes. Utilisez le fichier de l’application.';return}$('pR').disabled=true;m.textContent='Recherche des promenades balisées…';
+ try{const e=await over(`[out:json][timeout:60];relation(around:4500,${h.lat.toFixed(2)},${h.lon.toFixed(2)})[route~"^(hiking|foot)$"];out tags 90;`,t=>m.textContent=t);
+  pLst=e.map(x=>({id:x.id,t:x.tags||{}})).map(x=>({...x,n:(x.t.name||x.t.ref||'Promenade '+((x.t['osmc:symbol']||'').split(':')[0]||'balisée')).slice(0,70),gr:/^(i|n|r)wn$/.test(x.t.network||'')&&!/boucle|circ/i.test(x.t.name||''),km:parseFloat(String(x.t.distance||'').replace(',','.'))||null})).sort((a,b)=>a.gr-b.gr||(a.km||99)-(b.km||99));
+  m.textContent=pLst.length?'':'Aucune promenade balisée connue ici. Essayez une boucle créée pour vous.';$('pL').innerHTML=pLst.map((x,i)=>{const c=COL[(x.t['osmc:symbol']||'').split(':')[0]]||COL[x.t.colour]||(/^#[0-9a-f]{3,6}$/i.test(x.t.colour||'')?x.t.colour:'#888');return`<li class="row" style="align-items:center;flex-wrap:nowrap"><i style="flex:0 0 16px;height:30px;border-radius:3px;background:${c}"></i><span><b>${esc(x.n)}</b><small>${x.km?fd(x.km*1000):'longueur à voir'}${x.gr?' · grande randonnée':''}</small></span><button data-i="${i}" style="flex:0 0 auto">Choisir</button></li>`}).join('')}catch(e){m.textContent='Les serveurs de cartes ne répondent pas. Réessayez, ou demandez une boucle créée pour vous.'}$('pR').disabled=false};
+$('pL').onclick=async e=>{const b=e.target.closest('button');if(!b)return;const x=pLst[+b.dataset.i],m=$('pM');b.disabled=true;m.textContent='Réception du tracé…';$('parcours').scrollTop=0;
+ try{const r=(await over(`[out:json][timeout:60];relation(${x.id});out geom;`))[0],p=stitch((r.members||[]).filter(w=>w.type==='way'&&w.geometry).map(w=>w.geometry.filter(Boolean).map(q=>r5([q.lat,q.lon]))));if(p.length<2)throw 0;m.textContent='';takeParc(x.n,p)}catch(e){m.textContent='Tracé indisponible pour cette promenade.'}b.disabled=false};
+$('pF').onclick=async()=>{if(walk&&!await ask('Une promenade est déjà en cours. Repartir d’ici avec un nouveau départ ?',[[true,'Nouveau départ','go'],[false,'Non']]))return;if(begin()){go('home');say('Promenade libre. Je mémorise votre départ et vos pas.',1)}else $('pM').textContent='Attendez la position GPS, puis recommencez.'};
+
+/* secours */
+const NUM={BE:[['112','Pompiers et ambulance'],['101','Police'],['1733','Médecin de garde'],['070245245','Centre antipoisons']],FR:[['112','Toutes les urgences'],['15','SAMU, urgence médicale'],['18','Pompiers'],['17','Police, gendarmerie'],['114','Par SMS, pour sourds et malentendants']],ES:[['112','Toutes les urgences'],['062','Guardia Civil, secours en montagne'],['061','Urgence médicale (selon la région)'],['091','Policía Nacional']]};
+const SOSL={BE:'',FR:'',ES:'En espagnol : « Estoy perdido en el bosque. Necesito ayuda. »'};
+function sosTxt(){const w=whereTxt(),f=me&&nearF(me);return'J’ai besoin d’aide, je suis en forêt. '+(me?`Ma position : latitude ${me.lat.toFixed(5)}, longitude ${me.lon.toFixed(5)}, à ${Math.round(me.acc||0)} mètres près. `+(demo?'':`${w.a!=='—'&&!/recherche|désact|disponible|pas de/.test(w.a)?'Près de : '+w.a+'. ':''}${f[1]<15000?'Forêt : '+f[0][1]+'. ':''}`):'Ma position n’est pas encore connue. ')}
+function sms(h){const t=sosTxt()+(me?' https://maps.google.com/?q='+me.lat.toFixed(5)+','+me.lon.toFixed(5):'');h.href='sms:'+(set.tel||'').replace(/[^+\d]/g,'')+'?body='+encodeURIComponent(t)}
+function openS(){const c=country();showN(c);liveS()}
+function showN(c){for(const x of $('eP').children)x.classList.toggle('on',x.dataset.p===c);$('nums').innerHTML=(NUM[c]||NUM.BE).map(([n,t])=>`<a class="bt" href="${n==='114'?'sms':'tel'}:${n}"><span>${t}</span><b class="num">${n==='070245245'?'070 245 245':n}</b></a>`).join('')+(c==='BE'?'<p>L’application officielle « 112 BE » transmet votre position aux secours : installez-la avant de partir.</p>':c==='ES'?'<p>'+SOSL.ES+'</p>':'')}
+function liveS(){$('eT').textContent=sosTxt();sms($('eS'));$('eS').textContent=set.tel?'SMS à mon contact':'Envoyer par SMS';$('eD').textContent=decide({b:level(),ch:charging(),dark,torch:stream?canTorch():true}).txt+' Ce choix est revu à chaque signal.';$('eC').textContent=morse($('eM').value).split('').map(c=>c===' '?'/':MO[c].replace(/\./g,'•').replace(/-/g,'—')).join('  ')}
+$('eP').onclick=e=>{const b=e.target.closest('button');if(b)showN(b.dataset.p)};$('eM').onchange=liveS;$('eA').onclick=()=>{audio();launchSOS('')};$('e1').onclick=()=>startSOS('light');$('e2').onclick=()=>startSOS('sound');$('e3').onclick=()=>startSOS('voice');$('rX').onclick=stopSOS;
+$('eL').onclick=()=>say(sosTxt(),1);
+async function copy(t,b){let ok=false;try{await navigator.clipboard.writeText(t);ok=true}catch(e){const a=document.createElement('textarea');a.value=t;document.body.append(a);a.select();try{ok=document.execCommand('copy')}catch(e){}a.remove()}const o=b.dataset.o||(b.dataset.o=b.textContent);b.textContent=ok?'Copié':'Copie refusée';setTimeout(()=>b.textContent=o,2500)}
+$('eK').onclick=()=>copy(sosTxt(),$('eK'));$('oK').onclick=()=>copy(sosTxt().replace('J’ai besoin d’aide, je suis en forêt. ',''),$('oK'));$('oL').onclick=()=>{const w=whereTxt();say((me?'Vous êtes ici. Région : '+w.r+'. Adresse : '+w.a+'. '+w.v:'Position inconnue.'),1)};$('oM').onclick=()=>{go('carte');mapAt()};
+
+/* refuges */
+let rLst=[];
+function listR(){if(!me){$('rT').textContent='Position inconnue pour le moment.';$('rL').innerHTML='';return}rLst=refuges();const d=choose(budget(),1);$('rT').textContent=rLst.length?'L’assistant classe les lieux selon la distance à pied, l’heure et la chance d’y trouver quelqu’un. '+(d.k==='depart'?'Votre départ reste le meilleur choix : '+fd(budget().len)+'.':''):inClaude&&!demo?'Le lien Claude bloque les cartes : utilisez le fichier.':'Aucun lieu connu ici. Touchez le bouton ci-dessous quand vous avez du réseau, ou revenez sur vos pas.';
+ $('rB').hidden=!!demo;$('rL').innerHTML=rLst.map((x,i)=>`<li class="row" style="align-items:center;flex-wrap:nowrap"><span><b>${esc(x.n)}</b><small>${i?'':'Choix conseillé · '}${fd(x.d)} à pied, au ${dir(az(me.p,xy(x.h.lat,x.h.lon)))}</small></span><button data-i="${i}" class="${i?'':'go'}" style="flex:0 0 auto">Me guider</button></li>`).join('')}
+$('rL').onclick=e=>{const b=e.target.closest('button');if(!b)return;const x=rLst[+b.dataset.i];if(!walk)begin();setGoal({t:'point',lat:x.h.lat,lon:x.h.lon,n:x.n,k:x.h.k});go('home');say('Je vous guide vers '+x.n+', à '+fd(x.d)+'.',1)};
+$('rB').onclick=async()=>{$('rB').disabled=true;$('rT').textContent='Recherche…';if(me){const z=await getZone(me.lat,me.lon,3600,'',t=>$('rT').textContent=t);if(z){useZone(z);tick()}listR();if(!z)$('rT').textContent='Pas de réponse des serveurs de cartes. Les lieux déjà gardés restent affichés.'}$('rB').disabled=false};
+
+/* réglages */
+function fillV(){const L=voices.filter(v=>v.lang.startsWith('fr'));$('vN').innerHTML='<option value="">Automatique</option>'+L.map(v=>`<option>${esc(v.name)}</option>`).join('');$('vN').value=set.vn}
+function openR(){fillV();listZ();liveR()}
+function listZ(){const L=load('prf_zones',[]);$('zL').innerHTML=L.map((z,i)=>`<li class="row" style="align-items:center;flex-wrap:nowrap"><span><b>${esc(z.n||'Zone du '+new Date(z.t).toLocaleDateString('fr-BE'))}</b><small>${z.w} chemins, ${z.h} lieux d’aide</small></span><button data-i="${i}" style="flex:0 0 auto">Effacer</button></li>`).join('')||'<li>Aucune pour le moment. Dans la liste des forêts, touchez « Garder hors réseau » avant de partir.</li>'}
+$('zL').onclick=async e=>{const b=e.target.closest('button');if(!b)return;const L=load('prf_zones',[]),z=L[+b.dataset.i];if(!await ask('Effacer cette zone du téléphone ?',[[true,'Effacer','red'],[false,'Non']]))return;kDel(z.id);save('prf_zones',L.filter(x=>x.id!==z.id));listZ()};
+const RG=[['pas','pas',v=>v+' cm','pasV'],['vV','vol',v=>v+' %','vVv'],['vR','vit',v=>v+' %','vRv'],['vP','haut',v=>v+' %','vPv'],['sM','immoM',v=>v+' min sans bouger','sMv'],['corr','corr',v=>v+'°','corrV']],CK=[['vO','voix'],['lA','lampe'],['sI','immo'],['sC','chute'],['aO','adr']],SL=[['gM','guide'],['vN','vn'],['bM','bat']];
+for(const[i,k,f,o]of RG){$(i).value=set[k];$(o).textContent=f(set[k]);$(i).oninput=()=>{set[k]=+$(i).value;$(o).textContent=f(set[k]);keep()}}
+for(const[i,k]of CK){$(i).checked=set[k];$(i).onchange=()=>{set[k]=$(i).checked;if(k==='lampe')lampUser=null;keep();ui()}}for(const[i,k]of SL){$(i).value=set[k];$(i).onchange=()=>{set[k]=$(i).value;keep();ui()}}
+$('kN').value=set.tel;$('kN').oninput=()=>{set.tel=$('kN').value;keep()};$('vT').onclick=()=>say('Dans vingt mètres, tournez à gauche vers le sentier des hêtres.',1);$('corr0').onclick=()=>{set.corr=0;set.auto=0;$('corr').value=0;$('corrV').textContent='0°';keep()};
+function liveR(){const b=level();$('bT').textContent=b===null?'Ce navigateur ne donne pas le niveau : indiquez-le ci-dessous.':b+' %'+(charging()?', en charge':', environ '+ft(b/drain())+' d’autonomie en promenade')+'.';
+ const T=[['Page',inClaude?'lien Claude':local?'fichier (Mes fichiers)':location.protocol.replace(':',''),!local&&!inClaude],['GPS',me&&!demo?'± '+Math.round(me.acc)+' m':geoErr||(inClaude?'bloqué dans Claude':'à démarrer'),me&&!demo],['Boussole',rawHead!==null?Math.round(heading)+'° · '+(kind==='rel'?'sans nord':'nord réel'):motOK||(started?'pas de signal':'à démarrer'),rawHead!==null],['Compteur de pas',nMot?steps+' pas':'à démarrer',nMot>0],['Caméra',stream?'active':camErr||(camSeen?'autorisée':'à essayer'),!!stream||camSeen],['Lampe',stream?canTorch()?'disponible':'non disponible':'à essayer',stream&&canTorch()],['Batterie',b===null?'non lue':b+' %',b!==null],['Reconnaissance vocale',window.SpeechRecognition||window.webkitSpeechRecognition?'disponible':'absente',!!(window.SpeechRecognition||window.webkitSpeechRecognition)],['Mémoire',storeOK?'position gardée':'non gardée',storeOK],['Chemins',graph?graph.E.length+' tronçons · '+(zone&&zone.o||'démonstration'):netMsg||'aucun',!!graph],['Internet',navigator.onLine?'connecté':'coupé',navigator.onLine]];
+ const h=T.map(t=>`<tr><td>${t[0]}</td><td class="${t[2]?'y':'n'}">${esc(t[1])}</td></tr>`).join(''),y=$('tests').tBodies[0];if(y.dataset.h!==h){y.dataset.h=h;y.innerHTML=h}}
+
+/* ---------- affichage général ---------- */
+const txt=(i,t)=>{const e=$(i);if(e.textContent!==t)e.textContent=t},cls=(i,c)=>{const e=$(i);if(e.className!==c)e.className=c};
+let wasNet=true,wasGps=false;
+function ui(){const now=new Date(),n=+now;
+ txt('hD',now.toLocaleDateString('fr-BE',{weekday:'long',day:'numeric',month:'long',year:'numeric'}));txt('hH',now.toLocaleTimeString('fr-BE'));
+ const b=level();txt('hB',b===null?'Batterie ?':(charging()?'Charge ':'Batterie ')+b+' %');cls('hB',b===null?'':b>=50||charging()?'ok':b>=20?'mid':'bad');
+ const c=navigator.connection,on=navigator.onLine!==false,weak=on&&((netKO>netOK&&n-netKO<12e4)||c&&/2g/.test(c.effectiveType||''));txt('hN',!on?'Sans réseau':weak?'Réseau faible':c&&c.type==='wifi'?'Wi-Fi':c&&c.effectiveType?'Réseau '+c.effectiveType.toUpperCase():'Réseau oui');cls('hN',!on?'bad':weak?'mid':'ok');
+ if(started&&walk&&!demo&&wasNet&&!on)say('Réseau perdu. Le GPS et la boussole continuent sans internet.');wasNet=on;
+ const g=me&&!demo&&n-gpsAt<15000,rl=me&&me.pas&&!g;if(wasGps&&!g&&started&&walk&&!demo)say('Signal GPS perdu. La boussole prend le relais et compte vos pas.');wasGps=!!g;
+ txt('hG',demo?'Démonstration':set.guide==='bous'&&me?'Boussole seule':g?'GPS ± '+Math.round(me.acc)+' m':rl?'Boussole ± '+Math.round(me.acc)+' m':'GPS '+(geoErr||(started?'recherche':'arrêté')));cls('hG',demo?'mid':g?me.acc<=12?'ok':'mid':rl?'mid':'bad');
+ const hOK=heading!==null&&(demo||n-lastOri<2500||set.guide==='gps');txt('hC',heading===null?'Cap —':Math.round(heading)%360+'° '+short[Math.round(heading/22.5)%16]);cls('hC',hOK?'ok':'bad');
+ const w=whereTxt();txt('hP',!me?started?'Recherche de votre position…':'Position inconnue : touchez « Démarrer ».':w.r+' · '+w.a);
+ const i=toT>n?{a:0,g:1,t:toast.t,s:''}:instr();for(const[t,s,p]of[['insT','insS','insP'],['cT','cS','cP']]){txt(t,i.t);txt(s,i.s);$(p).setAttribute('d',icon(i.a));$(p).setAttribute('fill',i.g?'#4be37f':'#4db2ff')}
+ const B=$('blue');if(B)B.classList.toggle('flash',!!i.f);
+ if(walk&&toT<n&&!asking){if(i.near&&i.near.turn)say('Dans '+(i.near.d>=30?40:20)+' mètres, '+tword(i.near.turn).toLowerCase());else if(i.f)say(i.t)}
+ const M=$('main');txt('main',demo?goal&&goal.t==='depart'?'Arrêter le guidage':'Ramène-moi au départ':!started?walk?'Reprendre':'Démarrer':noGPS()?'Réessayer':!walk?'Je pars d’ici':goal?'Arrêter le guidage':'Ramène-moi au départ');M.disabled=started&&!demo&&!me&&!noGPS();cls('main',goal?'yel':'go');
+ txt('sec',demo?'Quitter démo':walk&&started?'Terminer':inClaude?'Télécharger':'Démo');
+ txt('s1',walk?fd(walk.km):'0 m');txt('s2',walk?ft((n-walk.t)/36e5):'0 min');txt('s3',me&&dep?fd(me.dd):'—');const nt=night();txt('s4',dark&&nt?'il fait nuit':hm(nt));
+ const S={lampe:lampOn,voix:set.voix,pause:!!pause,d3:!set.plat&&!!G3,camera:false,ml:sos.on&&sos.ch==='light',ms:sos.on&&sos.ch==='sound'};for(const k in S){const e=$('cw').querySelector(`[data-b=${k}]`);if(e.classList.contains('on')!==S[k]){e.classList.toggle('on',S[k]);e.setAttribute('aria-pressed',S[k])}}
+ if(view==='position'){txt('oR',me?w.r:'Position inconnue');txt('oA',w.a);txt('oV',w.v);txt('oC',me?coord(me):'—');txt('oD',me?dms(me.lat,'N','S')+'  '+dms(me.lon,'E','O'):'');txt('oE',me?`Précision : ${Math.round(me.acc||0)} m`+(me.alt!=null?`. Altitude : ${Math.round(me.alt)} m`:'')+(me.pas?'. Position estimée par la boussole et vos pas.':'.'):'');sms($('oS'))}
+ if(view==='secours')liveS();if(view==='reglages')liveR();
+ if(view==='carte'){const o=goal?route?`<b>${esc(goalName())}</b> : ${fd(route.len+route.off)} à pied${route.src==='trace'?', par votre trace':''}`:`<b>${esc(goalName())}</b> : ${fd(me&&me.gd)} en ligne droite`:dep?`Départ à ${fd(me&&me.dd)}. Aucun guidage en cours.`:'Appuyez longtemps sur la carte pour choisir une destination.';const h=`${me?esc(coord(me))+' · '+esc(w.a):'Position inconnue'}<br>${o}`;if($('mX').dataset.h!==h){$('mX').dataset.h=h;$('mX').innerHTML=h}txt('mG',goal?'Arrêter':'Ramène-moi');$('mR').classList.toggle('on',mv.f);txt('mA',mv.src||'')}
+ if(view==='camera'){txt('cL',lampOn?'Lampe oui':'Lampe non');txt('cR',set.rose?'Rose oui':'Rose non')}}
+
+/* ---------- rose des vents ---------- */
+(function(){let s='<defs><radialGradient id="bgR"><stop offset="0" stop-color="#12302d"/><stop offset="1" stop-color="#071312"/></radialGradient></defs><g id="flat"><circle r="198" fill="#0f2222" stroke="#3d6a66"/><g id="card"><circle r="172" fill="url(#bgR)" stroke="#3d6a66"/>';
+ const P=(r,a)=>(r*Math.sin(a*D)).toFixed(2)+' '+(-r*Math.cos(a*D)).toFixed(2);
+ for(let a=0;a<360;a++){const l=a%10===0?13:a%5===0?9:5;s+=`<path d="M${P(172,a)}L${P(172-l,a)}" stroke="${a%10===0?'#e9f7f4':a%5===0?'#8fb5af':'#4f7974'}" stroke-width="${a%10===0?1.6:.8}"/>`}
+ for(let a=0;a<360;a+=10)s+=`<text transform="rotate(${a})" y="-179" font-size="11.5" fill="${a%90?'#c4dcd7':'#fff'}" font-weight="${a%90?400:700}">${a}</text>`;
+ /* étoile à 32 pointes */
+ const pt=(a,r,w,c1,c2)=>`<path d="M0 0L${P(w,a-90/8)}L${P(r,a)}Z" fill="${c1}"/><path d="M0 0L${P(w,a+90/8)}L${P(r,a)}Z" fill="${c2}"/>`;
+ for(let i=0;i<32;i++)if(i%2)s+=pt(i*11.25,76,30,'#17403c','#0f2b29');
+ for(let i=0;i<16;i++)if(i%2)s+=pt(i*22.5,96,36,'#215650','#143734');
+ for(let i=1;i<8;i+=2)s+=pt(i*45,116,42,'#2f7a71','#1a4a45');
+ for(let i=0;i<4;i++)s+=pt(i*90,130,46,i?'#5fb3a6':'#ff5a4d',i?'#2a6a62':'#a32c23');
+ for(let i=0;i<32;i++){const a=i*11.25,t=i%2?'':short[i/2],k=i%8===0?0:i%4===0?1:2;
+  s+=i%2?`<g transform="rotate(${a})"><path d="M0-156l3 5-3 5-3-5Z" fill="#6fa59d"/></g>`:`<text transform="rotate(${a})" y="${[-136,-139,-142][k]}" font-size="${[26,17,11.5][k]}" font-weight="700" fill="${i===0?'#ff6b5f':k===2?'#a9cbc5':'#fff'}">${t}</text>`}
+ s+='</g><circle r="118" fill="none" stroke="#2bff88" stroke-opacity=".3" stroke-width="1"/><circle r="84" fill="none" stroke="#35a7ff" stroke-opacity=".4" stroke-width="1"/>';
+ s+='<path d="M0-193l10-18h-20Z" fill="#fff"/>';
+ s+='<g id="green" opacity=".25"><path d="M0-130 21-90 0-98-21-90Z" fill="#2bff88" stroke="#00210f" stroke-width="2.5" stroke-linejoin="round"/></g><g id="blueR"><g id="blue" opacity=".25"><path d="M0-90 21-50 0-58-21-50Z" fill="#35a7ff" stroke="#00131f" stroke-width="2.5" stroke-linejoin="round"/></g></g>';
+ s+='</g><circle id="hubC" r="47" fill="#050d0c" stroke="#3d6a66"/><g id="hub"><text id="cD" y="0" font-size="25" font-weight="700" fill="#2bff88">—</text><text id="cR" y="20" font-size="15" fill="#7fc6ff"></text><text id="cL" y="-24" font-size="12" fill="#c4dcd7">départ</text></g>';
+ $('rose').innerHTML=s})();
+
+/* ---------- boussole en 3D (WebGL) ; la rose à plat reste en secours ---------- */
+const AS=.9;let G3=null,tilt=34,k3='';
+function init3(){
+ const c=$('r3'),gl=c.getContext('webgl',{antialias:true,alpha:true});if(!gl)return null;
+ const VS='attribute vec3 p;attribute vec3 n;attribute vec4 c;uniform vec4 u;uniform vec4 v;uniform float s;varying vec3 N;varying vec4 C;varying vec2 U;void main(){U=p.xy/392.+.5;vec2 q=p.xy*s;q.y+=u.z;float a=u.x,S=sin(a),K=cos(a);vec3 P=vec3(q.x*K+q.y*S,q.y*K-q.x*S,p.z*s+u.y);N=vec3(n.x*K+n.y*S,n.y*K-n.x*S,n.z);C=c;float w=1.-(P.z*v.y-P.y*v.x)/1400.;gl_Position=vec4(P.x*.98/212.,((P.y*v.y+P.z*v.x)*.98/212.+v.z*w)/'+AS+',-(P.z*v.y-P.y*v.x)/600.*w,w);}',
+ FS='precision highp float;varying vec3 N;varying vec4 C;varying vec2 U;uniform vec4 v;uniform vec4 m;uniform sampler2D t;void main(){if(m.x>1.5){vec4 k=texture2D(t,U);gl_FragColor=vec4(k.rgb*m.y,k.a)*m.w;return;}if(m.x<-.5){gl_FragColor=vec4(C.rgb*m.y*m.w,m.w);return;}vec3 V=vec3(0.,-v.x,v.y),n=normalize(N);if(dot(n,V)<0.)n=-n;vec3 L=normalize(vec3(-.55,.35,.75));vec3 b=m.x>.5?texture2D(t,U).rgb:C.rgb;float d=max(dot(n,L),0.),h=pow(max(dot(n,normalize(L+V)),0.),38.);vec3 o=mix(b*(m.y+.85*d)+h*m.z,b,C.a);gl_FragColor=vec4(o*m.w,m.w);}';
+ const sh=(k,s)=>{const o=gl.createShader(k);gl.shaderSource(o,s);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(o));return o},pr=gl.createProgram();
+ gl.attachShader(pr,sh(gl.VERTEX_SHADER,VS));gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,FS));gl.linkProgram(pr);if(!gl.getProgramParameter(pr,gl.LINK_STATUS))throw Error('lien');gl.useProgram(pr);
+ const at=['p','n','c'].map(x=>gl.getAttribLocation(pr,x)),un={};for(const x of'uvmst')un[x]=gl.getUniformLocation(pr,x);at.forEach(a=>gl.enableVertexAttribArray(a));
+ const rgb=h=>[1,3,5].map(i=>parseInt(h.substr(i,2),16)/255);
+ /* maillages à facettes */
+ const M=()=>({d:[]}),tr=(o,a,b,c,h,e=0)=>{const x=[0,1,2].map(i=>b[i]-a[i]),y=[0,1,2].map(i=>c[i]-a[i]);let n=[x[1]*y[2]-x[2]*y[1],x[2]*y[0]-x[0]*y[2],x[0]*y[1]-x[1]*y[0]];const l=Math.hypot(...n)||1;n=n.map(q=>q/l);const k=rgb(h);for(const v of[a,b,c])o.d.push(...v,...n,...k,e)};
+ const end=o=>{const b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(o.d),gl.STATIC_DRAW);return{b,n:o.d.length/10}};
+ const po=(r,a,z)=>[r*Math.sin(a*D),r*Math.cos(a*D),z];
+ const lathe=(o,p,h,n=120)=>{for(let i=0;i<n;i++){const a=i*360/n,b=(i+1)*360/n;for(let j=0;j+1<p.length;j++){const[r,z]=p[j],[R,Z]=p[j+1],k=p[j][2]||h,e=p[j][3]||0;tr(o,po(r,a,z),po(R,a,Z),po(R,b,Z),k,e);if(r)tr(o,po(r,a,z),po(R,b,Z),po(r,b,z),k,e)}}return o};
+ const card=end(lathe(M(),[[0,0],[172,0],[196,9]],'#ffffff'));
+ const fix=lathe(M(),[[196,3],[197.5,12],[200,14,'#8fd0c5'],[202,14],[208,9],[210,1],[209,-18]],'#4b7f79');
+ lathe(fix,[[48,0],[48,16,'#59c9b6',.7],[46.5,18.5],[45,20,'#06100f',1],[0,20]],'#2c5550',72);
+ tr(fix,[0,190,15],[-11,209,15],[0,205,25],'#ffffff',.35);tr(fix,[0,190,15],[11,209,15],[0,205,25],'#ffffff',.35);tr(fix,[-11,209,15],[11,209,15],[0,205,25],'#ffffff',.35);
+ const F=end(fix),st=M(),sp=(a,r,w,h,c1,c2)=>{const o=[0,0,h],t=po(r,a,1);tr(st,o,po(w,a-11.25,.5),t,c1);tr(st,o,po(w,a+11.25,.5),t,c2)};
+ for(let i=1;i<32;i+=2)sp(i*11.25,80,34,9,'#2f7a70','#22584f');for(let i=1;i<16;i+=2)sp(i*22.5,99,39,12,'#3f9d90','#2b6f66');for(let i=1;i<8;i+=2)sp(i*45,117,44,15,'#5cc4b3','#3d8e82');for(let i=0;i<4;i++)sp(i*90,131,48,18,i?'#a4f0e2':'#ff7567',i?'#57ad9f':'#d8392c');
+ const S=end(st);
+ /* flèche : aile delta furtive à facettes, inventée pour cette application */
+ const jet=(c,c2,c3)=>{const o=M(),m=v=>[-v[0],v[1],v[2]],N=[0,28,0],W=[-26,-17,-1],a=[-14,-9,0],b=[-8,-18,0],q=[0,-11,1],P=[-10,-4,5],K=[0,7,10],E=[0,-7,7],dn=v=>[v[0]*.94,v[1]*.94,v[2]-4.5];
+  for(const f of[v=>v,m]){const T=(x,y,z,h,e)=>tr(o,f(x),f(y),f(z),h,e);T(N,W,P,c);T(N,P,K,c2);T(K,P,E,c2);T(P,W,a,c);T(P,a,b,c2);T(P,b,E,c);T(E,b,q,c2);
+   for(const[x,y,h,e]of[[N,W,c3,0],[W,a,c3,0],[a,b,'#ffffff',.55],[b,q,'#ffffff',.55]]){T(x,y,dn(y),h,e);T(x,dn(y),dn(x),h,e)}
+   const A=[0,18,5.3],B=[-4,7,8.6],C=[0,-3,8.6],H=[0,9,14];T(A,B,H,'#0d2430');T(B,C,H,'#07151d')}return end(o)};
+ const JG=jet('#2bff88','#1fdc72','#0f7a40'),JB=jet('#35a7ff','#2489e6','#14528f');
+ const so=M();for(const s of[1,-1])for(const t of[[[0,28,0],[-26*s,-17,0],[-14*s,-9,0]],[[0,28,0],[-14*s,-9,0],[-8*s,-18,0]],[[0,28,0],[-8*s,-18,0],[0,-11,0]]])tr(so,...t,'#000000');const JS=end(so);
+ const ring=(r,h)=>end(lathe(M(),[[r-.8,0],[r+.8,0]],h)),RG=ring(103,'#2bff88'),RB=ring(65,'#35a7ff');
+ /* textures : cadran et inscriptions en relief */
+ const tex=f=>{const z=Math.min(2048,gl.getParameter(gl.MAX_TEXTURE_SIZE)),e=document.createElement('canvas');e.width=e.height=z;const x=e.getContext('2d');x.translate(z/2,z/2);x.scale(z/392,z/392);f(x);const t=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,t);gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,true);gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL,true);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,e);gl.generateMipmap(gl.TEXTURE_2D);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);for(const w of[gl.TEXTURE_WRAP_S,gl.TEXTURE_WRAP_T])gl.texParameteri(gl.TEXTURE_2D,w,gl.CLAMP_TO_EDGE);const X=gl.getExtension('EXT_texture_filter_anisotropic');if(X)gl.texParameterf(gl.TEXTURE_2D,X.TEXTURE_MAX_ANISOTROPY_EXT,4);e.width=e.height=1;return t};
+ const T0=tex(x=>{x.fillStyle='#17353a';x.fillRect(-196,-196,392,392);const g=x.createRadialGradient(0,0,0,0,0,172);g.addColorStop(0,'#22605a');g.addColorStop(1,'#0b2220');x.fillStyle=g;x.beginPath();x.arc(0,0,172,0,7);x.fill();x.strokeStyle='#5fa79d';x.lineWidth=1.2;x.stroke();x.lineWidth=.7;x.strokeStyle='#2f5f59';for(const r of[131,166]){x.beginPath();x.arc(0,0,r,0,7);x.stroke()}});
+ const T1=tex(x=>{x.textAlign='center';const ff='"sans-serif-condensed","Roboto Condensed",system-ui,sans-serif';for(let a=0;a<360;a++){x.save();x.rotate(a*D);const l=a%10===0?13:a%5===0?9:5;x.fillStyle=a%10===0?'#fff':a%5===0?'#b4d8d2':'#7fb0a9';const w=a%10===0?1.7:.9;x.fillRect(-w/2,-171,w,l);if(a%10===0){x.fillStyle=a%90?'#d8ece8':'#fff';x.font=(a%90?500:700)+' 12.5px '+ff;x.fillText(a,0,-179)}x.restore()}
+  for(let i=0;i<32;i++){x.save();x.rotate(i*11.25*D);if(i%2){x.fillStyle='#8cc5bc';x.beginPath();x.moveTo(0,-156);x.lineTo(3,-151);x.lineTo(0,-146);x.lineTo(-3,-151);x.fill()}else{const k=i%8===0?0:i%4===0?1:2;x.fillStyle=i===0?'#ff7a6e':k===2?'#c3e0db':'#fff';x.font='700 '+[27,18,12.5][k]+'px '+ff;x.fillText(short[i/2],0,-[135,138,142][k])}x.restore()}});
+ gl.uniform1i(un.t,0);gl.enable(gl.DEPTH_TEST);gl.depthFunc(gl.LEQUAL);gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA);gl.clearColor(0,0,0,0);
+ const draw=(o,rot,z,r,m,s=1)=>{gl.bindBuffer(gl.ARRAY_BUFFER,o.b);[3,3,4].forEach((n,i)=>gl.vertexAttribPointer(at[i],n,gl.FLOAT,false,40,i*12));gl.uniform4f(un.u,rot*D,z,r,0);gl.uniform4f(un.m,...m);gl.uniform1f(un.s,s);gl.drawArrays(gl.TRIANGLES,0,o.n)};
+ return{q:2.5,draw(H,g,b,al){
+  const W=Math.round(c.clientWidth*Math.min(this.q,devicePixelRatio||1)),h=Math.round(W*AS);if(!W)return;if(c.width!==W||c.height!==h){c.width=W;c.height=h}gl.viewport(0,0,W,h);
+  const s=Math.sin(tilt*D),k=Math.cos(tilt*D),hi=(210*k+14*s)/(1+210*s/1400),lo=(210*k+18*s)/(1-210*s/1400),sy=(lo-hi)/2*.98/212;this.y=(20*s*.98/(1-20*k/1400)+sy*212);
+  gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);gl.uniform4f(un.v,s,k,sy,0);
+  gl.bindTexture(gl.TEXTURE_2D,T0);draw(card,-H,0,0,[1,.32,.12,1]);draw(S,-H,0,0,[0,.42,.1,1]);draw(F,0,0,0,[0,.32,.5,1]);
+  gl.depthMask(false);gl.bindTexture(gl.TEXTURE_2D,T1);for(let i=0;i<6;i++)draw(card,-H,.6+i*.9,0,[2,i===5?1:.38,0,1]);
+  draw(RG,0,12,0,[-1,1,0,.45]);draw(RB,0,12,0,[-1,1,0,.5]);
+  for(const[a,r]of[[g,103],[b,65]])if(a!==null){gl.disable(gl.DEPTH_TEST);gl.uniform1f(un.s,1);const q=(a||0);draw(JS,q,1,r-3,[-1,0,0,.42],.84);gl.enable(gl.DEPTH_TEST)}
+  gl.depthMask(true);draw(JG,g??0,14,103,[0,.5,.5,g===null?.22:1],.82);draw(JB,b??0,14,65,[0,.5,.5,b===null?.22:al],.82)}}}
+function mode3(){k3='';if(!set.plat&&!G3)try{G3=init3()}catch(e){G3=null;console.warn('3D : '+e.message)}const on=!!G3&&!set.plat;$('rose').classList.toggle('d3',on);$('r3').hidden=!on;$('rose').setAttribute('viewBox',on?`-212 ${-212*AS} 424 ${424*AS}`:'-212 -212 424 424');$('flat').style.display=$('hubC').style.display=on?'none':'';if(!on)$('hub').removeAttribute('transform');$('platB').textContent=$('platB').title=set.plat?'Boussole : à plat (toucher pour la 3D)':on?'Boussole : 3D (toucher pour la mettre à plat)':'3D non disponible sur cet appareil'}
+$('r3').addEventListener('webglcontextlost',e=>{e.preventDefault();G3=null;const p=set.plat;set.plat=1;mode3();set.plat=p});$('r3').addEventListener('webglcontextrestored',mode3);
+$('platB').onclick=()=>{set.plat=!set.plat;save('prf_set',set);mode3()};
+let tD=0,ms=16,tP=0;
+function draw3(H,g,b,t){if(!G3||$('r3').hidden)return;
+ /* appareil lent : image 3D plus légère, les flèches restent en temps réel */
+ const e=t-tP;tP=t;if(e<500)ms+=(e-ms)*.05;if(ms>42&&G3.q>1){G3.q=Math.max(1,G3.q*.7);ms=16;k3=''}
+ if(t-tD<28)return;tD=t;const fl=$('blue').classList.contains('flash'),w=R&&Date.now()-lastOri<2500&&!demo?Math.max(30,Math.min(42,Math.acos(Math.max(-1,Math.min(1,R[2][2])))/D)):34;tilt+=(w-tilt)*.08;
+ const al=fl?.65+.35*Math.cos(t/90):1,k=[H.toFixed(1),g===null?'':g.toFixed(1),b===null?'':b.toFixed(1),al.toFixed(2),tilt.toFixed(1),$('r3').clientWidth].join();if(k===k3)return;k3=k;G3.draw(H,g,b,al);$('hub').setAttribute('transform',`translate(0 ${(1-G3.y).toFixed(1)}) scale(.9)`)}
+mode3();
+
+
+/* ---------- dessin commun ---------- */
+let near=null;
+function size(cv,cx){const w=cv.clientWidth,h=cv.clientHeight,k=Math.min(2,devicePixelRatio||1);if(cv.width!==Math.round(w*k)||cv.height!==Math.round(h*k)){cv.width=Math.round(w*k);cv.height=Math.round(h*k)}cx.setTransform(k,0,0,k,0,0);cx.clearRect(0,0,w,h);return[w,h]}
+function nearEdges(rad){if(near&&near.rad===rad)return near;const L=[];if(graph&&me&&me.p)for(const e of graph.E){const q=proj(me.p,graph.N[e.a],graph.N[e.b]);if(dist(me.p,q)<rad)L.push(e)}L.rad=rad;return near=L}
+function tri(cx,x,y,a,r,c){cx.save();cx.translate(x,y);cx.rotate(a);cx.beginPath();cx.moveTo(0,-r);cx.lineTo(r*.75,r*.8);cx.lineTo(0,r*.4);cx.lineTo(-r*.75,r*.8);cx.closePath();cx.fillStyle=c;cx.fill();cx.strokeStyle='#0008';cx.lineWidth=1.5;cx.stroke();cx.restore()}
+function pinI(cx,x,y,c,t){cx.beginPath();cx.moveTo(x,y);cx.bezierCurveTo(x-22,y-22,x-13,y-42,x,y-42);cx.bezierCurveTo(x+13,y-42,x+22,y-22,x,y);cx.fillStyle=c;cx.fill();cx.strokeStyle='#04210f';cx.lineWidth=2;cx.stroke();cx.fillStyle='#04210f';cx.font='800 15px system-ui';cx.textAlign='center';cx.fillText(t,x,y-22)}
+
+/* ---------- carte ---------- */
+const mc=$('mc'),mx=mc.getContext('2d'),mv={k:0,la:0,lo:0,f:true,bg:1,src:''};
+function mapAt(la,lo){if(la!==undefined){mv.la=la;mv.lo=lo;mv.f=false;mv.k=mv.k||.14}else{mv.f=true;mv.k=mv.k||.45;const p=me||dep;if(p){mv.la=p.lat;mv.lo=p.lon}else{mv.la=47.5;mv.lo=3;mv.k=.00045;mv.f=false}}}
+/* fonds officiels des trois pays, gardés dans le téléphone après affichage */
+const TS={BE:['https://cartoweb.wmts.ngi.be/1.0.0/topo/default/3857/{z}/{y}/{x}.png','© IGN/NGI Belgique',17],FR:['https://data.geopf.fr/wmts?SERVICE=WMTS&REQUEST=GetTile&VERSION=1.0.0&LAYER=GEOGRAPHICALGRIDSYSTEMS.PLANIGNV2&STYLE=normal&TILEMATRIXSET=PM&FORMAT=image/png&TILEMATRIX={z}&TILEROW={y}&TILECOL={x}','© IGN-F/Géoplateforme',18],ES:['https://www.ign.es/wmts/mapa-raster?layer=MTN&style=default&tilematrixset=GoogleMapsCompatible&Service=WMTS&Request=GetTile&Version=1.0.0&Format=image/jpeg&TileMatrix={z}&TileCol={x}&TileRow={y}','© Instituto Geográfico Nacional',17]};
+const tl=new Map();function ccAt(la,lo){let b=null,bd=1/0;for(const f of FOR){const d=(f[3]-la)**2+((f[4]-lo)*.68)**2;if(d<bd){bd=d;b=f}}return b[0]}
+async function tileLoad(u,T,put){let b=await kGet('t'+u);if(!b){try{const r=await fetch(u);if(!r.ok)throw 0;b=await r.blob();if(put!==false)kPut('t'+u,b)}catch(e){if(T)await new Promise(r=>{T.onload=T.onerror=r;T.src=u});return!!(T&&T.naturalWidth)}}if(T){const o=URL.createObjectURL(b);await new Promise(r=>{T.onload=T.onerror=r;T.src=o});URL.revokeObjectURL(o)}return true}
+function tile(c,z,x,y){const u=TS[c][0].replace('{z}',z).replace('{x}',x).replace('{y}',y);let t=tl.get(u);if(!t){t=new Image();t.ok=0;tl.set(u,t);tileLoad(u,t).then(o=>{t.ok=o&&t.naturalWidth?1:-1});if(tl.size>260){const k=tl.keys().next().value;tl.delete(k)}}return t}
+const TX=(lo,z)=>(lo+180)/360*2**z,TY=(la,z)=>(1-Math.asinh(Math.tan(la*D))/Math.PI)/2*2**z;
+async function keepTiles(z){const c=ccAt(z.c[0],z.c[1]),U=[];for(const q of[13,14,15])for(let x=Math.floor(TX(z.b[1],q));x<=TX(z.b[3],q);x++)for(let y=Math.floor(TY(z.b[2],q));y<=TY(z.b[0],q);y++)U.push(TS[c][0].replace('{z}',q).replace('{x}',x).replace('{y}',y));let n=0,i=0;await Promise.all([0,1,2,3].map(async()=>{while(i<U.length){const u=U[i++];if(await tileLoad(u))n++}}));return n}
+function drawMap(){const[w,h]=size(mc,mx),cx=mx;if(mv.f&&me){mv.la=me.lat;mv.lo=me.lon}
+ const k=mv.k,kx=111320*Math.cos(mv.la*D),ky=111200,T=(la,lo)=>[w/2+(lo-mv.lo)*kx*k,h/2-(la-mv.la)*ky*k],G=p=>{const g=geo(p);return T(g[0],g[1])};cx.fillStyle='#16301f';cx.fillRect(0,0,w,h);mv.src='';
+ let bg=0;if(mv.bg&&!demo&&!inClaude&&k>.02){const c=ccAt(mv.la,mv.lo),mpp=156543*Math.cos(mv.la*D),z=Math.max(6,Math.min(TS[c][2],Math.round(Math.log2(mpp*k)+.35))),n=2**z,s=40075016.7*Math.cos(mv.la*D)/n*k,X=TX(mv.lo,z),Y=TY(mv.la,z);
+  for(let x=Math.floor(X-w/2/s);x<=X+w/2/s;x++)for(let y=Math.floor(Y-h/2/s);y<=Y+h/2/s;y++){const t=tile(c,z,x,y),px=w/2+(x-X)*s,py=h/2+(y-Y)*s;if(t.ok>0){cx.drawImage(t,px,py,s+.6,s+.6);bg++}}if(bg)mv.src='Fond : '+TS[c][1]}
+ cx.lineCap=cx.lineJoin='round';
+ if(graph&&O&&k>.05){const m=w/k*.75+h/k*.75,c=xy(mv.la,mv.lo);for(const ps of bg?[1]:[0,1]){for(const e of graph.E){const a=graph.N[e.a];if(Math.abs(a[0]-c[0])>m||Math.abs(a[1]-c[1])>m)continue;const p=isPath(e.k);cx.strokeStyle=bg?p?'#b3541e99':'#0000':ps?p?'#d9b67a':'#eee6cf':'#0c1a12';if(bg&&!p)continue;cx.lineWidth=(p?Math.max(1.5,2*k):Math.max(3,6*k))+(ps||bg?0:3);cx.beginPath();cx.moveTo(...G(a));cx.lineTo(...G(graph.N[e.b]));cx.stroke()}}}
+ const line=(P,c,l,d)=>{cx.strokeStyle=c;cx.lineWidth=l;cx.setLineDash(d||[]);cx.beginPath();P.forEach((q,i)=>i?cx.lineTo(...q):cx.moveTo(...q));cx.stroke();cx.setLineDash([])};
+ if(k<.03||bg&&k<.1||!graph)for(const f of FOR){const q=T(f[3],f[4]);if(q[0]<-20||q[0]>w+20||q[1]<-20||q[1]>h+20)continue;cx.fillStyle=f[5]>2?'#ffd23f':'#8fe0a4';cx.strokeStyle='#04210f';cx.lineWidth=1.5;cx.beginPath();cx.moveTo(q[0],q[1]-9);cx.lineTo(q[0]+7,q[1]+5);cx.lineTo(q[0]-7,q[1]+5);cx.closePath();cx.fill();cx.stroke();if(k>.0025){cx.font='600 13px system-ui';cx.textAlign='center';cx.lineWidth=4;cx.strokeStyle='#0c1a12';cx.strokeText(f[1],q[0],q[1]+19);cx.fillStyle='#fff';cx.fillText(f[1],q[0],q[1]+19)}}
+ if(parc&&O){const P=parc.p.map(a=>T(a[0],a[1]));line(P,'#fff',8);line(P,'#e0529c',5)}
+ if(trail.length>1){const P=trail.map(a=>T(a[0],a[1]));line(P,'#231a00',6);line(P,'#ffd23f',3.5,[2,7])}
+ if(route&&me&&me.p){const P=route.P.map(G);line([G(me.p),P[0]],'#4db2ff',4,[3,8]);line(P,'#fff',9);line(P,'#1f8fe8',6);for(let d=14;d<Math.min(route.len,4000);d+=Math.max(14,36/k)){const a=G(at(route,d-1)),b=G(at(route,d+1));tri(cx,b[0],b[1],Math.atan2(b[0]-a[0],a[1]-b[1]),8,'#fff')}}
+ else if(me&&me.gp&&goal)line([G(me.p),G(me.gp)],'#4be37f',4,[10,8]);
+ for(const o of obst){const q=T(o.lat,o.lon);cx.fillStyle='#d9302a';cx.beginPath();cx.arc(q[0],q[1],10,0,7);cx.fill();cx.fillStyle='#fff';cx.fillRect(q[0]-6,q[1]-2,12,4)}
+ if(zone&&k>.06&&!bg)for(const x of zone.H)if(!/house|bati/.test(x.k)||k>.3){const q=T(x.lat,x.lon);if(q[0]<0||q[0]>w||q[1]<0||q[1]>h)continue;cx.fillStyle=x.k==='phone'?'#ff5a4d':'#f4f1e1';cx.fillRect(q[0]-4,q[1]-4,8,8)}
+ if(dep){const q=T(dep.lat,dep.lon);pinI(cx,q[0],q[1],'#4be37f','D')}if(goal&&goal.t==='point'){const q=T(goal.lat,goal.lon);pinI(cx,q[0],q[1],'#ffd23f','A')}
+ if(me){const q=T(me.lat,me.lon);cx.fillStyle='#4db2ff33';cx.beginPath();cx.arc(q[0],q[1],Math.min(120,(me.acc||5)*k),0,7);cx.fill();cx.fillStyle='#fff';cx.beginPath();cx.arc(q[0],q[1],15,0,7);cx.fill();tri(cx,q[0],q[1],(heading||0)*D,12,'#d9302a')}
+ /* échelle */const u=[10,20,50,100,200,500,1e3,2e3,5e3,1e4,2e4,5e4,1e5,2e5,5e5].find(x=>x*k>56)||5e5;cx.fillStyle='#0c1a12cc';cx.fillRect(8,h-30,u*k+12,24);cx.fillStyle='#fff';cx.fillRect(14,h-11,u*k,3);cx.font='600 13px system-ui';cx.textAlign='left';cx.fillText(fd(u),14,h-15)}
+const pt=new Map();let pinch=0,hold=0,held=0;
+const unT=(x,y)=>{const b=mc.getBoundingClientRect();return[mv.la-(y-b.top-b.height/2)/mv.k/111200,mv.lo+(x-b.left-b.width/2)/mv.k/(111320*Math.cos(mv.la*D))]};
+mc.addEventListener('pointerdown',e=>{mc.setPointerCapture(e.pointerId);pt.set(e.pointerId,[e.clientX,e.clientY]);pinch=0;held=0;clearTimeout(hold);if(pt.size===1){const x=e.clientX,y=e.clientY;hold=setTimeout(async()=>{held=1;const g=unT(x,y);if(!me&&!demo)return;buzz(60);if(await ask('Aller à cet endroit ?\n'+g[0].toFixed(5)+', '+g[1].toFixed(5),[[true,'Me guider','go'],[false,'Annuler']])){if(!walk)begin();setGoal({t:'point',lat:g[0],lon:g[1],n:'le point choisi'})}},650)}});
+mc.addEventListener('pointermove',e=>{const p=pt.get(e.pointerId);if(!p)return;const dx=e.clientX-p[0],dy=e.clientY-p[1];if(Math.hypot(dx,dy)<(pt.size<2&&!mv.drag?8:0))return;clearTimeout(hold);if(held)return;mv.drag=1;if(pt.size===1){mv.f=false;mv.lo-=dx/mv.k/(111320*Math.cos(mv.la*D));mv.la+=dy/mv.k/111200}pt.set(e.pointerId,[e.clientX,e.clientY]);if(pt.size===2){const[a,b]=[...pt.values()],d=Math.hypot(a[0]-b[0],a[1]-b[1]);if(pinch)zm(d/pinch);pinch=d}});
+for(const n of['pointerup','pointercancel'])mc.addEventListener(n,e=>{pt.delete(e.pointerId);pinch=0;clearTimeout(hold);if(!pt.size)mv.drag=0});
+const zm=f=>mv.k=Math.max(.0002,Math.min(6,mv.k*f));mc.addEventListener('wheel',e=>{e.preventDefault();zm(e.deltaY<0?1.2:1/1.2)},{passive:false});
+$('mi').onclick=()=>zm(1.6);$('mo').onclick=()=>zm(1/1.6);$('mR').onclick=()=>mapAt();$('mT').onclick=()=>{mv.bg=!mv.bg;toast(mv.bg?'Fond de carte affiché.':'Chemins seuls.')};$('mO').onclick=obstacle;$('mC').onclick=()=>go('camera');
+
+/* ---------- caméra : flèches posées sur l'image réelle ---------- */
+const cv=$('cv'),cc=cv.getContext('2d');
+function camera(w,h){const v=$('vid'),vw=stream&&v.videoWidth||w,vh=stream&&v.videoHeight||h,k=stream?Math.max(w/vw,h/vh):1,f=stream?Math.max(vw,vh)*k/2/Math.tan(33*D):w*.95;let rt,up,fw;
+ if(R&&Date.now()-lastOri<2500&&!demo){const s=scr(),S=Math.sin(s),C=Math.cos(s),col=(x,y,z)=>[0,1,2].map(i=>R[i][0]*x+R[i][1]*y+R[i][2]*z);rt=col(C,-S,0);up=col(S,C,0);fw=col(0,0,-1);const t=rel((heading??0)-(headOf(R)??heading??0))*D,ro=a=>[a[0]*Math.cos(t)+a[1]*Math.sin(t),a[1]*Math.cos(t)-a[0]*Math.sin(t),a[2]];rt=ro(rt);up=ro(up);fw=ro(fw)}
+ else{const H=(heading||0)*D,p=-14*D,s=Math.sin(H),c=Math.cos(H);fw=[s*Math.cos(p),c*Math.cos(p),Math.sin(p)];rt=[c,-s,0];up=[-s*Math.sin(p),-c*Math.sin(p),Math.cos(p)]}
+ const dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2];return(x,y,z)=>{const q=[x,y,z],d=dot(q,fw);return d<.4?null:[w/2+f*dot(q,rt)/d,h/2-f*dot(q,up)/d,d]}}
+function note(w,h,a,b){cc.fillStyle='#050c08cc';cc.fillRect(0,h/2-32,w,62);cc.fillStyle='#fff';cc.textAlign='center';cc.font='600 17px system-ui';cc.fillText(a,w/2,h/2-6);cc.fillStyle='#b3c7b4';cc.font='14px system-ui';cc.fillText(b,w/2,h/2+16)}
+function drawCam(t){const[w,h]=size(cv,cc),ey=-1.45,cx=cc;
+ if(!stream&&!demo){note(w,h,camErr?'Caméra '+camErr:'Ouverture de la caméra…',camErr?inClaude?'Utilisez le fichier de l’application':'Autorisez la caméra pour cette page':'Tenez le téléphone debout devant vous');return}
+ if(!me||!me.p||!walk){note(w,h,'Caméra prête','Les flèches apparaissent pendant la promenade');return}
+ const K=camera(w,h),r=route,o=r&&r.off<40?r.P[0]:me.p;
+ if(demo){const nt=demo.dark,g=cx.createLinearGradient(0,0,0,h);g.addColorStop(0,nt?'#06100b':'#9cc7b0');g.addColorStop(.42,nt?'#0a1a10':'#4f7d57');g.addColorStop(1,nt?'#0b1a0f':'#3a4a25');cx.fillStyle=g;cx.fillRect(0,0,w,h);
+  for(const e of nearEdges(90)){const a=graph.N[e.a],b=graph.N[e.b],l=e.l||1,nx=-(b[1]-a[1])/l*1.6,ny=(b[0]-a[0])/l*1.6,n=Math.ceil(l/4);for(let i=0;i<n;i++){const q=[i/n,(i+1)/n].map(u=>[a[0]+(b[0]-a[0])*u-o[0],a[1]+(b[1]-a[1])*u-o[1]]),Z=[K(q[0][0]-nx,q[0][1]-ny,ey),K(q[0][0]+nx,q[0][1]+ny,ey),K(q[1][0]+nx,q[1][1]+ny,ey),K(q[1][0]-nx,q[1][1]-ny,ey)];if(Z.some(z=>!z))continue;cx.fillStyle=nt?'#4a3a22':'#a98a56';cx.beginPath();Z.forEach((z,i)=>i?cx.lineTo(z[0],z[1]):cx.moveTo(z[0],z[1]));cx.fill()}}
+  const tr=demo.trees.filter(q=>Math.abs(q[0]-o[0])<75&&Math.abs(q[1]-o[1])<75).map(q=>K(q[0]-o[0],q[1]-o[1],ey)&&[K(q[0]-o[0],q[1]-o[1],ey),K(q[0]-o[0],q[1]-o[1],7)]).filter(z=>z&&z[1]&&z[0][2]<75&&z[0][0]>-60&&z[0][0]<w+60).sort((a,b)=>b[0][2]-a[0][2]);for(const[a,b]of tr){const s=Math.max(1.5,240/a[2]);cx.fillStyle=nt?'#16120b':`hsl(28 30% ${16+a[2]/4}%)`;cx.fillRect(a[0]-s/2,b[1],s,a[1]-b[1]);cx.fillStyle=nt?'#0c2113':`hsl(130 32% ${20+a[2]/4}%)`;cx.beginPath();cx.ellipse(b[0],b[1],s*4,s*5,0,0,7);cx.fill()}}
+ if(r&&!arrived){const off=r.off>=40,B=me.blue*D,L=off?40:Math.min(r.len,60),ph=(t/700%1)*3;
+  for(let d=Math.floor(L/3)*3+ph;d>2.2;d-=3){if(d>L-.5)continue;const f=q=>off?[Math.sin(B)*q,Math.cos(B)*q]:(p=>[p[0]-o[0],p[1]-o[1]])(at(r,q)),a=f(d-.6),b=f(d+.6),x=(a[0]+b[0])/2,y=(a[1]+b[1])/2,l=Math.hypot(b[0]-a[0],b[1]-a[1])||1,u=[(b[0]-a[0])/l,(b[1]-a[1])/l],s=[u[1],-u[0]],Z=[[0,1.1],[.95,-.55],[0,-.1],[-.95,-.55]].map(z=>K(x+s[0]*z[0]+u[0]*z[1],y+s[1]*z[0]+u[1]*z[1],ey));if(Z.some(z=>!z))continue;
+   cx.globalAlpha=Math.max(.25,1-d/70);cx.beginPath();Z.forEach((z,i)=>i?cx.lineTo(z[0],z[1]):cx.moveTo(z[0],z[1]));cx.closePath();cx.fillStyle='#35a7ff';cx.fill();cx.strokeStyle='#eaf6ff';cx.lineWidth=1.5;cx.stroke()}cx.globalAlpha=1}
+ const tgt=r?me.blue:goal||me.dd>25?me.g:null;
+ if(tgt!==null&&tgt!==undefined&&!arrived&&heading!==null&&goal){const a=rel(tgt-heading),n=r&&r.man[0],turn=n&&n.d<25&&n.turn&&Math.abs(a)<40?n.turn:a;if(Math.abs(turn)>28){const L=turn<0,x=L?46:w-46,y=h*.55,p=6*Math.sin(t/160);cx.save();cx.translate(x+(L?-p:p),y);cx.rotate(L?-Math.PI/2:Math.PI/2);cx.beginPath();cx.moveTo(0,-34);cx.lineTo(34,26);cx.lineTo(0,12);cx.lineTo(-34,26);cx.closePath();cx.fillStyle=r?'#35a7ff':'#4be37f';cx.fill();cx.strokeStyle='#fff';cx.lineWidth=3;cx.stroke();cx.restore()}}
+ if(me.g!=null){const G=me.g*D,q=K(Math.sin(G)*100,Math.cos(G)*100,0);if(q&&q[0]>30&&q[0]<w-30){const y=Math.max(76,Math.min(h-24,q[1])),pnt=goal&&goal.t==='point';cx.font='700 15px system-ui';cx.textAlign='center';const s=fd(me.gd),tw=cx.measureText(s).width+14;cx.fillStyle='#050c08d9';cx.fillRect(q[0]-tw/2,y-68,tw,22);cx.fillStyle=pnt?'#ffd23f':'#4be37f';cx.fillText(s,q[0],y-52);pinI(cx,q[0],y,pnt?'#ffd23f':'#4be37f',pnt?'A':'D')}}}
+$('cR').onclick=()=>{set.rose=!set.rose;keep();$('slot2').hidden=!set.rose;k3='';ui()};$('c3').onclick=()=>act.d3();$('cL').onclick=()=>act.lampe();
+
+/* ---------- démonstration ---------- */
+let saved=null;
+function startDemo(){saved={me,dep,trail,clean,walk,obst,parc,goal,zone,heading,O};const la=50,lo=5,ky=111229,kx=71695,rnd=(a,b)=>{const x=Math.sin(a*127.1+b*311.7)*43758.5;return x-Math.floor(x)},J=(i,j)=>[la+(j*190+rnd(i,j)*90-45)/ky,lo+(i*190+rnd(j+9,i)*90-45)/kx],W=[],NM=['Sentier des Hêtres','Chemin du Garde','Sentier de la Source','Allée des Chênes','Chemin des Fougères','Sentier du Renard'];
+ const ln=(a,b,n,k)=>{const p=[];for(let s=0;s<=6;s++){const u=s/6,q=s%6?Math.sin(u*Math.PI)*(rnd(a[0]*1e5+b[1]*1e5,7)-.5)*60:0;p.push([a[0]+(b[0]-a[0])*u+q/ky,a[1]+(b[1]-a[1])*u+q*.7/kx])}W.push({n,k,p})};
+ for(let i=0;i<7;i++)for(let j=0;j<7;j++){if(i<6&&(rnd(i,j+40)>.22||j===0))ln(J(i,j),J(i+1,j),j?NM[j%6]:'Route du Village',j?'path':'tertiary');if(j<6&&(rnd(i+70,j)>.22||i===0))ln(J(i,j),J(i,j+1),NM[(i+2)%6],i%2?'track':'path')}
+ const H=[['farm',5,.4,'Ferme des Hêtres'],['phone',1,2.1,''],['house',3,-.15,''],['shelter',4,4,'Abri du Garde'],['hamlet',2,-.5,'Bois-le-Hameau']].map(([k,i,j,n])=>({k,n,lat:la+j*190/ky,lon:lo+i*190/kx}));
+ demo={n:0,trees:[],man:0,wait:0,ia:0};me=null;dep=null;trail=[];clean=[];walk=null;obst=[];parc=null;goal=null;useZone({id:'demo',c:[la,lo],b:[49,4,51,6],w:W,H,fix:false});
+ for(let i=0;i<4500;i++){const p=[rnd(i,1)*1300-80,rnd(i,2)*1300-80];if(!graph.E.some(e=>dist(p,proj(p,graph.N[e.a],graph.N[e.b]))<5))demo.trees.push(p)}
+ const s=xy(...J(2,1));demo.xy=s;heading=40;demoPos();begin();const L=loops(graph,me.lat,me.lon,2);if(L.length){parc={n:'boucle de '+fd(L[0].len),p:L[0].p,at:0};setGoal({t:'parcours'})}mapAt();mv.k=.45;ui()}
+function demoPos(){const g=geo(demo.xy);me={lat:g[0],lon:g[1],acc:4,t:Date.now(),alt:312};mark();tick()}
+function stopDemo(){demo=null;lampOn=false;({me,dep,trail,clean,walk,obst,parc,goal,heading,O}=saved);route=null;near=null;const z=saved.zone;graph=null;zone=null;if(z)useZone(z);arrived=false;smooth.g=smooth.b=null;tick();ui()}
+let dT=0;
+function stepDemo(t){const dt=Math.min(.1,(t-dT)/1000);dT=t;const now=Date.now(),b=me.blue??(goal?me.g:null);if(asking||sos.on)return;if(now>demo.man&&b!==null)heading=mod(heading+rel(b+8*Math.sin(t/1700)-heading)*Math.min(1,dt*2.4));
+ if(arrived||!goal)return;if(now>demo.man&&Math.abs(rel((b??0)-heading))<45){const q=route?route.off>1.5?route.P[0]:route.len>2?at(route,2):route.P[route.P.length-1]:me.gp,d=dist(demo.xy,q)||1,v=Math.min(d,5*dt);demo.xy=[demo.xy[0]+(q[0]-demo.xy[0])/d*v,demo.xy[1]+(q[1]-demo.xy[1])/d*v]}
+ if(t-demo.n>90){demo.n=t;demoPos()}}
+
+/* ---------- boucle ---------- */
+const smooth={g:null,b:null};let lis=.22,fT=0,lastUi=0,lastA=0,lastL=0;
+function ang(k,t){if(t===null||t===undefined||isNaN(t))return null;if(smooth[k]===null)smooth[k]=t;else smooth[k]+=rel(t-smooth[k])*lis;return smooth[k]}
+function frame(t){requestAnimationFrame(frame);if(document.hidden)return;lis=1-Math.exp(-Math.min(400,t-fT)/67);fT=t;if(demo)stepDemo(t);
+ if(view==='home'||view==='camera'){const H=heading??0;$('card').setAttribute('transform',`rotate(${(-H).toFixed(2)})`);const on=me&&me.p&&me.g!=null&&(goal||me.dd>12),g=on?ang('g',me.g-H):null,b=me&&me.p&&me.blue!=null?ang('b',me.blue-H):null;
+  $('green').setAttribute('transform',`rotate(${(g??0).toFixed(2)})`);$('green').setAttribute('opacity',g===null?.25:1);$('blueR').setAttribute('transform',`rotate(${(b??0).toFixed(2)})`);$('blue').setAttribute('opacity',b===null?.25:1);draw3(H,g,b,t);
+  txt('cD',me&&me.gd!=null?fd(me.gd):'—');txt('cR',route?'reste '+fd(route.len+route.off):'');txt('cL',goal&&goal.t==='point'?'arrivée':'départ')}
+ if(view==='camera')drawCam(t);if(view==='carte')drawMap();
+ if(t-lastUi>300){lastUi=t;ui()}if(t-lastL>4000){lastL=t;watchLight();if(me&&!demo)address()}if(t-lastA>5000){lastA=t;assistant()}}
+/* tourner la rose au doigt en démonstration ou sans boussole */
+let drag=null;const pa=e=>{const b=$('rose').getBoundingClientRect();return Math.atan2(e.clientX-b.left-b.width/2,(b.top+b.height/2-e.clientY)/($('r3').hidden?1:Math.cos(tilt*D)))/D};
+$('rose').addEventListener('pointerdown',e=>{if(demo||rawHead===null||kind==='rel'){drag={a:pa(e),h:heading??0};$('rose').setPointerCapture(e.pointerId)}});$('rose').addEventListener('pointermove',e=>{if(drag){const h=mod(drag.h-(pa(e)-drag.a));if(!demo&&kind==='rel'&&rawHead!==null)relOff=mod(h-rawHead-set.corr)||.01;heading=h;if(demo)demo.man=Date.now()+3500}});for(const n of['pointerup','pointercancel'])$('rose').addEventListener(n,()=>drag=null);
+
+/* ---------- boutons principaux ---------- */
+let lock=null;async function wake(){try{if((started||sos.on)&&!document.hidden)lock=await navigator.wakeLock.request('screen')}catch(e){}}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden){wake();moved()}});
+function startAll(){started=true;t0=Date.now();audio();startGPS();startOri();wake();if(set.lampe&&!camSeen&&!inClaude&&navigator.mediaDevices)camNeed('mesure').then(()=>setTimeout(()=>camFree('mesure'),1500));ui()}
+$('main').onclick=async()=>{if(demo){setGoal(goal&&goal.t==='depart'?null:{t:'depart'});return}
+ if(!started){startAll();return}if(noGPS()){if(watch!==null){navigator.geolocation.clearWatch(watch);watch=null}startGPS();return}
+ if(!walk){if(begin())say('Départ mémorisé. Bonne promenade.',1);return}
+ if(goal){setGoal(null);say('Guidage arrêté.',1);return}setGoal({t:'depart'});say('Je vous ramène au départ.',1)};
+$('mG').onclick=()=>$('main').click();
+$('sec').onclick=()=>{audio();if(demo)stopDemo();else if(walk&&started)finish();else if(inClaude)getApp();else startDemo()};
+async function getApp(){const b=$('sec');let t='';toast('Préparation du fichier…');try{const r=await fetch('application.html');if(r.ok)t=await r.text()}catch(e){}try{const d=await claude.use('downloads');if(!d||!t)throw{code:'unavailable'};await d.save({filename:'Promenade en foret.html',data:t});toast('Fichier enregistré dans le téléphone.')}catch(e){toast(e&&e.code==='declined'?'Téléchargement annulé.':'Téléchargement impossible ici : utilisez le fichier joint dans la conversation.')}}
+addEventListener('pagehide',()=>{keep();if(!demo&&walk){save('prf_trail',trail);save('prf_walk',walk)}});addEventListener('online',()=>{netKO=0;needZone()});
+if(!inClaude&&location.protocol==='https:'&&'serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+showTZ();reclean();if(dep)setOrigin(dep);requestAnimationFrame(frame);
+if(!inClaude&&navigator.permissions)navigator.permissions.query({name:'geolocation'}).then(p=>{if(p.state==='granted'&&!started&&!demo)startAll()}).catch(()=>{});
+if(inClaude)startDemo();
+/* accès réservé aux essais automatiques */
+if(window.__essai)window.__essai({decide,choose,refuges,budget,loops,sunAlt,get s(){return{me,goal,route,dep,walk,trail,clean,graph,zone,parc,obst,arrived,dark,lampOn,asked,demo,heading,netMsg,place,sos,view}},set,obstacle,setGoal,begin,go,setMove(v){moveAt=v},setDark(v){if(demo)demo.dark=v;dark=v},problem,ask,graphRoute,stitch});
+}
+</script></body></html>
