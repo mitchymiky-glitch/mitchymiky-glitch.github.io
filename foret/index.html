@@ -47,7 +47,7 @@ header{flex:none;padding:calc(6px + env(safe-area-inset-top)) calc(10px + env(sa
 .z0 #crown{width:min(82%,max(290px,calc((100dvh - 306px)*.82)),510px)}
 #insT,#cT{font-size:calc(17px*var(--z,1))}#ins small,#cIns small{font-size:calc(14px*var(--z,1))}
 .page>*{zoom:var(--z,1)}.large.im #h2,.large.im #hP{display:none}
-#pied{flex:none;display:flex;align-items:center;justify-content:space-between;background:#12301f;border-top:2px solid var(--line);padding:1px 8px;font-size:15px}
+#pied{flex:none;display:flex;align-items:center;justify-content:space-between;background:#12301f;border-top:2px solid var(--line);padding:1px 8px;font-size:15px}#piT{text-align:center;line-height:1.2;padding:0 6px}
 #st{display:flex;gap:5px;width:100%;flex:none;font-size:13px;text-align:center}#st div{flex:1;background:var(--pan);border-radius:8px;padding:4px 2px;color:var(--dim);line-height:1.2}#st b{display:block;font-size:17px;color:var(--ink);white-space:nowrap}
 #act{display:flex;gap:6px;width:100%;flex:none}#act button{flex:1;font-weight:700;min-height:50px;padding:4px 8px}#main{flex:2.2!important}
 @keyframes fl{50%{opacity:.35}}.flash{animation:fl .55s linear infinite}
@@ -70,7 +70,7 @@ header{flex:none;padding:calc(6px + env(safe-area-inset-top)) calc(10px + env(sa
 </main>
 
 <style>
-.page{padding:0 14px 24px}.top{position:sticky;top:0;z-index:2;background:var(--bg);display:flex;align-items:center;gap:10px;padding:8px 0;margin-bottom:4px}.top h1{font-size:22px;line-height:1.1;margin:0;flex:1}.top button{flex:none;background:#1f4a30}
+.page{padding:0 14px 24px}.top{position:sticky;top:0;z-index:2;background:var(--bg);display:flex;align-items:center;gap:10px;padding:8px 0;margin-bottom:4px}.top h1{font-size:22px;line-height:1.1;margin:0;flex:1}.top button{flex:none;background:#1f4a30;padding:8px 10px;font-size:15px}.top{gap:7px!important}.top h1{font-size:20px!important}#pC{background:#0e2a41;border-radius:12px;padding:8px 12px;margin:6px 0}#pC p{margin:0 0 6px;font-weight:650}#pvB button{font-size:17px;font-weight:700}
 .page h2{font-size:18px;margin:20px 0 6px;color:var(--y)}.page p{margin:6px 0;color:#dbe6d3}
 .row{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}.row>*{flex:1 1 auto}
 .ch button{min-height:44px;padding:6px 7px;font-size:15px}.ch .on{background:var(--y);color:#231a00;border-color:var(--y)}
@@ -83,22 +83,22 @@ header{flex:none;padding:calc(6px + env(safe-area-inset-top)) calc(10px + env(sa
 .msg{background:#3b2e08;border-radius:10px;padding:8px 12px;font-size:15px}.msg:empty{display:none}
 #forets .top+*{margin-top:0}
 </style>
-<main id="forets" class="view page" hidden><div class="top"><button data-home>Boussole</button><h1>Bois et forêts</h1></div>
+<main id="forets" class="view page" hidden><div class="top"><button data-back>‹ Retour</button><button data-home>Boussole</button><h1>Bois et forêts</h1></div>
  <input id="fQ" type="search" placeholder="Nom, région, mot (ex. : cascade)" aria-label="Chercher une forêt">
  <div class="row ch" id="fP"><button data-p="" class="on">Les 3 pays</button><button data-p="BE">Belgique</button><button data-p="FR">France</button><button data-p="ES">Espagne</button></div>
  <div class="row ch" id="fS"><button data-s="mix" class="on">Proches et belles</button><button data-s="near">Plus proches</button><button data-s="star">Plus belles</button></div>
  <button id="fO" class="go" style="width:100%">Chercher tous les bois autour de moi</button><p id="fM" class="msg" role="status"></p>
  <ul id="fL" class="li"></ul><button id="fX" style="width:100%;margin-top:10px">Afficher la suite</button></main>
 
-<main id="parcours" class="view page" hidden><div class="top"><button data-home>Boussole</button><h1>Parcours</h1></div>
- <p id="pW"></p><p id="pM" class="msg" role="status"></p>
+<main id="parcours" class="view page" hidden><div class="top"><button data-back>‹ Retour</button><button data-home>Boussole</button><h1>Parcours</h1></div>
+ <div id="pC" hidden><p id="pCT"></p><div class="row"><button id="pCA">Annuler ce trajet</button><button id="pCV" class="go">Voir sur la carte</button></div></div><p id="pW"></p><p id="pM" class="msg" role="status"></p>
  <h2>Promenade libre</h2><p>Vous allez où vous voulez. Chaque pas est mémorisé pour vous ramener.</p><button id="pF" class="go" style="width:100%">Partir librement d'ici</button>
  <h2>Boucle créée pour vous</h2><p>Un aller-retour en boucle sur les vrais chemins, fléché par l'application.</p><div class="row ch" id="pK"><button data-k="2">2 km</button><button data-k="4">4 km</button><button data-k="6">6 km</button><button data-k="8">8 km</button><button data-k="10">10 km</button></div><ul id="pB" class="li"></ul>
  <h2>Promenades balisées des environs</h2><p id="pD" hidden>Disponibles hors de la démonstration, avec internet.</p><button id="pR" style="width:100%">Chercher les promenades balisées</button><ul id="pL" class="li"></ul></main>
 
 <style>
 #carte{display:flex;flex-direction:column;overflow:hidden}#mb{position:relative;flex:1;min-height:200px;background:#10241a}#mc{position:absolute;inset:0;width:100%;height:100%;touch-action:none}
-.bar{display:flex;gap:6px;padding:6px 8px;flex:none}.bar button{min-height:50px}.bar .tz{width:50px;height:50px}#camera .bar,#carte .bar:last-child{padding-bottom:10px}.bar button{flex:1 1 auto;padding:4px 3px;font-size:14px}.bar .k{flex:0 0 48px;font-size:22px}.bar .on{background:var(--y);color:#231a00}
+.bar{display:flex;gap:6px;padding:6px 8px;flex:none}.bar button{min-height:50px}.bar .tz{width:50px;height:50px}#camera .bar,#carte #mB,#carte #pvB{padding-bottom:10px}.bar button{flex:1 1 auto;padding:4px 3px;font-size:14px}.bar .k{flex:0 0 48px;font-size:22px}.bar .on{background:var(--y);color:#231a00}
 #mI{flex:none;padding:6px 12px;font-size:15px;line-height:1.3;background:var(--pan)}#mI b{color:var(--y)}#mA{font-size:13px;color:var(--dim)}#mA:empty{display:none}
 #camera{display:flex;flex-direction:column;overflow:hidden}#cIns{border-radius:0}#cb{position:relative;flex:1;min-height:160px;background:#050c08;overflow:hidden}#cb video,#cb canvas#cv{position:absolute;inset:0;width:100%;height:100%}#cb video{object-fit:cover}
 #slot2{flex:none;display:flex;justify-content:center;background:#0b1710;padding:2px 0}#slot2 #rw{width:min(62vw,34dvh)}#slot2:empty{display:none}
@@ -107,15 +107,15 @@ header{flex:none;padding:calc(6px + env(safe-area-inset-top)) calc(10px + env(sa
 #tests{width:100%;border-collapse:collapse}#tests td{padding:8px 4px;border-bottom:1px solid var(--line);font-size:15px;vertical-align:top}#tests td:last-child{text-align:right}.y{color:var(--g)}.n{color:#ffab9f}
 .co{font-size:21px;font-weight:700;margin:4px 0!important;color:var(--ink)!important}
 </style>
-<main id="carte" class="view" hidden><div class="bar"><button data-home>Boussole</button><button id="mR" class="on">Me suivre</button><button id="mT">Fond</button><button id="mo" class="k" aria-label="Dézoomer">−</button><button id="mi" class="k" aria-label="Zoomer">+</button></div><div id="mb"><canvas id="mc"></canvas></div><div id="mI"><div id="mX"></div><div id="mA"></div></div><div class="bar"><button class="tz" data-z="-1" aria-label="Réduire"><svg viewBox="0 0 34 34"><path d="M3 31V5L29 31Z" fill="#ff3b30" stroke="#04210f" stroke-width="2" stroke-linejoin="round"/></svg></button><button id="mG" class="go">Ramène-moi</button><button id="mO">Obstacle</button><button id="mC">Caméra</button><button class="tz" data-z="1" aria-label="Agrandir"><svg viewBox="0 0 34 34"><path d="M31 31V5L5 31Z" fill="#2fd566" stroke="#04210f" stroke-width="2" stroke-linejoin="round"/></svg></button></div></main>
+<main id="carte" class="view" hidden><div class="bar"><button data-back class="k" aria-label="Retour">‹</button><button data-home>Boussole</button><button id="mR" class="on">Me suivre</button><button id="mT">Fond</button><button id="mo" class="k" aria-label="Dézoomer">−</button><button id="mi" class="k" aria-label="Zoomer">+</button></div><div id="mb"><canvas id="mc"></canvas></div><div id="mI"><div id="mX"></div><div id="mA"></div></div><div class="bar" id="pvB" hidden><button id="pvN">Annuler</button><button id="pvO" class="go">Valider ce trajet</button></div><div class="bar" id="mB"><button class="tz" data-z="-1" aria-label="Réduire"><svg viewBox="0 0 34 34"><path d="M3 31V5L29 31Z" fill="#ff3b30" stroke="#04210f" stroke-width="2" stroke-linejoin="round"/></svg></button><button id="mG" class="go">Ramène-moi</button><button id="mO">Obstacle</button><button id="mC">Caméra</button><button class="tz" data-z="1" aria-label="Agrandir"><svg viewBox="0 0 34 34"><path d="M31 31V5L5 31Z" fill="#2fd566" stroke="#04210f" stroke-width="2" stroke-linejoin="round"/></svg></button></div></main>
 
-<main id="camera" class="view" hidden><div id="cIns"><svg viewBox="0 0 48 48" aria-hidden="true"><path id="cP" d="" fill="#4db2ff"/></svg><p><span id="cT"></span><small id="cS"></small></p></div><div id="cb"><video id="vid" playsinline muted></video><canvas id="cv"></canvas></div><div id="slot2"></div><div class="bar"><button class="tz" data-z="-1" aria-label="Réduire"><svg viewBox="0 0 34 34"><path d="M3 31V5L29 31Z" fill="#ff3b30" stroke="#04210f" stroke-width="2" stroke-linejoin="round"/></svg></button><button data-home>Boussole</button><button id="camR">Rose : oui</button><button id="cam3">2D / 3D</button><button id="camL">Lampe</button><button class="tz" data-z="1" aria-label="Agrandir"><svg viewBox="0 0 34 34"><path d="M31 31V5L5 31Z" fill="#2fd566" stroke="#04210f" stroke-width="2" stroke-linejoin="round"/></svg></button></div></main>
+<main id="camera" class="view" hidden><div id="cIns"><svg viewBox="0 0 48 48" aria-hidden="true"><path id="cP" d="" fill="#4db2ff"/></svg><p><span id="cT"></span><small id="cS"></small></p></div><div id="cb"><video id="vid" playsinline muted></video><canvas id="cv"></canvas></div><div id="slot2"></div><div class="bar"><button class="tz" data-z="-1" aria-label="Réduire"><svg viewBox="0 0 34 34"><path d="M3 31V5L29 31Z" fill="#ff3b30" stroke="#04210f" stroke-width="2" stroke-linejoin="round"/></svg></button><button data-back>‹ Retour</button><button id="camR">Rose : oui</button><button id="cam3">2D / 3D</button><button id="camL">Lampe</button><button class="tz" data-z="1" aria-label="Agrandir"><svg viewBox="0 0 34 34"><path d="M31 31V5L5 31Z" fill="#2fd566" stroke="#04210f" stroke-width="2" stroke-linejoin="round"/></svg></button></div></main>
 
-<main id="position" class="view page" hidden><div class="top"><button data-home>Boussole</button><h1>Où suis-je ?</h1></div>
+<main id="position" class="view page" hidden><div class="top"><button data-back>‹ Retour</button><button data-home>Boussole</button><h1>Où suis-je ?</h1></div>
  <h2>Région</h2><p id="oR" style="font-size:18px"></p><h2>Adresse la plus proche</h2><p id="oA" style="font-size:18px"></p><h2>Coordonnées GPS</h2><p id="oC" class="co num"></p><p id="oD" class="num"></p><p id="oE"></p><h2>Repères</h2><p id="oV"></p>
  <div class="row"><button id="oM" class="go">Voir sur la carte</button><button id="oL">Lire à voix haute</button><button id="oK">Copier</button><a id="oS" class="bt">Envoyer par SMS</a></div></main>
 
-<main id="secours" class="view page" hidden><div class="top"><button data-home>Boussole</button><h1>Urgence</h1></div>
+<main id="secours" class="view page" hidden><div class="top"><button data-back>‹ Retour</button><button data-home>Boussole</button><h1>Urgence</h1></div>
  <a class="bt red" href="tel:112" style="width:100%;min-height:70px;font-size:26px">Appeler le 112</a><p>Gratuit, jour et nuit, dans les 3 pays. Le 112 passe par n'importe quel opérateur présent, même si votre propre réseau est absent.</p>
  <h2>À dire au téléphone</h2><p id="eT" class="msg"></p><div class="row"><button id="eL">Lire à voix haute</button><button id="eK">Copier</button><a id="eS" class="bt">SMS à mon contact</a></div>
  <h2>Appel à l'aide automatique</h2><p id="eD"></p><button id="eA" class="red" style="width:100%;min-height:58px;font-size:18px">Lancer le SOS intelligent</button>
@@ -124,9 +124,9 @@ header{flex:none;padding:calc(6px + env(safe-area-inset-top)) calc(10px + env(sa
  <p>Pour le son, montez aussi le volume du téléphone au maximum avec ses touches : aucune page ne peut le faire à votre place.</p>
  <h2>Tous les numéros</h2><div class="row ch" id="eP"><button data-p="BE">Belgique</button><button data-p="FR">France</button><button data-p="ES">Espagne</button></div><div id="nums"></div></main>
 
-<main id="refuge" class="view page" hidden><div class="top"><button data-home>Boussole</button><h1>Trouver de l'aide</h1></div><p id="rT"></p><ul id="rL" class="li"></ul><button id="rB" style="width:100%;margin-top:12px">Mettre à jour les lieux autour de moi</button></main>
+<main id="refuge" class="view page" hidden><div class="top"><button data-back>‹ Retour</button><button data-home>Boussole</button><h1>Trouver de l'aide</h1></div><p id="rT"></p><ul id="rL" class="li"></ul><button id="rB" style="width:100%;margin-top:12px">Mettre à jour les lieux autour de moi</button></main>
 
-<main id="reglages" class="view page" hidden><div class="top"><button data-home>Boussole</button><h1>Réglages</h1></div>
+<main id="reglages" class="view page" hidden><div class="top"><button data-back>‹ Retour</button><button data-home>Boussole</button><h1>Réglages</h1></div>
  <h2>Guidage</h2><label for="gM">Système utilisé</label><select id="gM"><option value="auto">GPS et boussole ensemble (conseillé)</option><option value="gps">GPS seul</option><option value="bous">Boussole et pas comptés seuls</option></select>
  <label for="pas">Longueur de votre pas : <b id="pasV"></b></label><input type="range" id="pas" min="40" max="100">
  <h2>Voix</h2><label class="ck"><input type="checkbox" id="vO">Guidage vocal</label><label for="vV">Volume : <b id="vVv"></b></label><input type="range" id="vV" min="10" max="100" step="5"><label for="vR">Vitesse : <b id="vRv"></b></label><input type="range" id="vR" min="60" max="150" step="5"><label for="vP">Hauteur : <b id="vPv"></b></label><input type="range" id="vP" min="50" max="150" step="5"><label for="vN">Voix du téléphone</label><select id="vN"></select><button id="vT" style="width:100%;margin-top:8px">Essayer la voix</button>
@@ -790,7 +790,7 @@ function loops(g,la,lo,km){const s=snap(g,xy(la,lo));if(!s||s.d>800)return[];con
 /* assemble les morceaux d'une promenade balisée en un seul tracé */
 function stitch(W){W=W.filter(w=>w.length>1).map(w=>w.slice());if(!W.length)return[];let c=W.shift();while(W.length){let b=null;const a=c[0],z=c[c.length-1];W.forEach((w,i)=>{const s=w[0],e=w[w.length-1];for(const[d,f]of[[gd(...z,...s),0],[gd(...z,...e),1],[gd(...a,...e),2],[gd(...a,...s),3]])if(!b||d<b.d)b={d,f,i}});if(b.d>250)break;let w=W.splice(b.i,1)[0];if(b.f===1||b.f===3)w=w.reverse();c=b.f<2?c.concat(w):w.concat(c)}return c}
 async function takeParc(n,p,la,lo){parc={n,p,at:0};if(!demo)save('prf_parc',parc);const far=me&&gd(me.lat,me.lon,p[0][0],p[0][1])>1500;
- if(far||!me){go('carte');mapAt(p[0][0],p[0][1]);toast('Parcours gardé dans le téléphone. Lancez-le quand vous serez sur place.');return}
+ if(far||!me){go('carte');mapAt(p[0][0],p[0][1]);toast('Trajet gardé. Sur place, ouvrez Parcours puis « Revoir ce trajet » et validez.');return}
  if(!walk&&!begin())return;/* commencer par le point du parcours le plus proche */
  const c=p.length>3&&gd(...p[0],...p[p.length-1])<60;if(c){let b=0,bd=1/0;p.forEach((q,i)=>{const d=gd(me.lat,me.lon,q[0],q[1]);if(d<bd){bd=d;b=i}});parc.p=[...p.slice(b),...p.slice(1,b+1)]}else if(gd(me.lat,me.lon,...p[p.length-1])<gd(me.lat,me.lon,...p[0]))parc.p=p.slice().reverse();
  if(!demo)save('prf_parc',parc);setGoal({t:'parcours'});go('home');say('Parcours choisi : '+n+'. Suivez la flèche bleue.',1)}
@@ -896,11 +896,30 @@ let toT=0;function toast(t){toT=Date.now()+4500;toast.t=t;ui()}
 /* ---------- pages ---------- */
 const PG=['home','forets','parcours','carte','camera','position','secours','refuge','reglages'];
 let pg={};
-function go(v,nh){if(v===view)return;if(view==='camera')camFree('ra');view=v;for(const p of PG)$(p).hidden=p!==v;
+/* chemin suivi dans l'application : Retour remonte d'une page, avec la position dans la liste */
+let stk=[],hd=0,igPop=0;
+function go(v,nh){if(v===view)return;const bk=nh===2,from=view;if(!bk){if(v==='home')stk=[];else stk.push([from,$(from).scrollTop])}if(pv&&v!=='carte')pvEnd();if(view==='camera')camFree('ra');view=v;for(const p of PG)$(p).hidden=p!==v;
  if(v==='camera'){$('slot2').append($('rw'));if(!demo)camNeed('ra')}else $('slot').append($('rw'));$('slot2').hidden=!set.rose;k3='';showTZ();
- if(!nh&&v!=='home'&&!inClaude)try{history.pushState({v},'')}catch(e){}
+ if(!inClaude)try{if(!nh&&v!=='home'){history.pushState({v},'');hd++}else if(!nh&&v==='home'&&hd){igPop=1;const n=hd;hd=0;history.go(-n)}}catch(e){}
+ if(bk){if(v==='carte'&&!mv.k)mapAt();ui();return}
  $(v).scrollTop=0;if(v==='forets')listF();if(v==='parcours')openP();if(v==='secours')openS();if(v==='refuge')listR();if(v==='reglages')openR();if(v==='carte'&&!mv.k)mapAt();ui()}
-addEventListener('popstate',()=>{if(asking)return;if(view!=='home')go('home',1)});
+function back(){if($('pal').open){$('pal').close();return}const p=stk.pop()||['home',0];go(p[0],2);if(p[0]==='parcours')tripUi();$(p[0]).scrollTop=p[1]}
+function goBack(){if(hd&&!inClaude)try{history.back();return}catch(e){}back()}
+addEventListener('popstate',()=>{if(igPop){igPop=0;return}if(hd)hd--;if(asking){asking(null);return}if(view!=='home')back()});
+document.addEventListener('click',e=>{if(e.target.closest('[data-back]'))goBack()});
+
+/* ---------- trajet : aperçu, validation, annulation ---------- */
+let pv=null;
+function pvShow(n,p){let len=0;for(let i=1;i<p.length;i++)len+=gd(...p[i-1],...p[i]);pv={n,p,len};go('carte');const la=p.map(q=>q[0]),lo=p.map(q=>q[1]),a=Math.min(...la),b=Math.max(...la),c=Math.min(...lo),d=Math.max(...lo),w=mc.clientWidth||360,h=mc.clientHeight||400,cx=(c+d)/2,cy=(a+b)/2;mv.la=cy;mv.lo=cx;mv.f=false;mv.k=Math.max(.0005,Math.min(2,.84*Math.min(w/Math.max(60,(d-c)*111320*Math.cos(cy*D)),(h-40)/Math.max(60,(b-a)*111200))));$('pvB').hidden=false;$('mB').hidden=true;ui()}
+function pvEnd(){pv=null;$('pvB').hidden=true;$('mB').hidden=false}
+$('pvN').onclick=()=>{goBack()};
+$('pvO').onclick=()=>{const q=pv;if(!q)return;pvEnd();takeParc(q.n,q.p);ui()};
+function dropTrip(){parc=null;try{if(!demo)localStorage.removeItem('prf_parc')}catch(e){}setGoal(null);hl=[0,null];tripUi();ui()}
+/* annuler le trajet en cours : le départ et les pas restent mémorisés */
+async function cancelTrip(){const q=await ask('Annuler le trajet « '+parc.n+' » ?\nVotre point de départ et vos pas restent mémorisés.',[['a','Annuler ce trajet','red',/annul|oui/],['c','Choisir un autre trajet','',/autre|choisir/],['d','Me ramener au départ','',/départ|ramen/],[false,'Continuer ce trajet','go',/continu|non/]]);if(q==='a'){dropTrip();say('Trajet annulé.',1);toast('Trajet annulé. Le départ reste mémorisé.')}else if(q==='c'){dropTrip();go('parcours')}else if(q==='d'){dropTrip();setGoal({t:'depart'});go('home');say('Je vous ramène au départ.',1)}}
+function tripUi(){const on=!!parc;$('pC').hidden=!on;if(on){$('pCT').textContent=(goal&&goal.t==='parcours'?'Trajet en cours : ':'Trajet gardé : ')+parc.n;$('pCV').textContent=goal&&goal.t==='parcours'?'Voir sur la carte':'Revoir ce trajet'}}
+$('pCA').onclick=()=>cancelTrip();$('pCV').onclick=()=>{if(!parc)return;if(goal&&goal.t==='parcours'){go('carte');mapAt()}else pvShow(parc.n,parc.p)};
+
 document.addEventListener('click',e=>{if(e.target.closest('[data-home]'))go('home')});
 
 /* forêts */
@@ -926,20 +945,20 @@ $('fO').onclick=async()=>{const p=me||dep||place,m=$('fM');m.dataset.k=1;if(!p||
 
 /* parcours */
 let pH=null,pZ=null,pLst=[],pBk=[];
-function openP(){const h=fHere||(me?{lat:me.lat,lon:me.lon,n:''}:null);fHere=null;pH=h;pZ=null;$('pL').innerHTML=$('pB').innerHTML='';$('pM').textContent='';$('pW').textContent=h?h.n?'Autour de : '+h.n+'.':'Autour de votre position.':'Position inconnue : touchez « Démarrer » sur la boussole, ou choisissez une forêt dans la liste.';$('pF').disabled=!me||!!(h&&h.n);$('pR').hidden=!!demo;$('pD').hidden=!demo;if(parc&&!demo)$('pM').textContent='Parcours gardé : '+parc.n+'.'}
+function openP(){const h=fHere||(me?{lat:me.lat,lon:me.lon,n:''}:null);fHere=null;pH=h;pZ=null;$('pL').innerHTML=$('pB').innerHTML='';$('pM').textContent='';$('pW').textContent=h?h.n?'Autour de : '+h.n+'.':'Autour de votre position.':'Position inconnue : touchez « Démarrer » sur la boussole, ou choisissez une forêt dans la liste.';$('pF').disabled=!me||!!(h&&h.n);$('pR').hidden=!!demo;$('pD').hidden=!demo;tripUi()}
 async function zoneFor(h){if(demo||(zone&&inB(zone.b,h,900)))return zone;for(const x of load('prf_zones',[]))if(inB(x.b,h,900)){const z=await kGet(x.id);if(z)return z}return getZone(h.lat,h.lon,3600,h.n,t=>$('pM').textContent=t)}
 $('pK').onclick=async e=>{const b=e.target.closest('button');if(!b)return;if(!pH){$('pM').textContent='Il faut une position ou une forêt choisie.';return}if(inClaude&&!demo){$('pM').textContent='Le lien Claude bloque les cartes. Utilisez le fichier, ou la démonstration.';return}chip('pK',b);b.disabled=true;const H=pH,z=await zoneFor(H);b.disabled=false;if(!z){$('pM').textContent='Les serveurs de cartes ne répondent pas. Réessayez dans quelques minutes, ou partez librement.';return}
  if(z!==zone){if(walk&&me&&zone){const o=O;setOrigin({lat:z.c[0],lon:z.c[1]});const g=buildGraph(z.w,z.fix);pBk=loops(g,H.lat,H.lon,+b.dataset.k);O=o}else{useZone(z);pBk=loops(graph,H.lat,H.lon,+b.dataset.k);tick()}}else pBk=loops(graph,H.lat,H.lon,+b.dataset.k);
  $('pM').textContent=pBk.length?'':'Pas de boucle de cette longueur ici. Essayez une autre distance.';$('pB').innerHTML=pBk.map((o,i)=>`<li class="row" style="align-items:center"><span><b>Boucle ${parD(o.dir)}, ${fd(o.len)}</b><small>${ft(o.len/1000/3.8)} de marche, ${Math.round(o.wood*100)} % de chemins${o.rep>.12?', '+Math.round(o.rep*100)+' % en aller-retour':''}</small></span><button class="go" data-i="${i}" style="flex:0 0 auto">Choisir</button></li>`).join('')};
-$('pB').onclick=e=>{const b=e.target.closest('button');if(b){const o=pBk[+b.dataset.i];takeParc('boucle de '+fd(o.len)+' '+parD(o.dir),o.p)}};
+$('pB').onclick=e=>{const b=e.target.closest('button');if(b){const o=pBk[+b.dataset.i];pvShow('boucle de '+fd(o.len)+' '+parD(o.dir),o.p)}};
 const COL={red:'#e33',blue:'#39f',green:'#3c6',yellow:'#fd3',white:'#fff',black:'#111',orange:'#f93',purple:'#a5f',brown:'#a63'};
 $('pR').onclick=async()=>{const h=pH,m=$('pM');if(!h){m.textContent='Il faut une position ou une forêt choisie.';return}if(inClaude){m.textContent='Le lien Claude bloque les cartes. Utilisez le fichier de l’application.';return}$('pR').disabled=true;m.textContent='Recherche des promenades balisées…';
  try{const e=await over(`[out:json][timeout:60];relation(around:4500,${h.lat.toFixed(2)},${h.lon.toFixed(2)})[route~"^(hiking|foot)$"];out tags 90;`,t=>m.textContent=t);
   pLst=e.map(x=>({id:x.id,t:x.tags||{}})).map(x=>({...x,n:(x.t.name||x.t.ref||'Promenade '+((x.t['osmc:symbol']||'').split(':')[0]||'balisée')).slice(0,70),gr:/^(i|n|r)wn$/.test(x.t.network||'')&&!/boucle|circ/i.test(x.t.name||''),km:parseFloat(String(x.t.distance||'').replace(',','.'))||null})).sort((a,b)=>a.gr-b.gr||(a.km||99)-(b.km||99));
   m.textContent=pLst.length?'':'Aucune promenade balisée connue ici. Essayez une boucle créée pour vous.';$('pL').innerHTML=pLst.map((x,i)=>{const c=COL[(x.t['osmc:symbol']||'').split(':')[0]]||COL[x.t.colour]||(/^#[0-9a-f]{3,6}$/i.test(x.t.colour||'')?x.t.colour:'#888');return`<li class="row" style="align-items:center;flex-wrap:nowrap"><i style="flex:0 0 16px;height:30px;border-radius:3px;background:${c}"></i><span><b>${esc(x.n)}</b><small>${x.km?fd(x.km*1000):'longueur à voir'}${x.gr?' · grande randonnée':''}</small></span><button data-i="${i}" style="flex:0 0 auto">Choisir</button></li>`}).join('')}catch(e){m.textContent='Les serveurs de cartes ne répondent pas. Réessayez, ou demandez une boucle créée pour vous.'}$('pR').disabled=false};
 $('pL').onclick=async e=>{const b=e.target.closest('button');if(!b)return;const x=pLst[+b.dataset.i],m=$('pM');b.disabled=true;m.textContent='Réception du tracé…';$('parcours').scrollTop=0;
- try{const r=(await over(`[out:json][timeout:60];relation(${x.id});out geom;`))[0],p=stitch((r.members||[]).filter(w=>w.type==='way'&&w.geometry).map(w=>w.geometry.filter(Boolean).map(q=>r5([q.lat,q.lon]))));if(p.length<2)throw 0;m.textContent='';takeParc(x.n,p)}catch(e){m.textContent='Tracé indisponible pour cette promenade.'}b.disabled=false};
-$('pF').onclick=async()=>{if(walk&&!await ask('Une promenade est déjà en cours. Repartir d’ici avec un nouveau départ ?',[[true,'Nouveau départ','go'],[false,'Non']]))return;if(begin()){go('home');say('Promenade libre. Je mémorise votre départ et vos pas.',1)}else $('pM').textContent='Attendez la position GPS, puis recommencez.'};
+ try{const r=(await over(`[out:json][timeout:60];relation(${x.id});out geom;`))[0],p=stitch((r.members||[]).filter(w=>w.type==='way'&&w.geometry).map(w=>w.geometry.filter(Boolean).map(q=>r5([q.lat,q.lon]))));if(p.length<2)throw 0;m.textContent='';pvShow(x.n,p)}catch(e){m.textContent='Tracé indisponible pour cette promenade.'}b.disabled=false};
+$('pF').onclick=async()=>{if(walk&&!await ask('Une promenade est déjà en cours. Repartir d’ici avec un nouveau départ ?',[[true,'Nouveau départ','go'],[false,'Non']]))return;if(parc)dropTrip();if(begin()){go('home');say('Promenade libre. Je mémorise votre départ et vos pas.',1)}else $('pM').textContent='Attendez la position GPS, puis recommencez.'};
 
 /* secours */
 const NUM={BE:[['112','Pompiers et ambulance'],['101','Police'],['1733','Médecin de garde'],['070245245','Centre antipoisons']],FR:[['112','Toutes les urgences'],['15','SAMU, urgence médicale'],['18','Pompiers'],['17','Police, gendarmerie'],['114','Par SMS, pour sourds et malentendants']],ES:[['112','Toutes les urgences'],['062','Guardia Civil, secours en montagne'],['061','Urgence médicale (selon la région)'],['091','Policía Nacional']]};
@@ -989,13 +1008,13 @@ function ui(){const now=new Date(),n=+now;
  const i=toT>n?{a:0,g:1,t:toast.t,s:''}:instr();for(const[t,s,p]of[['insT','insS','insP'],['cT','cS','cP']]){txt(t,i.t);txt(s,i.s);$(p).setAttribute('d',icon(i.a));$(p).setAttribute('fill',i.g?'#4be37f':'#4db2ff')}
  const B=$('blue');if(B)B.classList.toggle('flash',!!i.f);
  if(walk&&toT<n&&!asking){if(i.near&&i.near.turn)say('Dans '+(i.near.d>=30?40:20)+' mètres, '+tword(i.near.turn).toLowerCase());else if(i.f)say(i.t)}
- const M=$('main');txt('main',demo?goal&&goal.t==='depart'?'Arrêter le guidage':'Ramène-moi au départ':!started?walk?'Reprendre':'Démarrer':noGPS()?'Réessayer':!walk?'Je pars d’ici':goal?'Arrêter le guidage':'Ramène-moi au départ');M.disabled=started&&!demo&&!me&&!noGPS();cls('main',goal?'yel':'go');
+ const M=$('main');txt('main',demo?goal&&goal.t==='depart'?'Arrêter le guidage':'Ramène-moi au départ':!started?walk?'Reprendre':'Démarrer':noGPS()?'Réessayer':!walk?'Je pars d’ici':goal?goal.t==='parcours'?'Annuler le trajet':'Arrêter le guidage':'Ramène-moi au départ');txt('piT',toT>n?toast.t:TZ[tz]);M.disabled=started&&!demo&&!me&&!noGPS();cls('main',goal?'yel':'go');
  txt('sec',demo?'Quitter démo':walk&&started?'Terminer':inClaude?'Télécharger':'Démo');{const h=started&&!walk&&!demo;if(h)$('sec').dataset.h=1;else delete $('sec').dataset.h}
  txt('s1',walk?fd(walk.km):'0 m');txt('s2',walk?ft((n-walk.t)/36e5):'0 min');txt('s3',me&&dep?fd(me.dd):'—');const nt=night();txt('s4',dark&&nt?'il fait nuit':hm(nt));
  const S={lampe:lampOn,voix:set.voix,pause:!!pause,d3:!set.plat&&!!G3,camera:false,ml:sos.on&&sos.ch==='light',ms:sos.on&&sos.ch==='sound'};for(const k in S)for(const e of document.querySelectorAll(`[data-b=${k}]`)){if(e.classList.contains('on')!==S[k]){e.classList.toggle('on',S[k]);e.setAttribute('aria-pressed',S[k])}}
  if(view==='position'){txt('oR',me?w.r:'Position inconnue');txt('oA',w.a);txt('oV',w.v);txt('oC',me?coord(me):'—');txt('oD',me?dms(me.lat,'N','S')+'  '+dms(me.lon,'E','O'):'');txt('oE',me?`Précision : ${Math.round(me.acc||0)} m`+(me.alt!=null?`. Altitude : ${Math.round(me.alt)} m`:'')+(me.pas?'. Position estimée par la boussole et vos pas.':'.'):'');sms($('oS'))}
  if(view==='secours')liveS();if(view==='reglages')liveR();
- if(view==='carte'){const o=goal?route?`<b>${esc(goalName())}</b> : ${fd(route.len+route.off)} à pied${route.src==='trace'?', par votre trace':''}`:`<b>${esc(goalName())}</b> : ${fd(me&&me.gd)} en ligne droite`:dep?`Départ à ${fd(me&&me.dd)}. Aucun guidage en cours.`:'Appuyez longtemps sur la carte pour choisir une destination.';const h=`${me?esc(coord(me))+' · '+esc(w.a):'Position inconnue'}<br>${o}`;if($('mX').dataset.h!==h){$('mX').dataset.h=h;$('mX').innerHTML=h}txt('mG',goal?'Arrêter':'Ramène-moi');$('mR').classList.toggle('on',mv.f);txt('mA',mv.src||'')}
+ if(view==='carte'){const o=goal?route?`<b>${esc(goalName())}</b> : ${fd(route.len+route.off)} à pied${route.src==='trace'?', par votre trace':''}`:`<b>${esc(goalName())}</b> : ${fd(me&&me.gd)} en ligne droite`:dep?`Départ à ${fd(me&&me.dd)}. Aucun guidage en cours.`:'Appuyez longtemps sur la carte pour choisir une destination.';const h=`${me?esc(coord(me))+' · '+esc(w.a):'Position inconnue'}<br>${o}`,h2=pv?`<b>${esc(pv.n)}</b><br>${fd(pv.len)}, environ ${ft(pv.len/1000/3.8)} de marche${me?', début à '+fd(gd(me.lat,me.lon,...pv.p[0])):''}. Voulez-vous ce trajet ?`:toT>n?esc(toast.t):h;if($('mX').dataset.h!==h2){$('mX').dataset.h=h2;$('mX').innerHTML=h2}txt('mG',goal?goal.t==='parcours'?'Annuler le trajet':'Arrêter':'Ramène-moi');$('mR').classList.toggle('on',mv.f);txt('mA',mv.src||'')}
  if(view==='camera'){txt('camL',lampOn?'Lampe oui':'Lampe non');txt('camR',set.rose?'Rose oui':'Rose non')}
  fan()}
 
@@ -1101,7 +1120,8 @@ function drawMap(){const[w,h]=size(mc,mx),cx=mx;if(mv.f&&me){mv.la=me.lat;mv.lo=
  if(graph&&O&&k>.05){const m=w/k*.75+h/k*.75,c=xy(mv.la,mv.lo);for(const ps of bg?[1]:[0,1]){for(const e of graph.E){const a=graph.N[e.a];if(Math.abs(a[0]-c[0])>m||Math.abs(a[1]-c[1])>m)continue;const p=isPath(e.k);cx.strokeStyle=bg?p?'#b3541e99':'#0000':ps?p?'#d9b67a':'#eee6cf':'#0c1a12';if(bg&&!p)continue;cx.lineWidth=(p?Math.max(1.5,2*k):Math.max(3,6*k))+(ps||bg?0:3);cx.beginPath();cx.moveTo(...G(a));cx.lineTo(...G(graph.N[e.b]));cx.stroke()}}}
  const line=(P,c,l,d)=>{cx.strokeStyle=c;cx.lineWidth=l;cx.setLineDash(d||[]);cx.beginPath();P.forEach((q,i)=>i?cx.lineTo(...q):cx.moveTo(...q));cx.stroke();cx.setLineDash([])};
  if(k<.03||bg&&k<.1||!graph)for(const f of FOR){const q=T(f[3],f[4]);if(q[0]<-20||q[0]>w+20||q[1]<-20||q[1]>h+20)continue;cx.fillStyle=f[5]>2?'#ffd23f':'#8fe0a4';cx.strokeStyle='#04210f';cx.lineWidth=1.5;cx.beginPath();cx.moveTo(q[0],q[1]-9);cx.lineTo(q[0]+7,q[1]+5);cx.lineTo(q[0]-7,q[1]+5);cx.closePath();cx.fill();cx.stroke();if(k>.0025){cx.font='600 13px system-ui';cx.textAlign='center';cx.lineWidth=4;cx.strokeStyle='#0c1a12';cx.strokeText(f[1],q[0],q[1]+19);cx.fillStyle='#fff';cx.fillText(f[1],q[0],q[1]+19)}}
- if(parc&&O){const P=parc.p.map(a=>T(a[0],a[1]));line(P,'#fff',8);line(P,'#e0529c',5)}
+ if(pv){const P=pv.p.map(a=>T(a[0],a[1]));line(P,'#fff',9);line(P,'#e0529c',6);let acc=0;for(let i=1;i<P.length;i++){const l=Math.hypot(P[i][0]-P[i-1][0],P[i][1]-P[i-1][1]);acc+=l;if(acc>38){acc=0;tri(cx,P[i][0],P[i][1],Math.atan2(P[i][0]-P[i-1][0],P[i-1][1]-P[i][1]),8,'#fff')}}pinI(cx,P[0][0],P[0][1],'#e0529c','1')}
+ if(parc&&O&&!pv){const P=parc.p.map(a=>T(a[0],a[1]));line(P,'#fff',8);line(P,'#e0529c',5)}
  if(trail.length>1){const P=trail.map(a=>T(a[0],a[1]));line(P,'#231a00',6);line(P,'#ffd23f',3.5,[2,7])}
  if(route&&me&&me.p){const P=route.P.map(G);line([G(me.p),P[0]],'#4db2ff',4,[3,8]);line(P,'#fff',9);line(P,'#1f8fe8',6);for(let d=14;d<Math.min(route.len,4000);d+=Math.max(14,36/k)){const a=G(at(route,d-1)),b=G(at(route,d+1));tri(cx,b[0],b[1],Math.atan2(b[0]-a[0],a[1]-b[1]),8,'#fff')}}
  else if(me&&me.gp&&goal)line([G(me.p),G(me.gp)],'#4be37f',4,[10,8]);
@@ -1176,6 +1196,7 @@ function startAll(){started=true;t0=Date.now();audio();startGPS();startOri();wak
 $('main').onclick=async()=>{if(demo){setGoal(goal&&goal.t==='depart'?null:{t:'depart'});return}
  if(!started){startAll();return}if(noGPS()){if(watch!==null){navigator.geolocation.clearWatch(watch);watch=null}startGPS();return}
  if(!walk){if(begin())say('Départ mémorisé. Bonne promenade.',1);return}
+ if(goal&&goal.t==='parcours'&&parc){cancelTrip();return}
  if(goal){setGoal(null);say('Guidage arrêté.',1);return}setGoal({t:'depart'});say('Je vous ramène au départ.',1)};
 $('mG').onclick=()=>$('main').click();
 $('sec').onclick=()=>{audio();if(demo)stopDemo();else if(walk&&started)finish();else if(inClaude)getApp();else startDemo()};
