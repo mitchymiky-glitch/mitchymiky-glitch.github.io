@@ -160,7 +160,7 @@ input[type=number]{flex:1;min-width:0;background:#0f1428;color:var(--tx);border:
 .wpl{margin-top:14px;text-align:center}
 @media (max-width:340px){.wd{grid-template-columns:50px 24px 1fr 56px}}
 /* bouton « Mettre à jour » et son panneau */
-#updb{position:fixed;right:12px;bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:30;display:flex;align-items:center;gap:9px;min-height:50px;padding:6px 16px 6px 12px;border-radius:26px;background:#1d2646;border:1px solid #3a4778;color:var(--tx);text-align:left;line-height:1.15;box-shadow:0 4px 18px rgba(0,0,0,.5)}
+#updb{position:fixed;right:34px;bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:30;display:flex;align-items:center;gap:9px;min-height:50px;padding:6px 16px 6px 12px;border-radius:26px;background:#1d2646;border:1px solid #3a4778;color:var(--tx);text-align:left;line-height:1.15;box-shadow:0 4px 18px rgba(0,0,0,.5)}
 #updb .updt{display:flex;flex-direction:column;align-items:flex-start}
 #updb b{font-size:14px}
 #updb small{font-size:11px;color:var(--mu)}
@@ -183,12 +183,32 @@ input[type=number]{flex:1;min-width:0;background:#0f1428;color:var(--tx);border:
 .upr small b{display:inline;font-size:inherit;color:var(--tx)}
 .upr.ok small{color:#c9d3ee}
 .upr.ko small{color:#f0b3b3}
+.wch{display:inline-flex;max-width:100%}
+.wchips .wch button:first-child{border-top-right-radius:0;border-bottom-right-radius:0}
+.wchips .wch .wdel{border-top-left-radius:0;border-bottom-left-radius:0;border-left:1px solid #0b1020;padding-left:12px;padding-right:12px;color:#f0b3b3}
+#rvsvg{scroll-margin-top:70px}
+.lcoin{position:fixed;bottom:env(safe-area-inset-bottom,0px);width:32px;height:52px;min-height:0;padding:0;border:0;background:none;z-index:31;display:flex;align-items:center;-webkit-tap-highlight-color:transparent}
+#tR{left:0;justify-content:flex-start}
+#tA{right:0;justify-content:flex-end}
+.lcoin svg{width:27px;height:27px;flex:none}
+.lcoin:disabled{opacity:.35}
+body.im header,body.im #updb,body.im #ups,body.im #mx-backup-btn{display:none!important}
+body.im main{padding-bottom:24px}
+.rvp .rvgp b{font-size:inherit}
+#upa section{background:#0b1020;border-radius:12px;padding:10px 12px;margin-top:8px}
+#upa h3{margin:0 0 4px;font-size:15px;color:var(--ac)}
+#upa .wnote{margin:6px 0 0}
+.upx{display:flex;justify-content:space-between;gap:10px;padding:5px 0;border-top:1px solid #1c2442;font-size:13px;line-height:1.4;color:var(--mu)}
+.upx>span:first-child{flex:0 0 auto}
+.upx>span:last-child{text-align:right;min-width:0;overflow-wrap:anywhere}
+.upx b{color:var(--tx)}
+#upsrc{margin-top:10px}
 .upv{font-size:13.5px;margin:0 0 6px;color:var(--tx)}
 .upv:empty{display:none}
 .upn{font-size:12.5px;color:var(--mu);line-height:1.45;margin:10px 0 0}
 .upn:empty{display:none}
 /* rose des vents */
-#rvsvg{display:block;width:100%;max-width:440px;height:auto;margin:6px auto 4px;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+#rvsvg{display:block;width:calc(100% + 56px);max-width:none;height:auto;margin:6px -28px 4px;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 #rvsvg text{text-anchor:middle;dominant-baseline:central;font-family:system-ui,-apple-system,Roboto,Arial,sans-serif;pointer-events:none}
 #rvl text{paint-order:stroke;stroke:#0f1428;stroke-width:3px;stroke-linejoin:round}
 .rvn{cursor:pointer;outline:none}
@@ -242,6 +262,7 @@ input[type=number]{flex:1;min-width:0;background:#0f1428;color:var(--tx);border:
 <div id="wmsg" class="wmsg" aria-live="polite"></div>
 <div id="wrec"></div>
 <div id="wsg"></div>
+<button id="wrv" type="button" style="width:100%;min-height:44px;margin-top:10px"></button>
 <div id="wbul"></div>
 </div>
 
@@ -258,7 +279,7 @@ input[type=number]{flex:1;min-width:0;background:#0f1428;color:var(--tx);border:
 <div class="card" id="rv">
 <div class="kick">Nord vrai · nord magnétique</div><div class="ttl" id="rvtt">Rose des vents</div>
 <p class="rvbig" id="rvbig"></p>
-<svg id="rvsvg" viewBox="-208 -208 416 416" role="group" aria-label="Rose des vents : nord vrai en jaune, nord magnétique en rouge">
+<svg id="rvsvg" viewBox="-200 -208 400 409" role="group" aria-label="Rose des vents : nord vrai en jaune, nord magnétique en rouge">
 <g id="rvrot"><g id="rvs"></g><g id="rvd"></g><g id="rvl"></g></g>
 <g id="rvfix" style="display:none"><path d="M-11 -207L11 -207L0 -189Z" fill="#fff" stroke="#0b1020" stroke-width="1.5" stroke-linejoin="round"/></g>
 </svg>
@@ -424,11 +445,14 @@ input[type=number]{flex:1;min-width:0;background:#0f1428;color:var(--tx);border:
 <li><b>Étoiles filantes</b> : essaims principaux du calendrier de l’IMO (période, pic, taux, radiant). La hauteur du radiant se calcule avec la latitude (90° − |latitude − déclinaison|), la Lune et le Soleil avec les formules de la page, à 2 h solaires la nuit du pic.</li>
 </ul><p class="wnote" style="margin-top:8px">Version de cette page : <b id="ver">—</b></p><div id="err"></div></div>
 </main>
+<button id="tR" class="lcoin" type="button" aria-label="Réduire : quitter l’affichage complet"><svg viewBox="0 0 48 48" aria-hidden="true"><g transform="rotate(225 24 24)" stroke-linejoin="round"><path d="M24 3 39 42 24 36.5 9 42Z" fill="none" stroke="#04080c" stroke-opacity=".9" stroke-width="5.5"/><path d="M24 3 9 42 24 36.5Z" fill="#ff6a5e"/><path d="M24 3 39 42 24 36.5Z" fill="#c9211a"/><path d="M24 3 39 42 24 36.5 9 42Z" fill="none" stroke="#ffd9d5" stroke-width="1.6"/></g></svg></button>
+<button id="tA" class="lcoin" type="button" aria-label="Agrandir : affichage complet"><svg viewBox="0 0 48 48" aria-hidden="true"><g transform="rotate(45 24 24)" stroke-linejoin="round"><path d="M24 3 39 42 24 36.5 9 42Z" fill="none" stroke="#04080c" stroke-opacity=".9" stroke-width="5.5"/><path d="M24 3 9 42 24 36.5Z" fill="#4dffa0"/><path d="M24 3 39 42 24 36.5Z" fill="#12a457"/><path d="M24 3 39 42 24 36.5 9 42Z" fill="none" stroke="#d9ffe9" stroke-width="1.6"/></g></svg></button>
 <button id="updb" type="button"><span id="updi" aria-hidden="true">🔄</span><span class="updt"><b>Mettre à jour</b><small id="upds">relevés figés · touche ici</small></span></button>
 <aside id="ups" role="dialog" aria-labelledby="upt" hidden>
 <div class="uph"><b id="upt">Mise à jour</b><button id="upc" type="button" aria-label="Fermer">✕</button></div>
 <p id="upv" class="upv" aria-live="polite"></p>
-<div id="upl" role="status" aria-live="polite"></div>
+<div id="upa"></div>
+<details id="upsrc"><summary>Détail des sources</summary><div id="upl" role="status" aria-live="polite"></div></details>
 <p id="upn" class="upn"></p>
 </aside>
 <script>
@@ -1050,7 +1074,7 @@ function drawSystem(S){
  c.font='600 10.5px system-ui,Arial';c.lineWidth=3.5;c.strokeText('un quart du disque',14,cy+98);c.fillText('un quart du disque',14,cy+98);
  c.textAlign='center';c.font='600 14px system-ui,Arial';
  c.fillStyle='#8fc2ff';c.fillText('Terre ↺',cx,cy+er+18);
- const near=S.D<22||S.D>338;c.fillStyle='#f3d98b';c.fillText('Lune',near?mx:mx-Math.cos(a)*(mr+22),near?my-mr-8:my+Math.sin(a)*(mr+22)+5);
+ const near=S.D<22||S.D>338;c.fillStyle='#f3d98b';{const bas=S.D>130&&S.D<230;if(bas)c.fillText('Lune',mx,S.D>200?my-mr-8:my+mr+20);else c.fillText('Lune',near?mx:mx-Math.cos(a)*(mr+22),near?my-mr-8:my+Math.sin(a)*(mr+22)+5)}
  const sl=AS.subLunar(cur),e=$('ear').getContext('2d');e.clearRect(0,0,240,240);e.drawImage(offc(globeImg(160,sl.lat,sl.lon,ss.lat,ls).img),0,0,240,240);
  $('eh').textContent=fr((1+Math.cos(S.psi*RD))/2*100,0)+' % éclairée'}
 // ----- globe « <lieu> en temps réel » : centré sur le lieu courant -----
@@ -2302,8 +2326,9 @@ function wxDraw(){
 // ----- liste de résultats (homonymes : pays + région) -----
 function wxRec(){
  const e=$('wrec');if(!e)return;
- e.innerHTML=WXV.rec.length?'<div class="wchips">'+WXV.rec.map((p,i)=>{const dup=WXV.rec.some((x,j)=>j!==i&&x.n===p.n),r=dup?(p.a1||p.co||''):'';return'<button data-i="'+i+'">'+wxFlag(p.cc)+' '+wxEsc(p.n)+(r?' · '+wxEsc(r):'')+'</button>'}).join('')+'</div>':'';
- e.querySelectorAll('button').forEach(b=>b.onclick=()=>wxPick(WXV.rec[+b.dataset.i]))}
+ e.innerHTML=WXV.rec.length?'<div class="wchips">'+WXV.rec.map((p,i)=>{const dup=WXV.rec.some((x,j)=>j!==i&&x.n===p.n),r=dup?(p.a1||p.co||''):'';return'<span class="wch"><button data-i="'+i+'">'+wxFlag(p.cc)+' '+wxEsc(p.n)+(r?' · '+wxEsc(r):'')+'</button><button class="wdel" data-d="'+i+'" aria-label="Effacer '+wxEsc(p.n)+'">✕</button></span>'}).join('')+'</div>':'';
+ e.querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>wxPick(WXV.rec[+b.dataset.i]));
+ e.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{WXV.rec.splice(+b.dataset.d,1);wxLS.set('lunaris.wx.rec',WXV.rec);wxRec()})}
 function wxRemember(p){
  const k=wxKey(p),a=[p].concat(WXV.rec.filter(x=>wxKey(x)!==k)).slice(0,6);WXV.rec=a;wxLS.set('lunaris.wx.rec',a)}
 function wxList(){
@@ -2889,7 +2914,7 @@ const rvMag=b=>rvA(b-RV.D);                   // cap vrai (carte) → cap à lir
 const rvVrai=b=>rvA(b+RV.D);                  // cap lu sur la boussole → cap vrai (carte)
 const rvP=(b,r)=>{const a=b*Math.PI/180;return[+(r*Math.sin(a)).toFixed(1),+(-r*Math.cos(a)).toFixed(1)]}; // cap (° depuis le haut, sens horaire) + rayon → x, y
 const RVD0=[];
-const RVCOL=['#4be08a','#ff7ad9','#ffa53d','#b48cff','#3fe0e0','#ffffff'];
+const RVCOL=['#4be08a','#ff7ad9','#ffa53d','#b48cff','#c6f135','#ffffff'];
 // n’écrit dans la page que si le texte a changé (sinon une touche en cours sur la liste pourrait se perdre à chaque redessin)
 function rvSet(id,h){if(RV.c[id]===h)return;const e=$(id);if(e){e.innerHTML=h;RV.c[id]=h}}
 // fond fixe : cercles, graduations tous les 5°, étoile à 16 branches
@@ -2997,32 +3022,55 @@ function rvFrom(){
 // cap de départ (grand cercle) et distance
 function rvTo(o,p){const r=Math.PI/180,a=o.la*r,b=p.la*r,d=(p.lo-o.lo)*r;
  return{b:rvA(Math.atan2(Math.sin(d)*Math.cos(b),Math.cos(a)*Math.sin(b)-Math.sin(a)*Math.cos(b)*Math.cos(d))/r),d:hav(o.la,o.lo,p.la,p.lo)}}
+// lieu de référence des écarts : Liège, sinon le premier de mes lieux
+const rvRef=()=>RV.pl.find(p=>/^$/.test(p.n))||RV.pl[0];
+function rvGap(o,p,t){const f=rvRef();if(!f||p===f)return'';const z=rvTo(f,p),x=rvTo(o,f),e=Math.round(((t.b-x.b+540)%360)-180);if(rvOn(o,x)&&!rvOn(o,t))return'Vu de '+wxEsc(f.n)+' : <b>'+fr(rvA(z.b),0)+'°</b> par rapport au nord';
+ return'Vu de '+wxEsc(f.n)+' : <b>'+fr(z.b,0)+'°</b> '+wxDir(z.b)+' · '+rvKm(z.d)+(rvOn(o,t)||rvOn(o,x)?'':'<br>Écart avec '+(/^[AEIOUYÉÈ]/i.test(f.n)?'l’aiguille d’':'l’aiguille de ')+wxEsc(f.n)+' : <b>'+Math.abs(e)+'°</b> vers la '+(e>0?'droite':'gauche'))}
 const rvKm=d=>d<1?fr(Math.round(d*100)*10)+' m':d<100?fr(d,1)+' km':fr(Math.round(d))+' km';
 const rvOn=(o,t)=>t.d<(o.gps?.15:.3); // sur place : pas de direction
+// couleur propre à chaque lieu : elle ne change pas quand on en retire un autre
+function rvCols(){const u=new Set();RV.pl.forEach(p=>{if(!(p.c>=0&&p.c<6)||u.has(p.c)){p.c=[0,1,2,3,4,5].find(c=>!u.has(c)&&!RV.pl.some(x=>x!==p&&x.c===c));if(p.c==null)p.c=0}u.add(p.c)})}
+// longs triangles en relief (deux faces, éclairées depuis le haut à gauche de l’écran), nom écrit dedans ;
+// lieux presque dans la même direction : triangles côte à côte, parallèles à leur vrai cap
 function rvArrows(){
- const o=rvFrom();let h='';
- RV.pl.forEach((p,i)=>{const t=rvTo(o,p),c=RVCOL[i%6];if(rvOn(o,t))return;
-  h+='<g class="rvfl" data-n="'+wxEsc(p.n)+'" transform="rotate('+t.b.toFixed(1)+')"><path d="M0 -12V-142" stroke="#0b1020" stroke-width="11" stroke-linecap="round"/><path d="M0 -12V-142" stroke="'+c+'" stroke-width="6" stroke-linecap="round"/><path d="M0 -180L-16 -140L0 -149L16 -140Z" fill="'+c+'" stroke="#0b1020" stroke-width="2.5" stroke-linejoin="round"/></g>'});
- return h}
+ const o=rvFrom(),A=RV.pl.map(p=>({p,t:rvTo(o,p),x:0,w:17})).filter(a=>!rvOn(o,a.t)).sort((a,b)=>a.t.b-b.t.b),n=A.length;rvCols();
+ if(n>1){let s=0,g=-1;A.forEach((a,i)=>{const d=rvA(A[(i+1)%n].t.b-a.t.b);if(d>g){g=d;s=(i+1)%n}}); // on commence après le plus grand vide
+  const Q=A.slice(s).concat(A.slice(0,s));let G=[Q[0]];
+  const end=()=>G.forEach((a,i)=>{a.w=[17,17,16,15,14,12.5,11.5][G.length];a.x=(i-(G.length-1)/2)*(2*a.w+1)});
+  for(let i=1;i<n;i++){if(rvA(Q[i].t.b-Q[i-1].t.b)<38)G.push(Q[i]);else{end();G=[Q[i]]}}end()}
+ return A.map(a=>{const c=RVCOL[a.p.c],N=a.p.n.length>18?a.p.n.slice(0,17).trim()+'…':a.p.n,w=a.w,fs=Math.min(w*.85,84/(N.length*.57)),L=N.length*.57*fs,y=-Math.round(Math.sqrt(180*180-a.x*a.x)),T='M'+(-w)+' -10L0 '+y+'L'+w+' -10Z';
+  return'<g class="rvfl" data-n="'+wxEsc(a.p.n)+'" data-b="'+a.t.b.toFixed(1)+'" data-c="'+c+'" transform="rotate('+a.t.b.toFixed(1)+') translate('+a.x.toFixed(1)+' 0)"><path class="rvsh" d="'+T+'" fill="#000" stroke="#000" stroke-width="3" stroke-linejoin="round" opacity=".45"/><path d="'+T+'" fill="'+c+'" stroke="#0b1020" stroke-width="3" stroke-linejoin="round"/>'+
+   '<path class="rvg" d="M'+(-w)+' -10L0 '+y+'L0 -10Z" fill="'+c+'"/><path class="rvdr" d="M'+w+' -10L0 '+y+'L0 -10Z" fill="'+c+'"/><path d="M0 -10V'+y+'" stroke="#fff" stroke-width=".9" opacity=".55"/><g transform="translate(0 '+(-15-L/2).toFixed(1)+')"><text class="rvnm" data-b="'+a.t.b.toFixed(1)+'" font-size="'+fs.toFixed(1)+'" font-weight="800" fill="#0b1020">'+wxEsc(N)+'</text></g>'+
+   '<g transform="translate(0 '+(y+24)+')"><rect x="-6.5" y="-15" width="13" height="30" rx="5" fill="'+c+'" stroke="#0b1020" stroke-width="1.8"/><text class="rvnm" data-b="'+a.t.b.toFixed(1)+'" font-size="11.5" font-weight="800" fill="#0b1020">'+fr(a.t.b,0)+'°</text></g></g>'}).join('')}
+// teinte d’une face : k de -1 (ombre) à 1 (pleine lumière)
+function rvTon(c,k){const v=parseInt(c.slice(1),16),t=k>0?255:0,f=k>0?k*.5:-k*.3;return'rgb('+[v>>16,v>>8&255,v&255].map(x=>Math.round(x+(t-x)*f)).join()+')'}
+// lumière et ombre portée fixes par rapport à l’écran : elles suivent quand la rose tourne
+function rvRelief(h){document.querySelectorAll('#rvd .rvfl').forEach(g=>{const a=rvA(+g.dataset.b-h),r=Math.PI/180,k=Math.cos((a-90+45)*r),q=Math.round(a*2);if(g.dataset.q===''+q)return;g.dataset.q=q;
+  g.querySelector('.rvg').setAttribute('fill',rvTon(g.dataset.c,k));g.querySelector('.rvdr').setAttribute('fill',rvTon(g.dataset.c,-k));
+  const x=4,y=6,cs=Math.cos(a*r),sn=Math.sin(a*r);g.querySelector('.rvsh').setAttribute('transform','translate('+(x*cs+y*sn).toFixed(1)+' '+(-x*sn+y*cs).toFixed(1)+')')})}
 const rvAQ=a=>a<=20?'bon':a<=40?'correct':a<=60?'moyen':a<=80?'médiocre':a<=100?'mauvais':'très mauvais';
 function rvWxTxt(w){
  if(!w||w.T==null)return'';
  return w.e+' <b style="font-size:inherit">'+wxT(w.T)+'</b> '+wxEsc(w.tx)+(w.ws!=null?' · vent '+(w.wd!=null?wxDir(w.wd)+' ':'')+fr(w.ws,0)+' km/h':'')+(w.air?' · air '+wxEsc(w.air):'')+' <span style="white-space:nowrap">('+w.src+', '+wxHM(w.at-3e4,HOME_TZ)+')</span>'}
 function rvList(){
  const el=$('rvpl');if(!el)return;
- const o=rvFrom();RV.Dt=WMM.at(o.la,o.lo,Date.now()).D;
- rvSet('rvpl',RV.pl.length?RV.pl.map((p,i)=>{const t=rvTo(o,p),on=rvOn(o,t),w=RV.w[wxKey(p)],c=RVCOL[i%6];
-  return'<div class="rvp"><svg viewBox="-22 -22 44 44" aria-hidden="true">'+(on?'<circle r="13" fill="none" stroke="'+c+'" stroke-width="4"/><circle r="5" fill="'+c+'"/>':'<g class="rvm" data-b="'+t.b.toFixed(1)+'"><path d="M0 -20L-13 15L0 8L13 15Z" fill="'+c+'"/></g>')+'</svg><div><b>'+wxEsc(p.n)+'</b>'+
+ if(RV.at==='page'){const q=RV.pl.find(x=>hav(x.la,x.lo,LGL.lat,LGL.lon)<1);if(q)RV.at=rvKey(q)}
+ rvCols();const o=rvFrom();RV.Dt=WMM.at(o.la,o.lo,Date.now()).D;
+ rvSet('rvpl',RV.pl.length?RV.pl.map((p,i)=>{const t=rvTo(o,p),on=rvOn(o,t),w=RV.w[wxKey(p)],c=RVCOL[p.c];
+  return'<div class="rvp"><svg viewBox="-22 -22 44 44" aria-hidden="true">'+(on?'<circle r="13" fill="none" stroke="'+c+'" stroke-width="4"/><circle r="5" fill="'+c+'"/>':'<g class="rvm" data-b="'+t.b.toFixed(1)+'"><path d="M0 -21L-8 17H0Z" fill="'+rvTon(c,.7)+'"/><path d="M0 -21L8 17H0Z" fill="'+rvTon(c,-.7)+'"/></g>')+'</svg><div><b>'+wxEsc(p.n)+'</b>'+
    (on?'<small class="rvt">Tu y es : pas de flèche.</small>':'<small class="rvt">'+rvKm(t.d)+' · cap '+fr(t.b,0)+'° '+wxDir(t.b)+'</small><small class="rvu" data-b="'+t.b.toFixed(1)+'"></small>')+
-   '<small>'+(rvWxTxt(w)||(w&&w.err?'météo indisponible : '+wxEsc(w.err):'météo en cours…'))+'</small></div>'+
+   (rvGap(o,p,t)?'<small class="rvgp">'+rvGap(o,p,t)+'</small>':'')+'<small>'+(rvWxTxt(w)||(w&&w.err?'météo indisponible : '+wxEsc(w.err):'météo en cours…'))+'</small></div>'+
    '<div class="rvb"><button data-w="'+i+'">Voir sa météo</button><button data-x="'+i+'">'+(RV.del===i?'Confirmer le retrait':'Retirer')+'</button></div></div>'}).join(''):'<p class="wnote">Aucun lieu pour l’instant : ajoute-en un plus bas, sa flèche apparaîtra sur la rose.</p>');
  const s=$('rvat'),op=(rvGpsOk()?[['gps','📡 Ma position GPS']]:[]).concat(RV.pl.map(p=>[rvKey(p),p.n]),RV.pl.some(p=>hav(p.la,p.lo,LGL.lat,LGL.lon)<1)?[]:[['page',HERE.n+' (lieu de la page)']]);
  const cur0=op.some(x=>x[0]===RV.at)?RV.at:op[0]?op[0][0]:'';
  rvSet('rvat',op.map(x=>'<option value="'+x[0]+'">'+wxEsc(x[1])+'</option>').join(''));if(s&&s.value!==cur0)s.value=cur0;
  rvSet('rvgps',!rvGpsOk()?'Les flèches partent de ce lieu (pas de GPS ici). Dans Chrome, à l’adresse web de LUNARIS, elles partent de ta position GPS.':RV.at!=='gps'?'':RV.gps?'GPS reçu, précis à '+fr(RV.gps.ac,0)+' m.':RV.ge||'En attente du GPS : les flèches partent pour l’instant de '+wxEsc(o.n)+'.');
- const hb=$('rvhere'),full=RV.pl.length>=6;if(hb){hb.textContent=full?'6 lieux au maximum : retire-en un':'Ajouter '+HERE.n+' (lieu de la page)';hb.disabled=full}
+ const hb=$('rvhere'),full=RV.pl.length>=6,wv=$('wrv'),on=RV.pl.find(x=>hav(x.la,x.lo,LGL.lat,LGL.lon)<.3);
+ if(wv){wv.textContent=on?'✅ '+on.n+' est sur la boussole · voir':full?'🧭 Boussole pleine (6 lieux) · en retirer un':'🧭 Ajouter '+HERE.n+' à la boussole';wv.dataset.go=on||full?'1':''}
+ if(hb){hb.textContent=full?'6 lieux au maximum : retire-en un':'Ajouter '+HERE.n+' (lieu de la page)';hb.disabled=full}
  rvRot()}
 function rvRedo(){rvSave();RV.del=-1;drawRose()}
+function rvHere(){const p=WXV.place;rvAdd(Object.assign({},p||{},{n:HERE.n,la:LGL.lat,lo:LGL.lon,cc:HERE.cc,tz:HERE.tz}))}
 function rvAdd(p){
  if(RV.pl.length>=6){$('rvres').textContent='6 lieux au maximum : retire-en un d’abord.';return}
  if(RV.pl.some(x=>hav(x.la,x.lo,p.la,p.lo)<.3)){$('rvres').textContent=p.n+' est déjà dans tes lieux.';return}
@@ -3043,9 +3091,9 @@ async function rvWx1(p,force){
  try{
   let w;
   if(AWX.mcp){const C=await awCur(await awKey(p),force?0:6e5),c=C.currentConditions||{},e=c.extended||{},A=C.currentAirQuality,ic=awIcon(c.iconCode);
-   w={T:awV(c.temperatureValue),tx:String(c.phrase||ic.t),e:ic.e,ws:awV(e.windValue)!=null?e.windValue:awN(e.wind),wd:awWd(e.wind),air:A&&A.category?String(A.category).toLowerCase()+(awV(A.overallPlumeLabsIndex)!=null?' '+Math.round(A.overallPlumeLabsIndex):''):'',src:'AccuWeather'}}
-  else{const q='latitude='+p.la+'&longitude='+p.lo,[j,a]=await Promise.all([getJSON(WXO+'?'+q+'&current=temperature_2m,weather_code,is_day,wind_speed_10m,wind_direction_10m'),getJSON('https://air-quality-api.open-meteo.com/v1/air-quality?'+q+'&current=european_aqi').catch(()=>null)]),c=j.current||{},x=wxC(c.weather_code,c.is_day),n=a&&a.current?a.current.european_aqi:null;
-   w={T:awV(c.temperature_2m),tx:x.t,e:x.e,ws:awV(c.wind_speed_10m),wd:awV(c.wind_direction_10m),air:n!=null?rvAQ(n)+' '+Math.round(n):'',src:'Open-Meteo'}}
+   w={T:awV(c.temperatureValue),tx:String(c.phrase||ic.t),e:ic.e,ws:awV(e.windValue)!=null?e.windValue:awN(e.wind),wd:awWd(e.wind),air:A&&A.category?String(A.category).toLowerCase()+(awV(A.overallPlumeLabsIndex)!=null?' '+Math.round(A.overallPlumeLabsIndex):''):'',src:'AccuWeather',aT:awV(c.realFeelValue),wg:awN(e.gusts),rh:awV(e.humidityValue),pm:awN(e.pressure),cl:awN(e.cloudCover),uv:e.uv?awV(e.uv.value):null}}
+  else{const q='latitude='+p.la+'&longitude='+p.lo,[j,a]=await Promise.all([getJSON(WXO+'?'+q+'&current=temperature_2m,weather_code,is_day,wind_speed_10m,wind_direction_10m,apparent_temperature,wind_gusts_10m,relative_humidity_2m,pressure_msl,cloud_cover,uv_index'),getJSON('https://air-quality-api.open-meteo.com/v1/air-quality?'+q+'&current=european_aqi').catch(()=>null)]),c=j.current||{},x=wxC(c.weather_code,c.is_day),n=a&&a.current?a.current.european_aqi:null;
+   w={T:awV(c.temperature_2m),tx:x.t,e:x.e,ws:awV(c.wind_speed_10m),wd:awV(c.wind_direction_10m),air:n!=null?rvAQ(n)+' '+Math.round(n):'',src:'Open-Meteo',aT:awV(c.apparent_temperature),wg:awV(c.wind_gusts_10m),rh:awV(c.relative_humidity_2m),pm:awV(c.pressure_msl),cl:awV(c.cloud_cover),uv:awV(c.uv_index)}}
   if(w.T==null)throw{parse:1};
   w.at=Date.now();RV.w[k]=w}
  catch(e){if(old&&old.T!=null&&Date.now()-old.at<36e5)return;const y=AWX.mcp?awWhy(e).why:wxWhy(e);RV.w[k]={at:Date.now(),err:AWX.mcp?wxWhyTxt(y,'').replace(/\.$/,''):upWhy(y)}}}
@@ -3053,7 +3101,7 @@ async function rvWx(force){
  if(RV.wb)return RV.wb;
  if(AWX.mcp===undefined&&AWX.ready)await AWX.ready;
  if(AWX.mcp&&!AWX.ok&&!force)return; // une seule fenêtre d’autorisation : on attend que la carte Météo l’ait obtenue
- RV.wb=(async()=>{for(const p of RV.pl.slice()){await rvWx1(p,force);run(rvList)}})().finally(()=>{RV.wb=null});
+ RV.wb=(async()=>{await Promise.all((force?upPlaces():RV.pl.slice()).map(async p=>{await rvWx1(p,force);run(rvList,upAll)}))})().finally(()=>{RV.wb=null});
  return RV.wb}
 // ----- position GPS (seulement hors de l’appli Claude, pour savoir d’où partent les flèches ; rien n’est envoyé ni enregistré) -----
 function rvGps(){
@@ -3069,7 +3117,10 @@ const rvCap=()=>rvA(RV.mag+RV.Dt);
 function rvRot(){
  const g=$('rvrot'),f=$('rvfix'),on=RV.live&&RV.hd!=null;if(!g)return;
  g.setAttribute('transform',on?'rotate('+(-RV.hd).toFixed(1)+')':'');if(f)f.style.display=on?'':'none';
- const h=on?RV.hd:0;document.querySelectorAll('#rvpl .rvm').forEach(e=>e.setAttribute('transform','rotate('+(+e.dataset.b-h).toFixed(1)+')'));
+ const h=on?RV.hd:0;rvRelief(h);
+ // le nom reste toujours à l’endroit, quel que soit le sens de la flèche
+ document.querySelectorAll('#rvd .rvnm').forEach(e=>{const a=rvA(+e.dataset.b-h),f=e.dataset.f,z=a<4||a>356||Math.abs(a-180)<4,v=f&&z?f:a<180?'-90':'90';if(v!==f){e.dataset.f=v;e.setAttribute('transform','rotate('+v+')')}});
+ document.querySelectorAll('#rvpl .rvm').forEach(e=>e.setAttribute('transform','rotate('+(+e.dataset.b-h).toFixed(1)+')'));
  document.querySelectorAll('#rvpl .rvu').forEach(e=>{const d=Math.round(((+e.dataset.b-h+540)%360)-180),x=!on?'':Math.abs(d)<=5?'✅ droit devant toi':'tourne de '+Math.abs(d)+'° vers la '+(d>0?'droite':'gauche');if(e.textContent!==x)e.textContent=x})}
 function rvLoop(t){
  const c=rvCap(),d=((c-RV.hd+540)%360)-180,a=Math.abs(d),dt=Math.min(.1,Math.max(.001,(t-(RV.lt||t-16))/1000));RV.lt=t;
@@ -3123,7 +3174,8 @@ function rvInitPl(){
   else if(b.dataset.x!=null){const i=+b.dataset.x;if(RV.del===i){const p=RV.pl.splice(i,1)[0];if(RV.at===rvKey(p))RV.at=rvGpsOk()?'gps':RV.pl.length?rvKey(RV.pl[0]):'page';rvRedo();rvGps()}else{RV.del=i;rvList()}}});
  $('rvat').onchange=e=>{RV.at=e.target.value;if(RV.at==='gps')rvGps();else rvGpsOff();rvRedo()};
  $('rvgo').onclick=rvFind;$('rvq').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();rvFind()}});
- $('rvhere').onclick=()=>{const p=WXV.place;rvAdd(Object.assign({},p||{},{n:HERE.n,la:LGL.lat,lo:LGL.lon,cc:HERE.cc,tz:HERE.tz}))};
+ $('rvhere').onclick=rvHere;
+ $('wrv').onclick=e=>{if(e.currentTarget.dataset.go)$('rvsvg').scrollIntoView({behavior:'smooth',block:'start'});else rvHere()};
  $('rvcb').onclick=rvStart;
  addEventListener('deviceorientationabsolute',rvOri);addEventListener('deviceorientation',rvOri);
  // le GPS n’est demandé que lorsque la boussole arrive à l’écran
@@ -3172,8 +3224,44 @@ function upPaint(){
  b.setAttribute('aria-busy',UP.busy?'true':'false');
  upSet('upds',UP.busy?'en cours… '+dn+'/'+tot:t?'dernière : '+wxAge(t):'relevés figés · touche ici')}
 
+// ----- « Tout en un coup d’œil » : toutes les informations, pour le lieu de la page et pour chacun de mes lieux -----
+function upPlaces(){const p={n:HERE.n,la:LGL.lat,lo:LGL.lon,cc:HERE.cc,tz:HERE.tz},q=RV.pl.find(x=>hav(x.la,x.lo,p.la,p.lo)<1);
+ return[q||Object.assign(p,WXV.place&&hav(WXV.place.la,WXV.place.lo,p.la,p.lo)<1?{co:WXV.place.co,aw:WXV.place.aw,coord:WXV.place.coord}:{})].concat(RV.pl.filter(x=>x!==q))}
+function upAll(){
+ const el=$('upa');if(!el||$('ups').hidden)return;
+ const now=Date.now(),L=(i,a,b)=>'<div class="upx"><span>'+i+' '+a+'</span><span>'+b+'</span></div>',B=x=>'<b>'+x+'</b>';
+ let h='';
+ try{
+  const S=AS.moonState(now),age=(now-AS.phaseTime(now,0,-1))/864e5,NX=AS.nextPhases(now,4),G=['🌑','🌓','🌕','🌗'],ix=AS.phaseIndex(S.D),E=['🌑','🌒','🌓','🌔','🌕','🌖','🌗','🌘'];
+  h+='<section><h3>'+E[ix]+' Lune</h3>'+L('','Phase',B(NAMES[ix])+'<br>'+(S.D<180?'croissante':'décroissante'))+L('','Éclairée',B(fr(S.k*100,0)+' %')+' · âge '+fr(age,1)+' j')+L('','Distance',B(fr(S.dist,0)+' km'))+NX.map(p=>L(G[p.q],NAMES[p.q*2],B(fds(p.t))+' à '+hm(p.t))).join('')+'</section>';
+  h+='<section><h3>☀️ Soleil</h3>'+L('','Distance de la Terre',B(fr(S.dSun/1e6,1)+' millions km'))+L('','Dernière éruption',B(wxEsc(FL.cls))+' · '+upDM(FL.t)+' à '+hm(FL.t)+(FL.src==='live'?'':'<br>relevé daté'))+'</section>';
+ }catch(e){ERR.push('panneau astres : '+e.message)}
+ upPlaces().forEach((p,i)=>{
+  try{
+   const w=RV.w[wxKey(p)],tz=placeTz(p),sd=AS.sunDay(tz,p.la,p.lo,now),md=AS.moonDay(tz,p.la,p.lo,now),s=AS.sunHoriz(now,p.la,p.lo),m=AS.moonHoriz(now,p.la,p.lo,0),H=t=>t!=null?hm(t,tz):'—',
+    pos=z=>z.alt>0?'visible, '+fr(z.alt,0)+'° vers '+wxDir(z.az):'sous l’horizon',o=rvFrom(),t=rvTo(o,p),d=i===0&&WXV.data&&WXV.place&&WXV.data.k===wxKey(WXV.place)&&hav(WXV.place.la,WXV.place.lo,p.la,p.lo)<1?WXV.data:null;
+   h+='<section><h3>📍 '+wxEsc(p.n)+'</h3>';
+   if(w&&w.T!=null){
+    h+=L(w.e,'Temps',B(wxT(w.T))+' '+wxEsc(w.tx)+(w.aT!=null?'<br>ressenti '+wxT(w.aT):''));
+    if(w.ws!=null)h+=L('💨','Vent',B((w.wd!=null?wxDir(w.wd)+' ':'')+fr(w.ws,0)+' km/h')+(w.wg!=null?'<br>rafales '+fr(w.wg,0)+' km/h':''));
+    if(w.rh!=null)h+=L('💧','Humidité',B(fr(w.rh,0)+' %'));
+    if(w.pm!=null)h+=L('🧭','Pression',B(fr(w.pm,0)+' hPa'));
+    if(w.cl!=null)h+=L('☁️','Nuages',B(fr(w.cl,0)+' %'));
+    if(w.uv!=null)h+=L('🧴','Indice UV',B(fr(w.uv,0)));
+    if(w.air)h+=L('🌬️','Qualité de l’air',B(wxEsc(w.air)))}
+   else h+=L('⚠️','Météo',w&&w.err?wxEsc(w.err):UP.busy?'en cours…':'pas encore reçue');
+   if(d)d.days.filter(x=>x.t+864e5>now).slice(0,3).forEach((x,k)=>{h+=L(x.e||wxC(x.c,1).e,k===0?'Aujourd’hui':k===1?'Demain':'Après-demain',B(wxT(x.Tx)+' / '+wxT(x.Tn))+(x.pp!=null?' · pluie '+fr(x.pp,0)+' %':''))});
+   try{const q=LIVE.wx[LK(p)],f=seaFor(p.la,p.lo,now);if(q&&q.sea!=null)h+=L('🌊','Mer',B(fr(q.sea,1)+' °C'));else if(f&&f.d<=30)h+=L('🌊','Mer',B('≈ '+fr(f.t,0)+' °C')+'<br>moyenne de saison')}catch(e){}
+   h+=L('☀️','Soleil',sd.polar?'jour ou nuit polaire':'lever '+B(H(sd.rise))+' · coucher '+B(H(sd.set))+'<br>'+pos(s))+L('🌙','Lune','lever '+B(H(md.rise))+' · coucher '+B(H(md.set))+'<br>'+pos(m));
+   h+=L('🕒','Heure locale',B(hm(now,tz)));
+   if(!rvOn(o,t))h+=L('➤','Direction',B(fr(t.b,0)+'° '+wxDir(t.b))+' · '+rvKm(t.d));
+   if(w&&w.T!=null)h+='<p class="wnote">'+w.src+', reçu à '+wxHM(w.at-3e4,HOME_TZ)+'</p>';
+   h+='</section>'}catch(e){ERR.push('panneau '+p.n+' : '+e.message)}});
+ if(el.innerHTML!==h)el.innerHTML=h}
+
 function upSheet(){
  const el=$('upl');if(!el)return;
+ upAll();
  el.innerHTML=UP.rows.map(r=>'<div class="upr '+r.st+'"><span class="upi" aria-hidden="true">'+UPI[r.st]+'</span><div><b>'+r.l+'</b><small>'+r.t+'</small></div></div>').join('');
  upSet('upt',UP.busy?'Mise à jour en cours…':UP.t1?'Mise à jour terminée · '+upClock(UP.t1):'Mise à jour');
  // verdict : combien de mises à jour ont été effectives, combien ne l’ont pas été
@@ -3227,9 +3315,8 @@ async function upAE(){
  return{st:'old',w:e,t:'inchangés : '+upWhy(e)+(kept?' · derniers relevés gardés (reçus '+wxAge(kept)+')':' · relevés datés et moyennes typiques de la saison gardés')}}
 
 async function upRVP(){
- if(!RV.pl.length)return{st:'na',t:'aucun lieu enregistré dans la boussole'};
  await rvWx(true);
- const L=RV.pl.map(p=>({p,w:RV.w[wxKey(p)]})),ok=L.filter(x=>x.w&&!x.w.err&&Date.now()-x.w.at<6e4).length;
+ const L=upPlaces().map(p=>({p,w:RV.w[wxKey(p)]})),ok=L.filter(x=>x.w&&!x.w.err&&Date.now()-x.w.at<6e4).length;
  return{st:ok===L.length?'ok':ok?'old':'ko',t:L.map(x=>'<b>'+wxEsc(x.p.n)+'</b> : '+(rvWxTxt(x.w)||'pas de réponse')).join('<br>')}}
 
 function upBQ(){
@@ -3245,7 +3332,7 @@ const UPS=[
  {id:'wx',l:'Météo',to:22000,run:upWX},
  {id:'fl',l:'Éruption solaire (NOAA)',to:9000,run:upFL},
  {id:'ae',l:'Air, mer et UV (Open-Meteo)',to:11000,run:upAE},
- {id:'rvp',l:'Mes lieux de la boussole',to:22000,run:upRVP},
+ {id:'rvp',l:'Météo, vent et air de chaque lieu',to:22000,run:upRVP},
  {id:'bq',l:'Air officiel BelAQI (IRCELINE)',to:2000,when:()=>isBE(),run:upBQ}, // le BelAQI n’existe que pour la Belgique
  {id:'as',l:'Heure, Lune, Soleil, planètes',to:4000,run:upAS}];
 
@@ -3264,6 +3351,14 @@ async function updAll(){
   upPaint();upSheet()}));
  UP.busy=false;UP.t1=Date.now();
  upPaint();upSheet()}
+
+// ----- affichage complet : triangle vert (agrandir), triangle rouge (réduire), dans les marges de la page -----
+function plein(on){
+ document.body.classList.toggle('im',on);$('tA').disabled=on;$('tR').disabled=!on;if(on&&$('ups'))$('ups').hidden=true;
+ try{if(on){const e=document.documentElement,p=e.requestFullscreen&&!document.fullscreenElement&&e.requestFullscreen({navigationUI:'hide'});if(p&&p.catch)p.catch(()=>{})}
+  else if(document.fullscreenElement)document.exitFullscreen().catch(()=>{})}catch(e){}}
+if($('tA')){$('tA').onclick=()=>plein(true);$('tR').onclick=()=>plein(false);$('tR').disabled=true;
+ document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement&&document.body.classList.contains('im'))plein(false)})}
 
 // ----- branchement -----
 if($('updb')){
